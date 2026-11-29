@@ -1,0 +1,291 @@
+[
+ {
+  "id": "lecture-k8s",
+  "ic": "☸",
+  "n": "Kubernetes講義：クラウドネイティブの考え方（やさしい→難しい）",
+  "hint": "Lecture style on Kubernetes and cloud-native: Ken teaches Mia why orchestration exists, pods and deployments, services and networking, configuration and secrets, scaling and self-healing, and observability and security, linking to Docker, Linux, networking, cloud and logging",
+  "level": 4,
+  "keywords": [
+   "script",
+   "lecture",
+   "coding"
+  ],
+  "d": [
+   {
+    "t": "第1講：なぜKubernetesが必要か",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, we learned Docker. Why do people also talk about Kubernetes?",
+      "jp": "ケン、Dockerを学びました。なぜ、Kubernetesも話題になるのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "One container is easy. Hundreds of containers across many machines are not. Kubernetes is the system that manages them: where they run, how many, and what happens when one fails.",
+      "jp": "一つのコンテナは簡単です。多くのマシンにまたがる、何百ものコンテナは、簡単ではありません。Kubernetesは、それを管理する仕組みです。どこで動かし、いくつ動かし、一つが失敗したときにどうするかです。"
+     },
+     {
+      "sp": 0,
+      "en": "So it's like a manager for containers?",
+      "jp": "では、コンテナの管理者のようなものですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A good picture. You describe the state you want, like \"run three copies of this app,\" and Kubernetes works continuously to make reality match.",
+      "jp": "良い例えです。「このアプリを三つ動かして」のように、望む状態を記述すると、Kubernetesが、現実をそれに合わせ続けます。"
+     },
+     {
+      "sp": 0,
+      "en": "What does desired state mean?",
+      "jp": "望む状態とは、どういう意味ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "You declare the goal, not the steps. If a copy crashes, the system sees \"two instead of three\" and starts another. You don't write the recovery steps.",
+      "jp": "手順でなく、目標を宣言します。一つが落ちると、システムが「三つでなく二つ」と気づき、もう一つを起動します。復旧の手順を、書く必要はありません。"
+     },
+     {
+      "sp": 0,
+      "en": "Is it always the right choice?",
+      "jp": "常に、正しい選択ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "No. It's powerful but complex. For a small app, a managed web app service or a simple container service is often better. Choose it when you truly need its scale.",
+      "jp": "いいえ。強力ですが、複雑です。小さなアプリなら、管理されたウェブアプリのサービスや、単純なコンテナのサービスの方が、よいことが多いです。その規模が、本当に必要なときに選びます。"
+     },
+     {
+      "sp": 0,
+      "en": "What does cloud-native mean?",
+      "jp": "クラウドネイティブとは、何を意味しますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Building applications for the cloud's strengths: small services, containers, automation, and the ability to scale and recover automatically.",
+      "jp": "クラウドの強みを生かして、アプリを作ることです。小さなサービス、コンテナ、自動化、そして、自動で拡張し、復旧する能力です。"
+     }
+    ]
+   },
+   {
+    "t": "第2講：基本の部品",
+    "l": [
+     {
+      "sp": 0,
+      "en": "What are the basic building blocks?",
+      "jp": "基本の部品は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A cluster is a group of machines, called nodes. A pod is the smallest unit, holding one or more containers. A deployment keeps the right number of pods running.",
+      "jp": "クラスターは、ノードと呼ばれるマシンの集まりです。ポッドは、最小の単位で、一つ以上のコンテナを入れます。デプロイメントは、正しい数のポッドを動かし続けます。"
+     },
+     {
+      "sp": 0,
+      "en": "Why are pods disposable?",
+      "jp": "なぜ、ポッドは使い捨てなのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Like containers, they can be replaced anytime, and each new pod gets a new address. So never depend on one pod's address or its local files.",
+      "jp": "コンテナと同じで、いつでも置き換えられ、新しいポッドは、新しいアドレスを得ます。だから、一つのポッドのアドレスや、ローカルのファイルに、頼ってはいけません。"
+     },
+     {
+      "sp": 0,
+      "en": "How do I update an app without downtime?",
+      "jp": "止めずに、アプリを更新するには？"
+     },
+     {
+      "sp": 1,
+      "en": "A rolling update replaces pods gradually, a few at a time, checking health as it goes. If the new version fails its checks, the rollout stops.",
+      "jp": "ローリングアップデートが、ポッドを、数個ずつ、段階的に置き換え、進みながら健全性を確認します。新しい版が確認に失敗すれば、展開は止まります。"
+     },
+     {
+      "sp": 0,
+      "en": "What are health checks?",
+      "jp": "健全性の確認とは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Small tests the platform runs on each pod: is it alive, and is it ready to receive traffic? A pod that's alive but not ready gets no traffic.",
+      "jp": "基盤が各ポッドに行う、小さな試験です。生きているか、通信を受ける準備ができているか。生きていても、準備ができていないポッドには、通信が行きません。"
+     },
+     {
+      "sp": 0,
+      "en": "How is the desired state written?",
+      "jp": "望む状態は、どう書きますか？"
+     },
+     {
+      "sp": 1,
+      "en": "In YAML files, kept in Git. That's infrastructure as code again, and the rollout can be driven by a pipeline.",
+      "jp": "YAMLのファイルに書き、Gitに置きます。またコードによる構成管理で、展開をパイプラインが動かせます。"
+     }
+    ]
+   },
+   {
+    "t": "第3講：ネットワークと設定",
+    "l": [
+     {
+      "sp": 0,
+      "en": "How do other apps find my pods if the addresses keep changing?",
+      "jp": "アドレスが変わり続けるなら、他のアプリは、どうやってポッドを見つけますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Through a service. A service gives a stable name and address, and spreads requests across the healthy pods behind it. It's DNS and load balancing built in.",
+      "jp": "サービスを通します。サービスが、安定した名前とアドレスを与え、その裏の、健全なポッドに、リクエストを振り分けます。DNSと負荷分散が、組み込まれています。"
+     },
+     {
+      "sp": 0,
+      "en": "That connects to the networking lecture.",
+      "jp": "それは、ネットワーク講義とつながりますね。"
+     },
+     {
+      "sp": 1,
+      "en": "Yes: names resolved by DNS, ports, and rules about which traffic is allowed. A network policy is a firewall rule between pods.",
+      "jp": "はい。DNSで解決される名前、ポート、どの通信を許すかの規則。ネットワークポリシーは、ポッド間のファイアウォールの規則です。"
+     },
+     {
+      "sp": 0,
+      "en": "How does traffic from the internet get in?",
+      "jp": "インターネットからの通信は、どう入りますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Through an ingress or a load balancer. It's the front door that terminates TLS, applies routing rules, and sends requests to the right service.",
+      "jp": "イングレスや、ロードバランサーを通します。TLSを終端し、振り分けの規則を適用し、正しいサービスにリクエストを送る、正面玄関です。"
+     },
+     {
+      "sp": 0,
+      "en": "Where do the settings and passwords go?",
+      "jp": "設定やパスワードは、どこに置きますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Settings go in config maps, and secrets in secret objects, injected into pods at runtime. Remember that secrets are only encoded by default, so enable encryption and restrict who can read them.",
+      "jp": "設定は、設定マップに、秘密は、秘密のオブジェクトに入れ、実行時にポッドへ渡します。秘密は、既定では符号化されているだけなので、暗号化を有効にし、読める人を制限します。"
+     },
+     {
+      "sp": 0,
+      "en": "And storage?",
+      "jp": "保存領域は？"
+     },
+     {
+      "sp": 1,
+      "en": "Persistent volumes, the same idea as Docker volumes: data that outlives a pod. Databases need extra care, and many teams use a managed database service instead.",
+      "jp": "永続ボリュームで、Dockerのボリュームと同じ考えです。ポッドより長く残るデータ。データベースは、特別な注意が必要で、多くのチームが、代わりに管理されたデータベースのサービスを使います。"
+     }
+    ]
+   },
+   {
+    "t": "第4講：拡張と自己修復",
+    "l": [
+     {
+      "sp": 0,
+      "en": "How does Kubernetes handle a traffic spike?",
+      "jp": "Kubernetesは、通信の急増を、どう扱いますか？"
+     },
+     {
+      "sp": 1,
+      "en": "With autoscaling. It watches CPU or other metrics and adds pods when load rises, then removes them when it falls. You pay for what you use.",
+      "jp": "自動拡張です。CPUなどのメトリクスを見て、負荷が上がればポッドを足し、下がれば減らします。使った分だけを払います。"
+     },
+     {
+      "sp": 0,
+      "en": "What if a whole machine fails?",
+      "jp": "マシン全体が壊れたら？"
+     },
+     {
+      "sp": 1,
+      "en": "The pods on it are rescheduled onto healthy nodes. This self-healing is a main reason people adopt it, but your app must be designed to tolerate being restarted.",
+      "jp": "その上のポッドが、健全なノードに配置し直されます。この自己修復が、導入される主な理由ですが、アプリが、再起動に耐えられるように、設計されている必要があります。"
+     },
+     {
+      "sp": 0,
+      "en": "What does it mean to be stateless?",
+      "jp": "ステートレスとは、どういう意味ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "The app keeps no important data in its own memory or disk. State lives in a database or storage, so any copy can serve any request.",
+      "jp": "アプリが、自分のメモリやディスクに、重要なデータを持たないことです。状態は、データベースや保存領域にあり、どのコピーが、どのリクエストにも対応できます。"
+     },
+     {
+      "sp": 0,
+      "en": "Can autoscaling cause problems?",
+      "jp": "自動拡張が、問題を起こすことはありますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Yes: cost surprises, or scaling the app while its database becomes the bottleneck. Set limits and watch the whole chain, not just one part.",
+      "jp": "はい。費用の驚き、また、アプリを拡張しても、データベースが詰まる場合です。上限を設け、一部だけでなく、全体の連なりを見ます。"
+     },
+     {
+      "sp": 0,
+      "en": "How do I limit what one app can use?",
+      "jp": "一つのアプリが使えるものを、どう制限しますか？"
+     },
+     {
+      "sp": 1,
+      "en": "With resource requests and limits for CPU and memory. They keep a greedy app from starving its neighbors on the same machine.",
+      "jp": "CPUとメモリの、要求と上限で制限します。強欲なアプリが、同じマシンの隣のアプリを、飢えさせるのを防ぎます。"
+     }
+    ]
+   },
+   {
+    "t": "第5講：見えるようにして、守る",
+    "l": [
+     {
+      "sp": 0,
+      "en": "How do I debug something running in a cluster?",
+      "jp": "クラスターで動いているものを、どうデバッグしますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Logs, events, and metrics. Commands let you read a pod's logs and describe why it won't start. Central logging is essential because pods and their local logs disappear.",
+      "jp": "ログ、イベント、メトリクスです。コマンドで、ポッドのログを読み、起動しない理由を調べられます。ポッドとその手元のログは消えるので、集中的なログが必須です。"
+     },
+     {
+      "sp": 0,
+      "en": "Is it the same as in the logging lecture?",
+      "jp": "それは、ログ講義と同じですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Same principles, with more moving parts. Structured logs, consistent fields, and a few key health metrics make a cluster understandable.",
+      "jp": "同じ原則で、動く部品が、より多いだけです。構造のあるログ、揃った項目、少数の重要な健全性のメトリクスが、クラスターを理解できるものにします。"
+     },
+     {
+      "sp": 0,
+      "en": "What are the main security concerns?",
+      "jp": "主なセキュリティ上の心配は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Who can access the cluster, what each pod is allowed to do, which images you run, and what network paths are open. Least privilege applies at every layer.",
+      "jp": "誰がクラスターに触れるか、各ポッドが何をしてよいか、どのイメージを動かすか、どのネットワークの道が開いているか。最小権限が、全ての層に当てはまります。"
+     },
+     {
+      "sp": 0,
+      "en": "What is RBAC here?",
+      "jp": "ここでの、RBACとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Role-based access control inside the cluster. It decides which users and programs can read, create, or delete resources. Avoid giving anyone full administrator rights by default.",
+      "jp": "クラスターの中の、ロールベースのアクセス制御です。どの利用者やプログラムが、リソースを読み、作り、削除できるかを決めます。既定で誰にも、完全な管理者権限を与えないようにします。"
+     },
+     {
+      "sp": 0,
+      "en": "How should I learn it without being overwhelmed?",
+      "jp": "圧倒されずに、学ぶには、どうすればよいですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Run a small local cluster, deploy one app, break it on purpose, and watch it heal. Learn deployments, services, and logs first, and ignore the rest until you need it.",
+      "jp": "小さな手元のクラスターを動かし、一つのアプリを配備し、わざと壊して、直るのを見ます。まずデプロイメント、サービス、ログを学び、残りは、必要になるまで気にしません。"
+     }
+    ]
+   }
+  ]
+ }
+]

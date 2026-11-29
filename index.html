@@ -3768,7 +3768,12 @@ function loadPackagedConversation(){
   {id:'lecture-regex',file:'lecture-regex-4896.json'},
   {id:'lecture-secops',file:'lecture-secops-4898.json'},
   {id:'lecture-vpn',file:'lecture-vpn-4904.json'},
-  {id:'lecture-web',file:'lecture-web-4892.json'}
+  {id:'lecture-web',file:'lecture-web-4892.json'},
+  {id:'lecture-agent',file:'lecture-agent-4912.json'},
+  {id:'lecture-devops',file:'lecture-devops-4913.json'},
+  {id:'lecture-k8s',file:'lecture-k8s-4914.json'},
+  {id:'lecture-llm',file:'lecture-llm-4911.json'},
+  {id:'lecture-mobile',file:'lecture-mobile-4915.json'}
  ];
  var pending=packs.filter(function(p){return !CONV_DATA.some(function(s){return s.id===p.id})});
  if(!pending.length)return Promise.resolve();

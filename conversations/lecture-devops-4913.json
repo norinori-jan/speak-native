@@ -1,0 +1,291 @@
+[
+ {
+  "id": "lecture-devops",
+  "ic": "🔁",
+  "n": "DevOps講義：CI/CDとコードによる構成管理（やさしい→難しい）",
+  "hint": "Lecture style on DevOps: Ken teaches Mia continuous integration and delivery, automated tests, pipelines, infrastructure as code, deployment strategies, rollback, secrets in pipelines, and monitoring, linking to Git, Docker, cloud, logging and security operations",
+  "level": 3,
+  "keywords": [
+   "script",
+   "lecture",
+   "coding"
+  ],
+  "d": [
+   {
+    "t": "第1講：DevOpsとは何か",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, what does DevOps actually mean?",
+      "jp": "ケン、DevOpsとは、実際には何を意味しますか？"
+     },
+     {
+      "sp": 1,
+      "en": "It's a way of working where the people who build software and the people who run it work together, with automation, so releases are frequent, small, and safe.",
+      "jp": "ソフトウェアを作る人と、動かす人が、自動化を使って協力し、リリースを頻繁に、小さく、安全に行う、仕事の進め方です。"
+     },
+     {
+      "sp": 0,
+      "en": "Why small and frequent?",
+      "jp": "なぜ、小さく頻繁なのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A small change is easy to understand, test, and undo. A giant release once a quarter hides problems and makes failures painful.",
+      "jp": "小さな変更は、理解し、試し、元に戻すのが簡単です。四半期に一度の巨大なリリースは、問題を隠し、失敗を痛いものにします。"
+     },
+     {
+      "sp": 0,
+      "en": "Is DevOps a tool I can buy?",
+      "jp": "DevOpsは、買える道具ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "No. Tools help, but it's mostly a habit: share responsibility, automate repetitive work, measure results, and learn from failures without blame.",
+      "jp": "いいえ。道具は助けになりますが、大半は習慣です。責任を分かち合い、繰り返しの作業を自動化し、結果を測り、責める人を作らずに失敗から学びます。"
+     },
+     {
+      "sp": 0,
+      "en": "Where does Git fit in?",
+      "jp": "Gitは、どこに入りますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Git is the starting point. Every change is a commit, reviewed in a pull request, and that event can trigger automated checks and deployment.",
+      "jp": "Gitが、出発点です。全ての変更がコミットで、プルリクエストで確認され、その出来事が、自動の確認や配備の引き金になります。"
+     },
+     {
+      "sp": 0,
+      "en": "What's the benefit for a small team or one person?",
+      "jp": "小さなチームや、一人の場合の利点は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Even alone, automation protects you from your own tired mistakes. A pipeline does the same careful steps every time, even at midnight.",
+      "jp": "一人でも、自動化は、疲れたときの自分の間違いから守ります。パイプラインは、真夜中でも、同じ丁寧な手順を毎回行います。"
+     }
+    ]
+   },
+   {
+    "t": "第2講：継続的インテグレーション（CI）",
+    "l": [
+     {
+      "sp": 0,
+      "en": "What is continuous integration?",
+      "jp": "継続的インテグレーションとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Every time someone pushes code, a server automatically builds it and runs tests. If something breaks, you learn within minutes, not weeks.",
+      "jp": "誰かがコードをプッシュするたびに、サーバーが自動でビルドし、試験を実行します。何かが壊れたら、数週間後でなく、数分で分かります。"
+     },
+     {
+      "sp": 0,
+      "en": "What kinds of tests are there?",
+      "jp": "試験には、どんな種類がありますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Unit tests check small pieces, integration tests check pieces working together, and end-to-end tests check a whole user flow. Many fast small tests, few slow big ones.",
+      "jp": "単体試験は小さな部品を、結合試験は部品が一緒に動くことを、通し試験は利用者の一連の流れを確認します。速い小さな試験をたくさん、遅い大きな試験を少しです。"
+     },
+     {
+      "sp": 0,
+      "en": "What else can the pipeline check?",
+      "jp": "パイプラインは、他に何を確認できますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Code style, known vulnerable libraries, leaked secrets, and container image scanning. This is security checking built into the routine, sometimes called shift-left.",
+      "jp": "コードの書き方、既知の脆弱なライブラリ、漏れた秘密、コンテナのイメージの検査です。日常の流れに組み込まれたセキュリティの確認で、シフトレフトと呼ばれることもあります。"
+     },
+     {
+      "sp": 0,
+      "en": "What if a test fails randomly?",
+      "jp": "試験が、ランダムに失敗するときは？"
+     },
+     {
+      "sp": 1,
+      "en": "That's a flaky test, and it's poison. People start ignoring failures. Fix it or remove it, and keep the signal trustworthy.",
+      "jp": "それは不安定な試験で、毒です。人が失敗を無視するようになります。直すか、外すかして、信号を信頼できるものに保ちます。"
+     },
+     {
+      "sp": 0,
+      "en": "Does a green pipeline mean the software is correct?",
+      "jp": "パイプラインが全て成功なら、ソフトウェアは正しいのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "No, it means the tests you wrote passed. Tests only protect what they cover, so keep adding a test for every bug you find.",
+      "jp": "いいえ、書いた試験が通った、ということです。試験は、カバーした範囲しか守らないので、見つけたバグごとに、試験を足し続けます。"
+     }
+    ]
+   },
+   {
+    "t": "第3講：継続的デリバリー（CD）と配備",
+    "l": [
+     {
+      "sp": 0,
+      "en": "What does CD add?",
+      "jp": "CDは、何を加えますか？"
+     },
+     {
+      "sp": 1,
+      "en": "After tests pass, the pipeline can package and deliver the software automatically, to a test environment, and with approval, to production.",
+      "jp": "試験が通った後、パイプラインが、ソフトウェアをまとめて、自動で、試験環境へ、承認を経て、本番へ届けられます。"
+     },
+     {
+      "sp": 0,
+      "en": "How does Docker help?",
+      "jp": "Dockerは、どう役立ちますか？"
+     },
+     {
+      "sp": 1,
+      "en": "The pipeline builds an image once and promotes the same image through test and production. What you tested is exactly what you ship.",
+      "jp": "パイプラインが、イメージを一度作り、同じイメージを、試験から本番へ進めます。試験したものが、まさに、出荷するものです。"
+     },
+     {
+      "sp": 0,
+      "en": "How do we release without scaring users?",
+      "jp": "利用者を驚かせずに、どうリリースしますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Roll out gradually: a canary sends a small share of traffic to the new version first. Or blue-green keeps the old version ready, and switches over when it looks healthy.",
+      "jp": "段階的に出します。カナリアは、少量の通信を、まず新しい版に流します。ブルーグリーンは、古い版を用意したままにし、健全に見えたら、切り替えます。"
+     },
+     {
+      "sp": 0,
+      "en": "What if the new version has a serious bug?",
+      "jp": "新しい版に、重大なバグがあったら？"
+     },
+     {
+      "sp": 1,
+      "en": "Roll back quickly. A good release process makes undoing as easy as releasing. Practice rollback before you need it.",
+      "jp": "素早く元に戻します。良いリリースの手順は、元に戻すことを、出すことと同じくらい簡単にします。必要になる前に、元に戻す練習をします。"
+     },
+     {
+      "sp": 0,
+      "en": "What are feature flags?",
+      "jp": "フィーチャーフラグとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Switches that turn a feature on or off without redeploying. You can ship code hidden, enable it for a few users, and switch it off instantly if it misbehaves.",
+      "jp": "再配備せずに、機能を入れたり切ったりする、スイッチです。コードを隠して出荷し、少数の利用者に有効にし、おかしければ、すぐに切れます。"
+     }
+    ]
+   },
+   {
+    "t": "第4講：コードによる構成管理（IaC）",
+    "l": [
+     {
+      "sp": 0,
+      "en": "What is infrastructure as code?",
+      "jp": "コードによる構成管理とは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Describing servers, networks, and cloud resources in text files, and having a tool create them. The files live in Git, like application code.",
+      "jp": "サーバー、ネットワーク、クラウドのリソースを、文書のファイルで記述し、道具に作らせることです。そのファイルは、アプリのコードと同じく、Gitに置きます。"
+     },
+     {
+      "sp": 0,
+      "en": "Why is that better than clicking in the portal?",
+      "jp": "なぜ、ポータルでクリックするより良いのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "It's repeatable, reviewable, and recoverable. You can build the same environment again, see exactly what changed, and rebuild after a disaster.",
+      "jp": "繰り返せ、確認でき、復旧できます。同じ環境を、もう一度作れ、何が変わったかを正確に見られ、災害の後に、作り直せます。"
+     },
+     {
+      "sp": 0,
+      "en": "What is drift?",
+      "jp": "ドリフトとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "When someone changes a resource by hand and the real environment no longer matches the code. Tools can detect drift, and the rule is: change the code, not the console.",
+      "jp": "誰かが手作業でリソースを変え、実際の環境が、コードと合わなくなることです。道具がドリフトを検出でき、決まりは、コンソールでなく、コードを変えることです。"
+     },
+     {
+      "sp": 0,
+      "en": "Is this the same idea as the Azure lecture's templates?",
+      "jp": "これは、Azure講義のテンプレートと、同じ考えですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Yes. Defining the setup as code was the habit I mentioned there. Now you see it as part of the whole pipeline.",
+      "jp": "はい。構成をコードで定義するのが、あの講義で触れた習慣でした。今は、パイプライン全体の一部として、見えているはずです。"
+     },
+     {
+      "sp": 0,
+      "en": "Where do the secrets go?",
+      "jp": "秘密は、どこに置きますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Never in the code. Use a secret store or the pipeline's protected variables, with managed identities where possible. Rotate them regularly.",
+      "jp": "コードには、決して置きません。秘密の保管庫や、パイプラインの保護された変数を使い、可能ならマネージドIDを使います。定期的に取り替えます。"
+     }
+    ]
+   },
+   {
+    "t": "第5講：運用と改善のサイクル",
+    "l": [
+     {
+      "sp": 0,
+      "en": "How do we know a release went well?",
+      "jp": "リリースがうまくいったと、どう分かりますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Monitoring. Watch error rates, response times, and key business numbers right after a release. If they worsen, roll back first, investigate second.",
+      "jp": "監視です。リリース直後の、エラーの割合、応答時間、重要な業務の数字を見ます。悪化したら、まず戻し、調べるのは、その後です。"
+     },
+     {
+      "sp": 0,
+      "en": "How does that connect to the logging lecture?",
+      "jp": "それは、ログ講義と、どうつながりますか？"
+     },
+     {
+      "sp": 1,
+      "en": "The same signals: logs for details, metrics for health, alerts for urgency. A release marker on the graph shows exactly when things changed.",
+      "jp": "同じ信号です。詳細にはログ、健康にはメトリクス、緊急にはアラート。グラフの上の、リリースの印が、変化の時点を正確に示します。"
+     },
+     {
+      "sp": 0,
+      "en": "What numbers measure a good DevOps team?",
+      "jp": "良いDevOpsのチームを測る数字は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "How often you deploy, how long from commit to production, how often changes cause failures, and how fast you recover. Speed and stability improve together.",
+      "jp": "どれだけ頻繁に配備するか、コミットから本番までの時間、変更が障害を起こす頻度、どれだけ速く復旧するか。速さと安定は、一緒に良くなります。"
+     },
+     {
+      "sp": 0,
+      "en": "What about security in the pipeline?",
+      "jp": "パイプラインの中の、セキュリティは？"
+     },
+     {
+      "sp": 1,
+      "en": "Protect it like production. The pipeline can deploy to your servers, so an attacker who controls it controls everything. Limit access, require reviews, and audit changes.",
+      "jp": "本番と同じように守ります。パイプラインは、サーバーに配備できるので、それを握った攻撃者は、全てを握ります。アクセスを制限し、確認を必須にし、変更を監査します。"
+     },
+     {
+      "sp": 0,
+      "en": "Where should I start with my own projects?",
+      "jp": "自分のプロジェクトでは、どこから始めればよいですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Add one automated test and one automatic check on every push. Then automate the deployment. Small steps, each one removing a manual chore.",
+      "jp": "全てのプッシュに、自動の試験を一つと、自動の確認を一つ足します。次に、配備を自動化します。小さな歩みで、一歩ごとに、手作業を一つ減らします。"
+     }
+    ]
+   }
+  ]
+ }
+]

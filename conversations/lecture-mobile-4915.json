@@ -1,0 +1,291 @@
+[
+ {
+  "id": "lecture-mobile",
+  "ic": "📱",
+  "n": "モバイルとPWA講義：スマホで動くアプリの作り方（やさしい→難しい）",
+  "hint": "Lecture style on mobile and PWA: Ken teaches Mia the difference between native apps, web apps and PWAs, manifest and service workers, offline storage, notifications, iPhone specifics, security and privacy, and how to publish, linking to JavaScript, HTTP, Git and identity lectures",
+  "level": 3,
+  "keywords": [
+   "script",
+   "lecture",
+   "coding"
+  ],
+  "d": [
+   {
+    "t": "第1講：アプリの三つの形",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, there are native apps, web apps, and PWAs. What's the difference?",
+      "jp": "ケン、ネイティブアプリ、ウェブアプリ、PWAがあります。何が違いますか？"
+     },
+     {
+      "sp": 1,
+      "en": "A native app is built for one platform and installed from a store. A web app runs in the browser. A PWA is a web app with extra powers that can be installed on the home screen.",
+      "jp": "ネイティブアプリは、一つの基盤向けに作られ、ストアからインストールします。ウェブアプリは、ブラウザで動きます。PWAは、追加の力を持つウェブアプリで、ホーム画面に追加できます。"
+     },
+     {
+      "sp": 0,
+      "en": "Why choose a PWA?",
+      "jp": "なぜ、PWAを選ぶのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "One codebase for every device, no store approval, instant updates, and easy hosting. It's perfect for tools and personal apps built with HTML, CSS, and JavaScript.",
+      "jp": "全ての端末に対して一つのコード、ストアの審査は不要、更新はすぐ、配信も簡単です。HTML、CSS、JavaScriptで作る、道具や個人のアプリに最適です。"
+     },
+     {
+      "sp": 0,
+      "en": "What are the limits?",
+      "jp": "限界は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Less access to deep device features, and platform differences, especially on iPhone. Heavy games or apps needing special hardware may still need native code.",
+      "jp": "端末の深い機能への、アクセスが少なく、特にiPhoneでは基盤による違いがあります。重いゲームや、特別なハードウェアが必要なアプリは、やはりネイティブのコードが必要かもしれません。"
+     },
+     {
+      "sp": 0,
+      "en": "Which language is the base?",
+      "jp": "土台になる言語は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "JavaScript, which we studied. Everything about functions, events, and JSON carries over directly. A PWA is just careful web development.",
+      "jp": "学んだJavaScriptです。関数、イベント、JSONについて学んだことが、そのまま引き継がれます。PWAは、丁寧なウェブ開発に過ぎません。"
+     },
+     {
+      "sp": 0,
+      "en": "How do users get it?",
+      "jp": "利用者は、どうやって手に入れますか？"
+     },
+     {
+      "sp": 1,
+      "en": "They open a web address, then add it to the home screen. There's nothing to download from a store, which also means nothing to wait for.",
+      "jp": "ウェブのアドレスを開き、ホーム画面に追加します。ストアからダウンロードするものが無く、待つものもありません。"
+     }
+    ]
+   },
+   {
+    "t": "第2講：PWAの部品",
+    "l": [
+     {
+      "sp": 0,
+      "en": "What makes a web app a PWA?",
+      "jp": "何が、ウェブアプリをPWAにしますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Three things: served over HTTPS, a manifest file describing the app, and a service worker that handles offline behavior.",
+      "jp": "三つです。HTTPSで配信されること、アプリを記述したマニフェストのファイル、そしてオフラインの動きを担うサービスワーカーです。"
+     },
+     {
+      "sp": 0,
+      "en": "What's in the manifest?",
+      "jp": "マニフェストには、何が入っていますか？"
+     },
+     {
+      "sp": 1,
+      "en": "The app's name, icons, colors, start address, and display mode. It's a small JSON file, the same format from the Web lecture.",
+      "jp": "アプリの名前、アイコン、色、開始アドレス、表示の方式です。小さなJSONのファイルで、Web講義と同じ形式です。"
+     },
+     {
+      "sp": 0,
+      "en": "What is a service worker?",
+      "jp": "サービスワーカーとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A script that sits between your app and the network. It can serve saved files when offline, update caches, and handle background tasks.",
+      "jp": "アプリとネットワークの間にいる、スクリプトです。オフラインのとき、保存したファイルを返し、キャッシュを更新し、裏の作業を担えます。"
+     },
+     {
+      "sp": 0,
+      "en": "Why is the cache sometimes stubborn?",
+      "jp": "なぜ、キャッシュが、ときどき頑固なのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Because the service worker deliberately serves saved copies. If you don't change its version or cache name, users keep the old files. Always version your cache.",
+      "jp": "サービスワーカーが、意図して、保存した写しを返すからです。その版やキャッシュ名を変えなければ、利用者は古いファイルを使い続けます。キャッシュには、必ず版を付けます。"
+     },
+     {
+      "sp": 0,
+      "en": "How do I update users to a new version?",
+      "jp": "利用者を、新しい版に更新するには？"
+     },
+     {
+      "sp": 1,
+      "en": "Change the service worker file, and it installs in the background. The new version takes over after the old one is released, often after the app is closed and reopened.",
+      "jp": "サービスワーカーのファイルを変えると、裏でインストールされます。古いものが解放された後、多くはアプリを閉じて開き直した後に、新しい版が引き継ぎます。"
+     }
+    ]
+   },
+   {
+    "t": "第3講：データの保存とオフライン",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Where can a PWA store data?",
+      "jp": "PWAは、データをどこに保存できますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Small settings go in local storage. Larger or structured data goes in IndexedDB. Both stay on the device, in that browser's storage for your app.",
+      "jp": "小さな設定は、ローカルストレージに入れます。大きなものや構造のあるデータは、IndexedDBに入れます。どちらも、端末の、そのアプリのブラウザの保存領域に残ります。"
+     },
+     {
+      "sp": 0,
+      "en": "Is that data permanent?",
+      "jp": "そのデータは、永続的ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Not guaranteed. A browser can clear it under storage pressure or after a long period of non-use, and users can clear it themselves. Offer an export, and back up anything important.",
+      "jp": "保証されません。ブラウザが、保存領域が逼迫したときや、長く使われないときに消すことがあり、利用者自身も消せます。書き出しの機能を用意し、大切なものは、バックアップします。"
+     },
+     {
+      "sp": 0,
+      "en": "How should an app behave offline?",
+      "jp": "アプリは、オフラインで、どう振る舞うべきですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Work with the saved data, show clearly that it's offline, and sync changes when the connection returns. Never lose what the user typed.",
+      "jp": "保存したデータで動き、オフラインであることを分かりやすく示し、接続が戻ったら、変更を同期します。利用者が入力したものは、決して失いません。"
+     },
+     {
+      "sp": 0,
+      "en": "What about sensitive data on the device?",
+      "jp": "端末上の、機微なデータは？"
+     },
+     {
+      "sp": 1,
+      "en": "Encrypt it before storing, using the browser's crypto features, and keep the key out of the code. Remember that a lost or shared phone exposes local storage.",
+      "jp": "保存の前に、ブラウザの暗号の機能で暗号化し、鍵をコードの外に置きます。紛失したり、共有された端末では、ローカルの保存領域が見えてしまうことを覚えておきます。"
+     },
+     {
+      "sp": 0,
+      "en": "How does the app sync with a server?",
+      "jp": "アプリは、サーバーと、どう同期しますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Through an API with JSON, using authentication. Decide how to resolve conflicts when the same item changed in two places, like the merge conflicts we saw in Git.",
+      "jp": "JSONのAPIを通し、認証を使います。同じ項目が二か所で変わったときに、どう解決するかを決めます。Gitで見た、マージのコンフリクトのようなものです。"
+     }
+    ]
+   },
+   {
+    "t": "第4講：iPhoneの事情と通知",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Is a PWA on iPhone different from on Android?",
+      "jp": "iPhoneのPWAは、Androidと違いますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Yes, in some ways. iPhone has its own rules for installation, storage limits, and background behavior. Test on a real device, because desktop browsers hide these differences.",
+      "jp": "はい、いくつかの点で違います。iPhoneには、インストール、保存領域の限度、裏での動作に、独自の決まりがあります。デスクトップのブラウザは、その違いを隠すので、実機で試します。"
+     },
+     {
+      "sp": 0,
+      "en": "Can a PWA send notifications?",
+      "jp": "PWAは、通知を送れますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Yes, through web push, once the user has installed it and allowed notifications. A server sends a message, and the service worker shows it, even when the app is closed.",
+      "jp": "はい、利用者がインストールし、通知を許可すると、ウェブプッシュで送れます。サーバーがメッセージを送り、サービスワーカーが、アプリが閉じていても、表示します。"
+     },
+     {
+      "sp": 0,
+      "en": "Why ask permission carefully?",
+      "jp": "なぜ、許可は、慎重に求めるのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "If you ask too early, people tap \"Don't allow,\" and it's hard to undo. Explain the benefit first, then ask at a moment when it makes sense.",
+      "jp": "早く求めすぎると、人は「許可しない」を押し、取り消すのが難しくなります。先に利点を説明し、意味のある瞬間に求めます。"
+     },
+     {
+      "sp": 0,
+      "en": "What about the microphone and speech?",
+      "jp": "マイクや音声は？"
+     },
+     {
+      "sp": 1,
+      "en": "Browsers provide speech synthesis and recognition, but support and quality vary by device. Always handle the case where a feature is missing, and tell the user plainly.",
+      "jp": "ブラウザが、音声合成と音声認識を提供しますが、対応と質は、端末によって違います。機能が無い場合を、必ず扱い、利用者に、分かりやすく伝えます。"
+     },
+     {
+      "sp": 0,
+      "en": "Does audio continue in the background?",
+      "jp": "音声は、裏で続きますか？"
+     },
+     {
+      "sp": 1,
+      "en": "It depends on the platform and how the audio is played. Background behavior is a typical area where you must test on the actual phone, and design a graceful fallback.",
+      "jp": "基盤と、音声の再生方法によります。裏での動作は、実際のスマホで試し、緩やかな代替を設計すべき、典型的な部分です。"
+     }
+    ]
+   },
+   {
+    "t": "第5講：守って、届ける",
+    "l": [
+     {
+      "sp": 0,
+      "en": "What are the main security rules for a mobile web app?",
+      "jp": "モバイルのウェブアプリの、主な安全の決まりは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Use HTTPS only, never put secrets in the front-end code, validate everything on the server, and ask only for the permissions you need.",
+      "jp": "HTTPSだけを使い、秘密をフロントエンドのコードに置かず、全てをサーバーで検証し、必要な許可だけを求めます。"
+     },
+     {
+      "sp": 0,
+      "en": "How do I handle the API key problem for AI features?",
+      "jp": "AI機能のAPIキーの問題は、どう扱いますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Put a small server between the app and the AI service. The server holds the key, checks a token from your app, and enforces limits. This is the pattern from the Web and AI lectures.",
+      "jp": "アプリとAIのサービスの間に、小さなサーバーを置きます。サーバーがキーを持ち、アプリからのトークンを確認し、制限を守らせます。WebとAIの講義の型です。"
+     },
+     {
+      "sp": 0,
+      "en": "How do I publish it?",
+      "jp": "どうやって公開しますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Push to a Git repository and host it on a static hosting service, like GitHub Pages. The pipeline can deploy on every push, with HTTPS provided for you.",
+      "jp": "Gitのリポジトリにプッシュし、GitHub Pagesのような、静的な配信のサービスに置きます。パイプラインが、プッシュのたびに配備でき、HTTPSも提供されます。"
+     },
+     {
+      "sp": 0,
+      "en": "How do I keep the app healthy after release?",
+      "jp": "公開後に、アプリを健全に保つには？"
+     },
+     {
+      "sp": 1,
+      "en": "Version the cache, keep a changelog, test updates on a real phone, and offer a way to export data. Small, regular updates are easier than rare big ones.",
+      "jp": "キャッシュに版を付け、変更の記録を残し、更新を実機で試し、データの書き出しを用意します。小さく定期的な更新が、まれな大きな更新より、楽です。"
+     },
+     {
+      "sp": 0,
+      "en": "What's the secret to keeping up with all these technologies?",
+      "jp": "これほど多くの技術についていく秘訣は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Build small real things with them. Each project connects your lectures: JavaScript, APIs, identity, logging, and AI. Understanding grows through use.",
+      "jp": "それで、小さな本物を作ることです。各プロジェクトが、講義を結びます。JavaScript、API、ID、ログ、AI。理解は、使うことで育ちます。"
+     }
+    ]
+   }
+  ]
+ }
+]

@@ -1,0 +1,291 @@
+[
+ {
+  "id": "lecture-agent",
+  "ic": "🤖",
+  "n": "AIエージェント講義：RAGとツールとMCP（やさしい→難しい）",
+  "hint": "Lecture style on AI agents: Ken teaches Mia how tools extend a model, retrieval-augmented generation, the agent loop, MCP, evaluation, safety limits, prompt injection and human approval, linking to the LLM, API, identity and logging lectures",
+  "level": 4,
+  "keywords": [
+   "script",
+   "lecture",
+   "coding"
+  ],
+  "d": [
+   {
+    "t": "第1講：モデルに手足をつける",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, what is the difference between a chatbot and an AI agent?",
+      "jp": "ケン、チャットボットとAIエージェントの違いは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A chatbot answers with text. An agent can also act: search the web, read files, call APIs, or run code, and then decide what to do next based on the results.",
+      "jp": "チャットボットは、文章で答えます。エージェントは、さらに行動もできます。ウェブを検索し、ファイルを読み、APIを呼び、コードを実行して、その結果をもとに、次にすることを決めます。"
+     },
+     {
+      "sp": 0,
+      "en": "How does a model use a tool?",
+      "jp": "モデルは、道具を、どう使うのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "You describe the tools to it: name, purpose, and inputs. When needed, the model replies with a request, such as \"call this tool with these values.\" Your program runs it and returns the result.",
+      "jp": "道具の名前、目的、入力を、モデルに説明します。必要なとき、モデルは「この値で、この道具を呼んで」という依頼を返します。あなたのプログラムが実行し、結果を戻します。"
+     },
+     {
+      "sp": 0,
+      "en": "So the model doesn't run anything itself?",
+      "jp": "では、モデル自身は、何も実行しないのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Right. The model proposes, and your program decides and executes. That gap is where you put safety checks.",
+      "jp": "そのとおりです。モデルが提案し、あなたのプログラムが決めて、実行します。その隙間が、安全の確認を置く場所です。"
+     },
+     {
+      "sp": 0,
+      "en": "Why are tools so important?",
+      "jp": "なぜ、道具がそれほど重要なのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "They fix the model's weaknesses. A calculator gives exact math, a search gives current facts, and a database gives real records. The model becomes the planner.",
+      "jp": "モデルの弱点を補うからです。計算機は正確な計算を、検索は最新の事実を、データベースは本物の記録を与えます。モデルは、計画を立てる役になります。"
+     },
+     {
+      "sp": 0,
+      "en": "Is that connected to what we learned about APIs?",
+      "jp": "それは、API について学んだことと、つながりますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Directly. Most tools are just API calls with JSON in and out, so everything about status codes, keys, and rate limits still applies.",
+      "jp": "直接つながります。道具の多くは、JSONを出し入れするAPIの呼び出しにすぎないので、ステータスコード、キー、回数制限の話が、そのまま当てはまります。"
+     }
+    ]
+   },
+   {
+    "t": "第2講：RAG（検索で補強する生成）",
+    "l": [
+     {
+      "sp": 0,
+      "en": "What is RAG?",
+      "jp": "RAGとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Retrieval-augmented generation. Before answering, the system searches your documents, finds relevant passages, and puts them into the prompt, so the model answers from them.",
+      "jp": "検索で補強する生成です。答える前に、システムが、あなたの文書を検索し、関連する箇所を見つけ、プロンプトに入れるので、モデルは、それを元に答えます。"
+     },
+     {
+      "sp": 0,
+      "en": "Why not just give the model all my documents?",
+      "jp": "なぜ、全部の文書をモデルに渡さないのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "The context window is limited, and more text costs more. Retrieval selects only what matters for this question.",
+      "jp": "コンテキストウィンドウに限りがあり、文章が多いほど費用もかかります。検索が、この質問に必要なものだけを選びます。"
+     },
+     {
+      "sp": 0,
+      "en": "How does the search find the right passage?",
+      "jp": "検索は、どうやって、正しい箇所を見つけますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Often with embeddings: numbers that represent meaning, so passages with similar meaning are close together. It can find \"refund policy\" even if you typed \"return my money.\"",
+      "jp": "しばしば埋め込みを使います。意味を表す数字で、意味の近い文章が近くに集まります。「返金の方針」を、あなたが「お金を戻したい」と入力しても、見つけられます。"
+     },
+     {
+      "sp": 0,
+      "en": "Does RAG remove hallucinations?",
+      "jp": "RAGで、ハルシネーションは無くなりますか？"
+     },
+     {
+      "sp": 1,
+      "en": "It reduces them, but doesn't remove them. Show the sources next to each answer, so people can check, and let the system say \"not found in the documents.\"",
+      "jp": "減らしますが、無くしません。各回答の隣に出典を示して、人が確かめられるようにし、システムが「文書には見つかりません」と言えるようにします。"
+     },
+     {
+      "sp": 0,
+      "en": "What makes a RAG system fail in practice?",
+      "jp": "実際には、RAGは、何で失敗しますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Messy documents, poor splitting into chunks, and stale data. Quality of the knowledge base matters more than the choice of model. Garbage in, garbage out.",
+      "jp": "整っていない文書、断片への悪い分割、古いデータです。知識の土台の質が、モデルの選択より重要です。ゴミを入れれば、ゴミが出ます。"
+     }
+    ]
+   },
+   {
+    "t": "第3講：エージェントの繰り返し",
+    "l": [
+     {
+      "sp": 0,
+      "en": "How does an agent work through a task?",
+      "jp": "エージェントは、どうやって、作業を進めますか？"
+     },
+     {
+      "sp": 1,
+      "en": "In a loop: look at the goal, decide the next step, use a tool, read the result, and repeat until done. Each step depends on what it just learned.",
+      "jp": "繰り返しです。目標を見て、次の手を決め、道具を使い、結果を読み、終わるまで繰り返します。各手順は、直前に知ったことに左右されます。"
+     },
+     {
+      "sp": 0,
+      "en": "What can go wrong in a loop?",
+      "jp": "繰り返しでは、何が起こり得ますか？"
+     },
+     {
+      "sp": 1,
+      "en": "It can wander, repeat itself, or compound a small mistake over many steps. So set a step limit, a time limit, and a cost limit.",
+      "jp": "迷走したり、同じことを繰り返したり、小さな間違いを、多くの手順で拡大したりします。だから、手順の上限、時間の上限、費用の上限を設けます。"
+     },
+     {
+      "sp": 0,
+      "en": "How do we know the agent did a good job?",
+      "jp": "エージェントが良い仕事をしたと、どう分かりますか？"
+     },
+     {
+      "sp": 1,
+      "en": "With evaluation. Prepare test tasks with known good answers, run the agent on them regularly, and track the results. Without tests, you're just hoping.",
+      "jp": "評価によってです。正解の分かっている試験の課題を用意し、定期的にエージェントで実行し、結果を記録します。試験が無ければ、ただ期待しているだけです。"
+     },
+     {
+      "sp": 0,
+      "en": "Should I let it work in many steps without watching?",
+      "jp": "多くの手順を、見張らずに任せてもよいですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Only for low-risk work. For anything important, keep a person in the loop at the key decisions: before sending, paying, deleting, or changing production.",
+      "jp": "リスクの低い仕事だけです。重要なことは、鍵となる判断で、人を関わらせます。送信、支払い、削除、本番の変更の前です。"
+     },
+     {
+      "sp": 0,
+      "en": "Is a multi-agent system always better?",
+      "jp": "複数のエージェントの仕組みは、常に良いのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "No. More agents mean more cost, more failure points, and harder debugging. Start with one simple agent, and add complexity only when you've measured a need.",
+      "jp": "いいえ。エージェントが増えれば、費用も、失敗の箇所も、デバッグの難しさも増えます。一つの単純なエージェントから始め、必要を測ってから、複雑にします。"
+     }
+    ]
+   },
+   {
+    "t": "第4講：MCPと、つなぐ仕組み",
+    "l": [
+     {
+      "sp": 0,
+      "en": "What is MCP, the Model Context Protocol?",
+      "jp": "MCP、つまりモデルコンテキストプロトコルとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A shared standard for connecting AI applications to tools and data. Instead of writing a custom connection for each pair, a tool offers one standard interface that many apps can use.",
+      "jp": "AIのアプリを、道具やデータにつなぐための、共通の規格です。組み合わせごとに、専用の接続を作る代わりに、道具が一つの標準の入口を提供し、多くのアプリが使えます。"
+     },
+     {
+      "sp": 0,
+      "en": "It sounds like a USB port for AI.",
+      "jp": "AIのための、USBの差し込み口のようですね。"
+     },
+     {
+      "sp": 1,
+      "en": "That's a common comparison, and a good one. One plug shape means you can swap devices without rebuilding the wiring.",
+      "jp": "よくある例えで、良い例えです。差し込み口の形が一つなら、配線を作り直さずに、機器を取り替えられます。"
+     },
+     {
+      "sp": 0,
+      "en": "What should I worry about when connecting a tool?",
+      "jp": "道具をつなぐとき、何を心配すべきですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Trust and permissions. A connected tool can read data or take actions, so only connect sources you trust, and give each the least privilege it needs.",
+      "jp": "信頼と権限です。つながれた道具は、データを読んだり、行動したりできるので、信頼できるものだけをつなぎ、各々に、必要な最小権限を与えます。"
+     },
+     {
+      "sp": 0,
+      "en": "How does that relate to identity?",
+      "jp": "それは、IDとどう関わりますか？"
+     },
+     {
+      "sp": 1,
+      "en": "An agent acts on someone's behalf, so it needs its own identity, scoped tokens, and an audit trail. Think managed identity and OAuth consent from the earlier lectures.",
+      "jp": "エージェントは、誰かの代わりに行動するので、専用のID、範囲を絞ったトークン、監査の記録が必要です。以前の講義の、マネージドIDとOAuthの同意を思い出してください。"
+     },
+     {
+      "sp": 0,
+      "en": "Can a connected data source attack the agent?",
+      "jp": "つながれたデータの出所が、エージェントを攻撃できますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Yes. That's prompt injection: a web page or email can contain instructions aimed at the model. Treat all retrieved content as untrusted data, never as commands.",
+      "jp": "はい。それがプロンプトインジェクションで、ウェブページやメールに、モデルを狙った指示が含まれていることがあります。取得した内容は全て、信頼できないデータとして扱い、命令としては扱いません。"
+     }
+    ]
+   },
+   {
+    "t": "第5講：安全に運用する",
+    "l": [
+     {
+      "sp": 0,
+      "en": "What are the main safety layers for an agent?",
+      "jp": "エージェントの、主な安全の層は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Least privilege, human approval for risky actions, input and output checks, limits on steps and spending, and logs of everything it does.",
+      "jp": "最小権限、リスクのある行動への人の承認、入力と出力の確認、手順と費用の上限、そして、行ったこと全ての記録です。"
+     },
+     {
+      "sp": 0,
+      "en": "Why log everything?",
+      "jp": "なぜ、全てを記録するのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "When an agent behaves strangely, the log shows the prompt, the tool calls, and the results. Without it, you can't reproduce or explain what happened.",
+      "jp": "エージェントが奇妙に動いたとき、ログが、プロンプト、道具の呼び出し、結果を示します。無ければ、何が起きたかを、再現も説明もできません。"
+     },
+     {
+      "sp": 0,
+      "en": "What should the agent never be allowed to do alone?",
+      "jp": "エージェントに、単独でさせてはいけないことは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Irreversible or high-impact actions: deleting data, moving money, changing access, or sending messages to customers. Require approval, and make the approval screen clear.",
+      "jp": "取り消せない、または影響の大きい行動です。データの削除、お金の移動、アクセスの変更、顧客へのメッセージの送信。承認を必須にし、承認の画面を分かりやすくします。"
+     },
+     {
+      "sp": 0,
+      "en": "How do I start learning to build one?",
+      "jp": "作り方を学ぶには、どう始めますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Build a tiny agent in Python with one safe tool, like reading a file. Add logging, add a step limit, then add a second tool. Grow it slowly, and test as you go.",
+      "jp": "Pythonで、ファイルを読むような、安全な道具一つだけの、小さなエージェントを作ります。ログを足し、手順の上限を足し、次に二つ目の道具を足します。ゆっくり育て、進みながら試します。"
+     },
+     {
+      "sp": 0,
+      "en": "How should I keep up with such fast change?",
+      "jp": "こんなに速い変化に、どうついていくべきですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Learn the stable ideas underneath: APIs, identity, logging, testing, least privilege. Tools and models will change monthly, but those foundations won't.",
+      "jp": "その下にある、変わらない考えを学びます。API、ID、ログ、試験、最小権限。道具やモデルは、毎月変わりますが、それらの土台は変わりません。"
+     }
+    ]
+   }
+  ]
+ }
+]

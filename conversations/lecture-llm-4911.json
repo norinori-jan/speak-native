@@ -1,0 +1,291 @@
+[
+ {
+  "id": "lecture-llm",
+  "ic": "🧠",
+  "n": "生成AI講義：大規模言語モデルの仕組み（やさしい→難しい）",
+  "hint": "Lecture style on generative AI: Ken teaches Mia what a large language model is, tokens and context, how it is trained, why it hallucinates, how to prompt and verify it, and what it means for work and security, linking to Python, APIs, logs and identity",
+  "level": 3,
+  "keywords": [
+   "script",
+   "lecture",
+   "coding"
+  ],
+  "d": [
+   {
+    "t": "第1講：生成AIとは何か",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, everyone talks about generative AI. What is it, in simple words?",
+      "jp": "ケン、皆が生成AIの話をします。簡単な言葉で言うと、何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "It's software that creates new text, images, code, or sound, based on patterns it learned from a huge amount of examples.",
+      "jp": "大量の例から学んだパターンをもとに、新しい文章、画像、コード、音を作り出すソフトウェアです。"
+     },
+     {
+      "sp": 0,
+      "en": "And a large language model?",
+      "jp": "大規模言語モデルとは？"
+     },
+     {
+      "sp": 1,
+      "en": "A large language model, or LLM, is the kind that works with text. You give it text, and it predicts what text should come next, one small piece at a time.",
+      "jp": "大規模言語モデル、略してLLMは、文章を扱う種類です。文章を与えると、次に来るべき文章を、小さな単位で一つずつ予測します。"
+     },
+     {
+      "sp": 0,
+      "en": "That's all it does? Predict the next piece?",
+      "jp": "それだけですか？次の一つを予測するだけ？"
+     },
+     {
+      "sp": 1,
+      "en": "At its core, yes. But predicting well across billions of examples gives surprising abilities: summarizing, translating, explaining, and writing code.",
+      "jp": "根本は、そうです。ただ、何十億もの例を通して上手に予測できると、要約、翻訳、説明、コードの作成など、驚くほどの能力が生まれます。"
+     },
+     {
+      "sp": 0,
+      "en": "Does it understand like a person?",
+      "jp": "人間のように、理解しているのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "That's debated. It's safest to say it is very good at patterns of language, and not reliable like a calculator or a database. That difference matters a lot.",
+      "jp": "それは議論があります。言語のパターンが非常に得意だが、計算機やデータベースのような確実さは無い、と言うのが最も安全です。その違いが、とても重要です。"
+     },
+     {
+      "sp": 0,
+      "en": "Why did it suddenly become so powerful?",
+      "jp": "なぜ、突然これほど強力になったのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Three things came together: much more data, much more computing power, and a better design called the transformer. Scale made a difference.",
+      "jp": "三つが同時にそろいました。はるかに多いデータ、はるかに多い計算能力、そしてトランスフォーマーという、より良い設計です。規模が、差を生みました。"
+     }
+    ]
+   },
+   {
+    "t": "第2講：トークンとコンテキスト",
+    "l": [
+     {
+      "sp": 0,
+      "en": "I keep hearing the word token. What is it?",
+      "jp": "トークンという言葉をよく聞きます。何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A token is a small piece of text, often part of a word. The model reads and writes in tokens, not letters. Roughly, a short English word is one or two tokens.",
+      "jp": "トークンは、文章の小さな断片で、多くは単語の一部です。モデルは、文字ではなくトークンで読み書きします。おおまかに、短い英単語は一つか二つのトークンです。"
+     },
+     {
+      "sp": 0,
+      "en": "Why does that matter to me?",
+      "jp": "それは、私にとってなぜ重要ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Because limits and prices are counted in tokens. And Japanese often uses more tokens than English for the same meaning, so it can cost more and fill the limit faster.",
+      "jp": "制限も料金も、トークンで数えるからです。そして日本語は、同じ意味でも、英語より多くのトークンを使うことが多く、費用がかさみ、制限も早く埋まります。"
+     },
+     {
+      "sp": 0,
+      "en": "What is the context window?",
+      "jp": "コンテキストウィンドウとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "The amount of text the model can consider at once: your question, the earlier conversation, and any documents you provide. Beyond it, the model simply doesn't see the older text.",
+      "jp": "モデルが一度に考慮できる文章の量です。あなたの質問、これまでの会話、渡した資料。その外にある古い文章は、モデルには見えません。"
+     },
+     {
+      "sp": 0,
+      "en": "Does the model remember me between chats?",
+      "jp": "モデルは、会話の合間に、私を覚えていますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Not by itself. Each request starts fresh. Any \"memory\" is extra text that the application saves and puts back into the context for you.",
+      "jp": "それ自体は覚えていません。各リクエストは、新しく始まります。「記憶」と呼ばれるものは、アプリが保存して、あなたのために、文脈に戻す追加の文章です。"
+     },
+     {
+      "sp": 0,
+      "en": "So the application does the remembering.",
+      "jp": "では、覚えているのは、アプリなのですね。"
+     },
+     {
+      "sp": 1,
+      "en": "Exactly. That's an important design idea. The model is the engine, and the application around it provides memory, tools, and rules.",
+      "jp": "まさにそうです。大切な設計の考え方です。モデルはエンジンで、その周りのアプリが、記憶、道具、規則を与えます。"
+     }
+    ]
+   },
+   {
+    "t": "第3講：どうやって学ぶか",
+    "l": [
+     {
+      "sp": 0,
+      "en": "How is an LLM trained?",
+      "jp": "LLMは、どうやって訓練されるのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "First, pretraining: it reads a vast amount of text and learns to predict the next piece. This builds general knowledge of language and the world.",
+      "jp": "まず事前学習です。膨大な文章を読み、次の断片を予測することを学びます。これが、言語と世界についての一般的な知識を作ります。"
+     },
+     {
+      "sp": 0,
+      "en": "And then?",
+      "jp": "その後は？"
+     },
+     {
+      "sp": 1,
+      "en": "Fine-tuning and feedback. People show it good answers and rate its responses, so it becomes helpful, polite, and safer, instead of just continuing text.",
+      "jp": "微調整とフィードバックです。人が良い答えを示し、返答を評価するので、ただ文章を続けるだけでなく、役に立ち、丁寧で、より安全になります。"
+     },
+     {
+      "sp": 0,
+      "en": "Does the model learn from my chats right away?",
+      "jp": "モデルは、私の会話から、すぐに学びますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Normally not. The model is fixed after training. Whether your data is used for future training depends on the service's policy, so read it before pasting sensitive information.",
+      "jp": "通常は学びません。モデルは、訓練の後は固定されます。あなたのデータが、将来の訓練に使われるかは、サービスの方針によるので、機密情報を貼る前に読んでください。"
+     },
+     {
+      "sp": 0,
+      "en": "Why does the model not know recent events?",
+      "jp": "なぜ、モデルは、最近の出来事を知らないのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Because its knowledge stops at a training cutoff date. For current facts, it needs a search tool or documents you supply.",
+      "jp": "知識が、学習の締め切り日で止まっているからです。最新の事実には、検索の道具か、あなたが渡す資料が必要です。"
+     },
+     {
+      "sp": 0,
+      "en": "Where does its knowledge come from?",
+      "jp": "その知識は、どこから来ますか？"
+     },
+     {
+      "sp": 1,
+      "en": "From public text and licensed or curated data. It's a compressed pattern of that text, not a copy, which is why it can be wrong and can't always cite a source.",
+      "jp": "公開された文章や、許諾を得た、または選別されたデータからです。その文章の圧縮されたパターンで、コピーではありません。だから間違えることがあり、いつも出典を示せるわけでもありません。"
+     }
+    ]
+   },
+   {
+    "t": "第4講：ハルシネーションと使い方",
+    "l": [
+     {
+      "sp": 0,
+      "en": "What is a hallucination?",
+      "jp": "ハルシネーションとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "When the model states something false with complete confidence: a fake quote, a wrong number, a function that doesn't exist. It produces plausible text, not verified truth.",
+      "jp": "モデルが、完全な自信を持って、偽のことを述べることです。偽の引用、間違った数字、存在しない関数。もっともらしい文章を作るのであって、確かめられた真実ではありません。"
+     },
+     {
+      "sp": 0,
+      "en": "Why does it happen?",
+      "jp": "なぜ起きるのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Because the goal is to continue text plausibly. When it lacks knowledge, it may still produce something that sounds right. Fluency is not accuracy.",
+      "jp": "目的が、もっともらしく文章を続けることだからです。知識が無いときでも、正しそうに聞こえるものを作ることがあります。流暢さは、正確さではありません。"
+     },
+     {
+      "sp": 0,
+      "en": "How do I reduce the risk?",
+      "jp": "リスクを減らすには、どうしますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Give it the source material, ask it to quote from it, tell it to say \"I don't know\" when unsure, and always verify important facts independently.",
+      "jp": "元の資料を渡し、そこから引用させ、自信がないときは「分からない」と言うよう指示し、重要な事実は、必ず別の方法で確かめます。"
+     },
+     {
+      "sp": 0,
+      "en": "How do I write a good prompt?",
+      "jp": "良い指示文は、どう書きますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Be specific: the goal, the context, the format you want, and an example if possible. A clear request beats a clever trick.",
+      "jp": "具体的にします。目的、文脈、望む形式、できれば例。分かりやすい依頼は、巧妙な技に勝ります。"
+     },
+     {
+      "sp": 0,
+      "en": "What is it good at, and what should I not trust it with?",
+      "jp": "何が得意で、何を任せるべきではないですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Good: drafting, summarizing, explaining, brainstorming, and code help. Be careful with: exact math, legal or medical decisions, and anything where one wrong detail causes harm.",
+      "jp": "得意なのは、下書き、要約、説明、アイデア出し、コードの支援です。注意が必要なのは、正確な計算、法律や医療の判断、一つの細部の間違いが害を生むことです。"
+     }
+    ]
+   },
+   {
+    "t": "第5講：仕事とセキュリティと他の分野とのつながり",
+    "l": [
+     {
+      "sp": 0,
+      "en": "How do programs use an LLM?",
+      "jp": "プログラムは、LLMをどう使いますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Through an API. You send text and parameters as JSON, and you get text back. It's exactly the pattern from the Web lecture, and Python makes it easy.",
+      "jp": "APIを通してです。文章とパラメーターをJSONで送り、文章が返ってきます。Web講義と全く同じ型で、Pythonなら簡単です。"
+     },
+     {
+      "sp": 0,
+      "en": "What about the API key?",
+      "jp": "APIキーは、どうですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Same rules: keep it on a server, never in a web page or in Git, and set spending limits. AI calls cost money per token, so a leaked key becomes a bill.",
+      "jp": "同じ決まりです。サーバーに置き、ウェブページやGitには決して入れず、使用額の上限を設定します。AIの呼び出しは、トークンごとに費用がかかるので、漏れたキーは、請求書になります。"
+     },
+     {
+      "sp": 0,
+      "en": "What security risks are specific to AI?",
+      "jp": "AI特有のセキュリティ上の危険は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Sensitive data pasted into prompts, prompt injection, where hidden instructions in a document steer the model, and over-trusting its output, like running code it wrote without reading it.",
+      "jp": "プロンプトに貼られた機密データ、文書に隠された指示がモデルを操るプロンプトインジェクション、そして出力を信じすぎること、例えば、書かれたコードを読まずに実行することです。"
+     },
+     {
+      "sp": 0,
+      "en": "How do logs and identity connect to AI?",
+      "jp": "ログやIDは、AIとどうつながりますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Treat an AI feature like any service: authenticate users, log requests and decisions, watch for abuse and cost spikes. The logging lecture applies directly.",
+      "jp": "AIの機能も、他のサービスと同じに扱います。利用者を認証し、リクエストと判断を記録し、悪用や費用の急増を見張ります。ログ講義が、そのまま当てはまります。"
+     },
+     {
+      "sp": 0,
+      "en": "How should I think about my own work in this era?",
+      "jp": "この時代の、自分の仕事を、どう考えるべきですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Use AI as a fast assistant, and keep the judgment yourself. Fundamentals matter more, not less, because you must be able to check what it gives you.",
+      "jp": "AIを、速い助手として使い、判断は自分が持ちます。基礎は、重要でなくなるのではなく、より重要になります。AIが出すものを、自分で確かめられなければならないからです。"
+     }
+    ]
+   }
+  ]
+ }
+]
