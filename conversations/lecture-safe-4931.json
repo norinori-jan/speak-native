@@ -1,0 +1,291 @@
+[
+ {
+  "id": "lecture-safe",
+  "ic": "🧭",
+  "n": "安全な設計のまとめ講義：暗号・合言葉・漏えい・エージェント（やさしい→難しい）",
+  "hint": "Lecture style summary on safe design: Ken teaches Mia to leave cryptography to proven tools, how private shared word codes like Nemi-go differ from encryption, how to treat passphrases, what to do when something was public, and how to work safely with AI agents that write code, linking to the cryptography, identity, Git, security operations, logging, DevOps and AI lectures",
+  "level": 4,
+  "keywords": [
+   "script",
+   "lecture",
+   "coding"
+  ],
+  "d": [
+   {
+    "t": "第1講：暗号は専門に任せる",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, I want to protect my apps' data. Can I design my own encryption?",
+      "jp": "ケン、アプリのデータを守りたいです。自分で暗号を設計してもいいですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Please don't. Cryptography is the one area where being clever is dangerous. Use standard, well-reviewed libraries and let the specialists' work protect you.",
+      "jp": "やめてください。暗号は、巧妙さが危険になる、唯一の分野です。標準で、十分に検証されたライブラリを使い、専門家の仕事に、守ってもらいます。"
+     },
+     {
+      "sp": 0,
+      "en": "Why is a homemade method so risky?",
+      "jp": "なぜ、自作の方式は、そんなに危険なのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Because it can look perfectly secure to its author and still be easy to break. Real algorithms survive years of attacks by experts around the world. Yours hasn't been tested like that.",
+      "jp": "作った本人には完璧に見えても、簡単に破れることがあるからです。本物の方式は、世界中の専門家による、何年もの攻撃を生き延びています。あなたのものは、そのように試されていません。"
+     },
+     {
+      "sp": 0,
+      "en": "So what do I decide myself?",
+      "jp": "では、自分で決めるのは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "How to use the tools correctly: which standard method to pick, where keys live, who can access them, and how they are replaced. Most real failures are in these choices, not in the math.",
+      "jp": "道具を、正しく使う方法です。どの標準の方式を選ぶか、鍵をどこに置くか、誰が触れるか、どう取り替えるか。実際の失敗の大半は、数学でなく、この選択にあります。"
+     },
+     {
+      "sp": 0,
+      "en": "Does the browser have such tools?",
+      "jp": "ブラウザには、そのような道具がありますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Yes, built-in cryptography features that apps can call. Use those instead of writing your own. They're fast and reviewed, and they keep keys non-extractable when configured that way.",
+      "jp": "はい、アプリが呼べる、組み込みの暗号の機能があります。自分で書く代わりに、それを使います。速く、検証されていて、設定すれば、鍵を取り出せない状態に保てます。"
+     },
+     {
+      "sp": 0,
+      "en": "Is there a short rule to remember?",
+      "jp": "覚えやすい、短い決まりはありますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Don't invent, don't hide secrets in code, and don't skip updates. Standard tools, safe keys, and regular patching cover most of what an individual developer needs.",
+      "jp": "発明しない、秘密をコードに隠さない、更新を怠らない。標準の道具、安全な鍵、定期的な更新で、個人の開発者に必要なことの大半を、カバーできます。"
+     }
+    ]
+   },
+   {
+    "t": "第2講：二人だけの言葉と、本物の暗号",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, I have a private word code with my AI called Nemi-go. Is that a kind of encryption?",
+      "jp": "ケン、私は、AIとの間で、ネミ語という私的な言葉を持っています。それは、暗号の一種ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "It's a wonderful shorthand, but it's not encryption. A private vocabulary hides meaning only from people who don't know it. Anyone who sees enough examples can learn the pattern.",
+      "jp": "素晴らしい略語ですが、暗号ではありません。私的な語彙は、それを知らない人にだけ、意味を隠します。十分な例を見た人は、誰でも、その型を学べます。"
+     },
+     {
+      "sp": 0,
+      "en": "Then what is it good for?",
+      "jp": "では、何に役立ちますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Speed and clarity between you and your AI: short labels for ideas, projects, and rules. It saves words and keeps context. Think of it as a shared naming convention.",
+      "jp": "あなたとAIの間の、速さと分かりやすさです。考え、プロジェクト、決まりへの、短い札。言葉を節約し、文脈を保ちます。共有の、命名の慣習だと考えてください。"
+     },
+     {
+      "sp": 0,
+      "en": "Can I put secrets into it?",
+      "jp": "秘密を、そこに入れてもいいですか？"
+     },
+     {
+      "sp": 1,
+      "en": "No. Never put passwords, keys, or private data into any word code and then send it through a chat or a file. Anything typed to an AI service may be stored by that service, according to its policy.",
+      "jp": "いいえ。パスワード、鍵、私的なデータを、言葉の符丁に入れて、チャットやファイルで送ってはいけません。AIのサービスに入力したものは、その方針に従い、サービス側に保存されることがあります。"
+     },
+     {
+      "sp": 0,
+      "en": "So how do I keep real secrets safe?",
+      "jp": "では、本物の秘密は、どう守りますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Keep them out of the conversation entirely. Store them in a password manager or secret store, and give your AI only the names of things, never their values.",
+      "jp": "会話の外に、完全に置きます。パスワード管理ツールや秘密の保管庫に入れ、AIには、物の名前だけを渡し、値は決して渡しません。"
+     },
+     {
+      "sp": 0,
+      "en": "What if two programs need to exchange protected data using words?",
+      "jp": "二つのプログラムが、言葉を使って、保護されたデータを交換する必要があるときは？"
+     },
+     {
+      "sp": 1,
+      "en": "Use a passphrase of several random words as input to a standard key-derivation function, then encrypt with a standard method. The words are the secret; the tools do the protecting.",
+      "jp": "ランダムな複数の単語の合言葉を、標準の鍵導出関数への入力にし、標準の方式で暗号化します。単語が秘密で、道具が守る仕事をします。"
+     }
+    ]
+   },
+   {
+    "t": "第3講：公開してしまったら、全部取り替える",
+    "l": [
+     {
+      "sp": 0,
+      "en": "I realized something I built was public. What do I do?",
+      "jp": "作ったものが、公開されていたと気づきました。どうすればいいですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Assume anything inside it is exposed. Revoke and replace every key, token, and password that was in it, starting with the most powerful ones. Replacing everything, as you did, is exactly right.",
+      "jp": "その中にあったものは、全て露出したと考えます。中にあった全ての鍵、トークン、パスワードを、最も強力なものから、無効にして取り替えます。あなたがやったように、全てを取り替えるのが、まさに正しいです。"
+     },
+     {
+      "sp": 0,
+      "en": "Why is the order important?",
+      "jp": "なぜ、順番が大切なのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Speed. Attackers and automated scanners look for exposed secrets within minutes. Making the old ones useless comes first. Cleaning the repository history is secondary.",
+      "jp": "速さです。攻撃者や自動の検索の仕組みは、露出した秘密を、数分で探します。古いものを使えなくすることが先で、リポジトリの履歴の掃除は、その次です。"
+     },
+     {
+      "sp": 0,
+      "en": "How do I check if anyone used the old keys?",
+      "jp": "古い鍵が、誰かに使われたか、どう確認しますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Look at the logs of each service: sign-ins, API calls, and billing. Search for activity from unknown places or at odd times. This is where good logging pays off, as in the logging lecture.",
+      "jp": "各サービスのログを見ます。サインイン、APIの呼び出し、請求。知らない場所や、変な時間の活動を探します。ログ講義のとおり、良いログが、ここで役立ちます。"
+     },
+     {
+      "sp": 0,
+      "en": "What about the data that was visible?",
+      "jp": "見えていたデータは、どうですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Think about what it contained. If it included other people's information, you may have notification duties. Decide what was exposed, write it down, and fix the cause so it doesn't happen again.",
+      "jp": "何が入っていたかを考えます。他の人の情報が含まれていれば、通知の義務があるかもしれません。何が露出したかを決め、書き留め、繰り返さないように、原因を直します。"
+     },
+     {
+      "sp": 0,
+      "en": "How do I prevent it next time?",
+      "jp": "次回は、どう防ぎますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Keep secrets out of code with environment variables or a secret store, add a pre-commit check that scans for keys, and review visibility settings before pushing anything new.",
+      "jp": "環境変数や秘密の保管庫で、秘密をコードの外に置き、鍵を検査する、コミット前の確認を足し、新しいものを公開する前に、公開範囲の設定を確認します。"
+     }
+    ]
+   },
+   {
+    "t": "第4講：エージェントに実装させる",
+    "l": [
+     {
+      "sp": 0,
+      "en": "An AI agent is writing code for my apps now. What should I watch for?",
+      "jp": "今は、AIエージェントが、アプリのコードを書いています。何に気を付けるべきですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Treat it like a fast, capable junior colleague: very useful, but it needs clear limits and its work must be reviewed. Never give it more access than the task needs.",
+      "jp": "速くて有能な、新人の同僚のように扱います。とても役に立ちますが、明確な制限が必要で、作業は確認されなければなりません。仕事に必要以上のアクセスは、決して与えません。"
+     },
+     {
+      "sp": 0,
+      "en": "What access should it get?",
+      "jp": "どんなアクセスを与えるべきですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Only the specific repository and folder it works on, no production secrets, and no permission to publish or delete without approval. Least privilege protects you when it makes a mistake.",
+      "jp": "作業する、特定のリポジトリとフォルダーだけ。本番の秘密は無し。承認なしの公開や削除の権限も無し。最小権限が、間違いをしたときに、あなたを守ります。"
+     },
+     {
+      "sp": 0,
+      "en": "How do I review its code?",
+      "jp": "そのコードは、どう確認しますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Read the changes as a diff, run the tests, and check especially for hardcoded secrets, disabled security checks, and unfamiliar libraries. Don't merge what you don't understand.",
+      "jp": "変更を、差分として読み、試験を実行し、特に、直接書かれた秘密、無効にされた安全確認、見慣れないライブラリを確認します。理解していないものは、取り込みません。"
+     },
+     {
+      "sp": 0,
+      "en": "What about the things I tell the agent?",
+      "jp": "エージェントに伝えることは、どうですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Don't paste keys, tokens, or private memos into prompts. Describe the task, and reference secrets by name only. Remember that prompts can be logged or retained.",
+      "jp": "鍵、トークン、私的なメモを、プロンプトに貼りません。作業を説明し、秘密は、名前だけで指します。プロンプトは、記録されたり、保持されたりすることがあるのを、覚えておきます。"
+     },
+     {
+      "sp": 0,
+      "en": "How do I keep a record of what the agent did?",
+      "jp": "エージェントが何をしたかの、記録はどう残しますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Use Git for every change, with clear commit messages, so each step can be reviewed and undone. That gives you the audit trail we talked about in the DevOps lecture.",
+      "jp": "全ての変更にGitを使い、分かりやすいコミットメッセージを付け、各手順を確認でき、元に戻せるようにします。DevOps講義で話した、監査の記録が、得られます。"
+     }
+    ]
+   },
+   {
+    "t": "第5講：全てをつなげるチェックリスト",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Can you connect everything into one checklist?",
+      "jp": "全部を、一つのチェックリストに、つなげてもらえますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Gladly. First, data: choose the right database and back it up, as in the SQL and cloud lectures. Second, secrets: out of code, in a store, rotated regularly.",
+      "jp": "喜んで。まずデータ。SQLとクラウドの講義のように、適切なデータベースを選び、バックアップを取ります。次に秘密。コードの外の保管庫に置き、定期的に取り替えます。"
+     },
+     {
+      "sp": 0,
+      "en": "And the communication parts?",
+      "jp": "通信の部分は？"
+     },
+     {
+      "sp": 1,
+      "en": "Third, in transit: HTTPS with valid certificates, from the TLS lecture. Fourth, history: use Git carefully, never commit secrets, and protect branches, from the Git lecture.",
+      "jp": "三つ目は、通信中。TLS講義の、有効な証明書を使ったHTTPSです。四つ目は、履歴。Git講義のとおり、Gitを慎重に使い、秘密は決してコミットせず、ブランチを守ります。"
+     },
+     {
+      "sp": 0,
+      "en": "What about detection and response?",
+      "jp": "検知と対応は？"
+     },
+     {
+      "sp": 1,
+      "en": "Fifth, watching: central logs and alerts, from the logging lecture. Sixth, response: a plan for revoking keys and investigating with KQL, from the security operations lecture, and devices managed with Intune.",
+      "jp": "五つ目は、見張り。ログ講義の、集中したログとアラートです。六つ目は、対応。セキュリティ運用講義の、鍵を無効にする計画と、KQLでの調査、そしてIntuneで管理された端末です。"
+     },
+     {
+      "sp": 0,
+      "en": "And the modern tools?",
+      "jp": "現代の道具は？"
+     },
+     {
+      "sp": 1,
+      "en": "Seventh, AI and automation: least privilege for agents, human approval for risky actions, from the AI lectures. Eighth, delivery: pipelines and Kubernetes configured as code and reviewed, from the DevOps and Kubernetes lectures.",
+      "jp": "七つ目は、AIと自動化。AIの講義の、エージェントへの最小権限と、危険な操作への人の承認です。八つ目は、配信。DevOpsとKubernetesの講義の、コードで設定され、確認されるパイプラインです。"
+     },
+     {
+      "sp": 0,
+      "en": "What is the single sentence to remember?",
+      "jp": "覚えておくべき、一文は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Use proven tools, keep secrets out of sight, limit every access, record what happens, and replace quickly when something leaks. That sentence covers all eight lectures.",
+      "jp": "実績のある道具を使い、秘密を見えない所に置き、全てのアクセスを制限し、起きたことを記録し、漏れたら素早く取り替える。この一文が、八つの講義の全てを覆います。"
+     }
+    ]
+   }
+  ]
+ }
+]
