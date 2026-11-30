@@ -1,0 +1,291 @@
+[
+ {
+  "id": "lecture-attack",
+  "ic": "🎭",
+  "n": "サイバー攻撃の手口講義：攻撃を知って守る（やさしい→難しい）",
+  "hint": "Lecture style on how cyber attacks work, for defense: Ken teaches Mia the attack lifecycle, phishing and social engineering, malware and ransomware, web and identity attacks, supply chain and insider risks, and the defensive habits that break each stage, linking to the security operations, identity, logging and network lectures",
+  "level": 4,
+  "keywords": [
+   "script",
+   "lecture",
+   "coding"
+  ],
+  "d": [
+   {
+    "t": "第1講：攻撃の全体像",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, how do attacks usually unfold?",
+      "jp": "ケン、攻撃は、普通、どう進みますか？"
+     },
+     {
+      "sp": 1,
+      "en": "In stages: research, getting in, gaining more access, moving around, reaching the goal like stealing data, and covering tracks. Defenders can break the chain at any stage.",
+      "jp": "段階を踏みます。調査、侵入、より多くの権限の獲得、内部での移動、データを盗むなどの目的の達成、痕跡の消去。守る側は、どの段階でも、その連鎖を断てます。"
+     },
+     {
+      "sp": 0,
+      "en": "Who attacks, and why?",
+      "jp": "誰が、なぜ攻撃するのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Criminals mostly want money, through ransomware or fraud. Some groups want secrets, some want disruption, and some are insiders with a grievance. Motive shapes the method.",
+      "jp": "犯罪者の多くは、ランサムウェアや詐欺で、お金を求めます。秘密を求める集団、混乱を求める集団、不満を持つ内部の人もいます。動機が、手口を形作ります。"
+     },
+     {
+      "sp": 0,
+      "en": "Do attackers use advanced hacking mostly?",
+      "jp": "攻撃者は、高度なハッキングを、主に使うのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Usually not. Most break in through stolen passwords, phishing, and unpatched systems. The boring basics, done well, stop the majority of attacks.",
+      "jp": "たいてい違います。多くは、盗まれたパスワード、フィッシング、更新されていないシステムから入ります。退屈な基本を、きちんとやれば、攻撃の大半を止められます。"
+     },
+     {
+      "sp": 0,
+      "en": "Why should defenders learn attacker methods?",
+      "jp": "なぜ、守る側が、攻撃者の手口を学ぶのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "To know what traces each step leaves, and where to place defenses. We study this to protect, and always within legal and authorized limits.",
+      "jp": "各段階が、どんな痕跡を残し、どこに守りを置くかを知るためです。守るために学ぶもので、常に、法と許可の範囲内で行います。"
+     },
+     {
+      "sp": 0,
+      "en": "What is the idea of defense in depth?",
+      "jp": "多層防御の考えとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Many layers, so one failure isn't fatal: strong identity, patched systems, network limits, monitoring, and backups. Attackers must beat all of them, and you only need one to catch them.",
+      "jp": "多くの層を重ね、一つの失敗が致命的にならないようにします。強いID、更新されたシステム、ネットワークの制限、監視、バックアップ。攻撃者は全てを破る必要があり、こちらは一つで捕まえられます。"
+     }
+    ]
+   },
+   {
+    "t": "第2講：人をだます攻撃",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Why is phishing so effective?",
+      "jp": "なぜ、フィッシングは、これほど効果的なのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Because it targets people, not machines. A message creates urgency or fear, like \"your account will be closed,\" so people click before thinking.",
+      "jp": "機械でなく、人を狙うからです。「アカウントが閉鎖されます」のように、緊急さや恐れを作り、人が、考える前にクリックします。"
+     },
+     {
+      "sp": 0,
+      "en": "What are the signs of a phishing message?",
+      "jp": "フィッシングのメッセージの、兆候は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Urgency, unexpected requests, mismatched sender addresses, links that go somewhere else, and requests for passwords or payments. When in doubt, go to the real site yourself.",
+      "jp": "緊急さ、予期しない依頼、送信者のアドレスの不一致、別の場所に行くリンク、パスワードや支払いの要求です。迷ったら、自分で本物のサイトに行きます。"
+     },
+     {
+      "sp": 0,
+      "en": "What is spear phishing?",
+      "jp": "スピアフィッシングとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A targeted version, written for a specific person using information about them, like their boss or project. It's far more convincing than mass emails.",
+      "jp": "特定の人に向けて、上司やプロジェクトなどの、その人の情報を使って書く、狙い撃ちの版です。大量のメールより、はるかに説得力があります。"
+     },
+     {
+      "sp": 0,
+      "en": "What about phone and message scams?",
+      "jp": "電話やメッセージの詐欺は？"
+     },
+     {
+      "sp": 1,
+      "en": "Same psychology: a fake bank, a fake manager asking for gift cards, a fake delivery notice. Verify through a second, trusted channel before acting on any request involving money or access.",
+      "jp": "同じ心理です。偽の銀行、ギフトカードを求める偽の上司、偽の配達の通知。お金やアクセスに関わる依頼は、行動の前に、第二の、信頼できる経路で確認します。"
+     },
+     {
+      "sp": 0,
+      "en": "What defenses work best?",
+      "jp": "最も効く守りは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Phishing-resistant sign-in like passkeys, a culture where reporting is rewarded, email filtering, and regular practice. Blame makes people hide mistakes, which helps the attacker.",
+      "jp": "パスキーのような、フィッシングに強いサインイン、報告が評価される文化、メールの選別、定期的な練習です。責めれば、人が間違いを隠し、攻撃者を助けます。"
+     }
+    ]
+   },
+   {
+    "t": "第3講：マルウェアとランサムウェア",
+    "l": [
+     {
+      "sp": 0,
+      "en": "What is malware?",
+      "jp": "マルウェアとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Malicious software: viruses, trojans that pretend to be useful, spyware that watches you, and ransomware that locks your files. They arrive through attachments, downloads, and exploited vulnerabilities.",
+      "jp": "悪意のあるソフトウェアです。ウイルス、役に立つふりをするトロイの木馬、あなたを見張るスパイウェア、ファイルを閉じ込めるランサムウェア。添付、ダウンロード、悪用された脆弱性から入ります。"
+     },
+     {
+      "sp": 0,
+      "en": "How does ransomware work?",
+      "jp": "ランサムウェアは、どう動きますか？"
+     },
+     {
+      "sp": 1,
+      "en": "It encrypts files and demands payment for the key. Modern groups also steal the data first and threaten to publish it, so backups alone don't remove the pressure.",
+      "jp": "ファイルを暗号化し、鍵の代金を要求します。最近の集団は、先にデータを盗み、公開すると脅すので、バックアップだけでは、圧力は消えません。"
+     },
+     {
+      "sp": 0,
+      "en": "What is the best protection?",
+      "jp": "最良の守りは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Tested offline or immutable backups, fast patching, endpoint protection, least privilege, and network segmentation so one infected machine can't reach everything.",
+      "jp": "試した、切り離された、または書き換えられないバックアップ、素早い更新、端末の保護、最小権限、そして、感染した一台が全てに届かないようにする、ネットワークの分割です。"
+     },
+     {
+      "sp": 0,
+      "en": "What should we do if we're hit?",
+      "jp": "被害に遭ったら、どうしますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Isolate affected devices, preserve evidence, follow the incident response plan, and involve the right people early. Decisions about payment are made by leadership with expert and legal advice.",
+      "jp": "影響を受けた端末を切り離し、証拠を保全し、インシデント対応の計画に従い、必要な人を早く関わらせます。支払いの判断は、専門家と法的な助言を得て、経営が行います。"
+     },
+     {
+      "sp": 0,
+      "en": "How does device management help?",
+      "jp": "端末の管理は、どう役立ちますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Intune and Defender keep systems patched, enforce protection, and can isolate a suspicious device quickly. That's the device-management lecture applied.",
+      "jp": "IntuneとDefenderが、システムの更新を保ち、保護を強制し、怪しい端末を素早く切り離せます。端末管理講義の実践です。"
+     }
+    ]
+   },
+   {
+    "t": "第4講：ウェブとIDへの攻撃、そして供給網",
+    "l": [
+     {
+      "sp": 0,
+      "en": "What are the common web attacks?",
+      "jp": "ウェブへの、よくある攻撃は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Injection, where input is treated as commands; cross-site scripting, where malicious scripts run in a user's browser; and broken access control. All come from trusting user input too much.",
+      "jp": "入力が、命令として扱われるインジェクション、悪意のあるスクリプトが利用者のブラウザで動く、クロスサイトスクリプティング、そしてアクセス制御の不備です。どれも、利用者の入力を、信頼しすぎることから起きます。"
+     },
+     {
+      "sp": 0,
+      "en": "How do we prevent them?",
+      "jp": "どう防ぎますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Validate and encode input, use parameterized queries, check permissions on every request, and keep frameworks updated. These are design habits, not afterthoughts.",
+      "jp": "入力を検証して符号化し、パラメーター化した検索を使い、全てのリクエストで権限を確認し、フレームワークを更新し続けます。後付けでなく、設計の習慣です。"
+     },
+     {
+      "sp": 0,
+      "en": "How do attackers abuse identities?",
+      "jp": "攻撃者は、IDを、どう悪用しますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Password spraying, trying a few common passwords against many accounts; credential stuffing, using leaked passwords from other sites; and stealing session tokens. MFA and unique passwords blunt all three.",
+      "jp": "パスワードスプレー、多くのアカウントに、少数のよくあるパスワードを試すこと。資格情報の使い回し攻撃、他のサイトで漏れたパスワードを使うこと。セッションのトークンの窃取。MFAと、一意のパスワードが、その三つを鈍らせます。"
+     },
+     {
+      "sp": 0,
+      "en": "What is a supply chain attack?",
+      "jp": "供給網攻撃とは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Attacking the software or services you depend on, like a poisoned library or a compromised update. Pin versions, verify sources, scan dependencies, and limit what build systems can access.",
+      "jp": "依存しているソフトウェアやサービスを攻撃することです。毒を入れられたライブラリや、侵害された更新のように。版を固定し、出所を確認し、依存関係を検査し、ビルドの仕組みが触れるものを制限します。"
+     },
+     {
+      "sp": 0,
+      "en": "And insider risks?",
+      "jp": "内部の危険は？"
+     },
+     {
+      "sp": 1,
+      "en": "Accidents and misuse by people with legitimate access. Least privilege, activity logging, separation of duties, and a respectful, supportive culture reduce both the chance and the damage.",
+      "jp": "正当なアクセスを持つ人の、事故や悪用です。最小権限、活動の記録、職務の分離、そして敬意があり、支え合う文化が、可能性と被害の両方を減らします。"
+     }
+    ]
+   },
+   {
+    "t": "第5講：攻撃を見つけて、断つ",
+    "l": [
+     {
+      "sp": 0,
+      "en": "How do we detect attacks in practice?",
+      "jp": "実際には、攻撃を、どう検知しますか？"
+     },
+     {
+      "sp": 1,
+      "en": "By watching for the traces each stage leaves: unusual sign-ins, new admin accounts, odd outbound traffic, and security tools disabled. Good logs make these visible.",
+      "jp": "各段階が残す痕跡を見張ります。普段と違うサインイン、新しい管理者アカウント、変わった外向きの通信、無効にされたセキュリティの道具。良いログが、それを見えるようにします。"
+     },
+     {
+      "sp": 0,
+      "en": "Is there a framework to organize this?",
+      "jp": "これを整理する枠組みはありますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Yes. The MITRE ATT&CK knowledge base catalogs attacker techniques by stage, and teams use it to map their detections and find gaps. It's a shared vocabulary for defenders.",
+      "jp": "はい。MITRE ATT&CKという知識の集まりが、攻撃者の技法を段階ごとに整理し、チームが、検知の対応づけと、穴の発見に使います。守る側の、共通の語彙です。"
+     },
+     {
+      "sp": 0,
+      "en": "What is threat hunting?",
+      "jp": "脅威ハンティングとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Proactively searching logs for signs of attackers that alerts missed. You form a hypothesis, query with KQL, and investigate. It turns curiosity into defense.",
+      "jp": "アラートが見逃した、攻撃者の兆候を、積極的にログから探すことです。仮説を立て、KQLで検索し、調べます。好奇心を、守りに変えます。"
+     },
+     {
+      "sp": 0,
+      "en": "How do we practice safely?",
+      "jp": "安全に練習するには、どうしますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Use legal, isolated labs, such as your own test machines or training platforms built for this. Never test on systems you don't own or lack written permission to test.",
+      "jp": "自分の試験用のマシンや、そのために作られた訓練の基盤のように、合法で、隔離された環境を使います。自分のものでない、または書面の許可のないシステムでは、決して試しません。"
+     },
+     {
+      "sp": 0,
+      "en": "What mindset helps most in security?",
+      "jp": "セキュリティで、最も役立つ心構えは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Assume breach: plan as if an attacker will eventually get in, so you detect quickly, limit the damage, and recover well. Security is a continuous practice, not a finish line.",
+      "jp": "侵害を前提とすることです。いつか攻撃者が入ると考えて計画し、素早く検知し、被害を限定し、うまく復旧します。セキュリティは、ゴールのない、継続的な実践です。"
+     }
+    ]
+   }
+  ]
+ }
+]

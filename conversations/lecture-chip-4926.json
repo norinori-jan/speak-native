@@ -1,0 +1,291 @@
+[
+ {
+  "id": "lecture-chip",
+  "ic": "💎",
+  "n": "半導体と量子コンピューター講義：計算の土台（やさしい→難しい）",
+  "hint": "Lecture style on semiconductors and quantum computing: Ken teaches Mia what chips are, how CPUs, GPUs and memory differ, why GPUs matter for AI, how chips are made and why supply chains matter, what quantum computers are and are not, and what post-quantum cryptography means, linking to the AI, cryptography and cloud lectures",
+  "level": 4,
+  "keywords": [
+   "script",
+   "lecture",
+   "coding"
+  ],
+  "d": [
+   {
+    "t": "第1講：半導体とは何か",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, what is a semiconductor, and why is it in the news so much?",
+      "jp": "ケン、半導体とは何ですか？なぜ、そんなによくニュースになるのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A semiconductor is a material that can switch between conducting and not conducting electricity. Billions of tiny switches built from it, called transistors, form the chips inside every modern device.",
+      "jp": "電気を通したり、通さなかったりを、切り替えられる材料です。それで作った、何十億もの小さな切り替えであるトランジスタが、現代の全ての機器の中の、チップを作ります。"
+     },
+     {
+      "sp": 0,
+      "en": "Why do transistors matter?",
+      "jp": "なぜ、トランジスタが重要なのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "They're the basic building block of computing. Switches can represent zeros and ones, combine into logic, and finally become processors and memory.",
+      "jp": "計算の、基本の部品だからです。切り替えが、ゼロと一を表し、組み合わさって論理になり、最終的に、処理装置と記憶になります。"
+     },
+     {
+      "sp": 0,
+      "en": "Why are chips in the news?",
+      "jp": "なぜ、チップがニュースになるのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Because nearly everything depends on them, from phones to cars to AI, and they're made by a very small number of specialized companies and places. That concentration creates economic and political attention.",
+      "jp": "スマホから車、AIまで、ほぼ全てがそれに依存し、ごく少数の、専門の会社と場所で作られているからです。その集中が、経済や政治の注目を生みます。"
+     },
+     {
+      "sp": 0,
+      "en": "What does \"smaller process\" mean?",
+      "jp": "「より小さな製造工程」とは、どういう意味ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Making transistors smaller so more fit on a chip, which usually brings more speed and efficiency. The numbers in marketing names are not literal measurements anymore, but the trend is real.",
+      "jp": "トランジスタを小さくし、一つのチップに、より多く載せることで、通常、速さと効率が上がります。宣伝の名前にある数字は、もう、文字どおりの寸法ではありませんが、傾向は本物です。"
+     },
+     {
+      "sp": 0,
+      "en": "Is the progress continuing?",
+      "jp": "進歩は、続いていますか？"
+     },
+     {
+      "sp": 1,
+      "en": "It continues but is getting harder and costlier. Gains now come increasingly from better design, specialized chips, and packaging multiple pieces together, not only from shrinking.",
+      "jp": "続いていますが、より難しく、高価になっています。今は、縮小だけでなく、より良い設計、専用のチップ、複数の部品をまとめる実装から、得られる向上が増えています。"
+     }
+    ]
+   },
+   {
+    "t": "第2講：CPUとGPUとメモリ",
+    "l": [
+     {
+      "sp": 0,
+      "en": "What does a CPU do?",
+      "jp": "CPUは、何をしますか？"
+     },
+     {
+      "sp": 1,
+      "en": "It's the general-purpose brain: a few powerful cores that handle many kinds of tasks one after another very quickly, like running your operating system and apps.",
+      "jp": "汎用の頭脳です。少数の強力なコアが、多くの種類の作業を、とても速く、次々とこなします。OSやアプリを動かすように。"
+     },
+     {
+      "sp": 0,
+      "en": "And a GPU?",
+      "jp": "GPUは？"
+     },
+     {
+      "sp": 1,
+      "en": "A GPU has thousands of simpler cores that do the same operation on lots of data at once. It began with graphics, and it's ideal for the huge parallel math in AI.",
+      "jp": "GPUは、何千もの、より単純なコアを持ち、大量のデータに、同じ演算を、同時に行います。画像から始まり、AIの、巨大な並列計算に理想的です。"
+     },
+     {
+      "sp": 0,
+      "en": "Why do AI models need GPUs?",
+      "jp": "なぜ、AIモデルにGPUが必要なのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Training and running a model means multiplying enormous grids of numbers over and over. GPUs and other AI accelerators do that in parallel, far faster than CPUs.",
+      "jp": "モデルの訓練と実行は、巨大な数の格子の掛け算を、何度も繰り返すことです。GPUや、他のAI用の加速器が、それを並列に、CPUよりはるかに速く行います。"
+     },
+     {
+      "sp": 0,
+      "en": "What is memory's role?",
+      "jp": "メモリの役割は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "It holds the data the chip is working on. Often the bottleneck is not computing, but how fast data can be moved. That's why memory bandwidth is critical for AI.",
+      "jp": "チップが作業しているデータを、保持します。ボトルネックは、計算でなく、データを動かす速さのことが多いです。だから、メモリの帯域が、AIでは決定的です。"
+     },
+     {
+      "sp": 0,
+      "en": "How does this connect to the cloud?",
+      "jp": "これは、クラウドと、どうつながりますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Most people rent GPUs by the hour from cloud providers, instead of buying them. It's expensive, so efficient use, scheduling, and shutting down idle machines matter a lot.",
+      "jp": "多くの人は、GPUを買わず、クラウドの提供者から、時間単位で借ります。高価なので、効率的な使い方、予定の組み方、使っていないマシンを止めることが、とても重要です。"
+     }
+    ]
+   },
+   {
+    "t": "第3講：チップはどう作られるか",
+    "l": [
+     {
+      "sp": 0,
+      "en": "How are chips made?",
+      "jp": "チップは、どう作られますか？"
+     },
+     {
+      "sp": 1,
+      "en": "On silicon wafers, through hundreds of steps: patterns are printed with light, layers are added and etched, and the wafer is cut into individual chips. It happens in extremely clean factories.",
+      "jp": "シリコンのウェハーの上で、何百もの工程を経ます。光でパターンを焼き付け、層を足し、削り、ウェハーを個々のチップに切ります。極めて清潔な工場で行われます。"
+     },
+     {
+      "sp": 0,
+      "en": "Why is it so hard?",
+      "jp": "なぜ、そんなに難しいのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "The features are measured in billionths of a meter, so tiny dust or a small vibration ruins a batch. The equipment is among the most complex ever built, and few companies can make it.",
+      "jp": "形の大きさが、十億分の一メートル単位で、小さなほこりや、わずかな振動が、一回分を駄目にします。装置は、人類が作った中でも、最も複雑なものの一つで、作れる会社は、わずかです。"
+     },
+     {
+      "sp": 0,
+      "en": "What do \"fabless\" and \"foundry\" mean?",
+      "jp": "「ファブレス」と「ファウンドリ」とは、何を意味しますか？"
+     },
+     {
+      "sp": 1,
+      "en": "A fabless company designs chips but doesn't own factories. A foundry manufactures chips for others. Splitting design from manufacturing let both sides specialize.",
+      "jp": "ファブレスの会社は、チップを設計しますが、工場を持ちません。ファウンドリは、他社のために製造します。設計と製造を分けたことで、双方が専門化できました。"
+     },
+     {
+      "sp": 0,
+      "en": "Why do supply chains matter?",
+      "jp": "なぜ、供給網が重要なのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Because one missing part can stop a whole product. The pandemic showed that shortages in a few components can halt car production, which is why governments and companies are rethinking where chips are made.",
+      "jp": "一つの部品が無いと、製品全体が止まるからです。パンデミックは、少数の部品の不足が、車の生産を止め得ることを示し、だから、政府や会社が、チップを作る場所を、見直しています。"
+     },
+     {
+      "sp": 0,
+      "en": "Is there a security angle to hardware?",
+      "jp": "ハードウェアに、セキュリティの側面はありますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Yes. Flaws in processor design have allowed attacks across supposed boundaries, and trusting hardware origins matters. Updates for firmware and microcode are part of device patching.",
+      "jp": "はい。プロセッサーの設計の欠陥が、境界のはずのものを越える攻撃を許したことがあり、ハードウェアの出所を信頼できるかも重要です。ファームウェアとマイクロコードの更新は、端末の更新の一部です。"
+     }
+    ]
+   },
+   {
+    "t": "第4講：量子コンピューター",
+    "l": [
+     {
+      "sp": 0,
+      "en": "What is a quantum computer?",
+      "jp": "量子コンピューターとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A computer that uses quantum physics. Instead of bits that are zero or one, it uses qubits, which can be in a combination of states until measured, and be linked in special ways.",
+      "jp": "量子物理を使うコンピューターです。ゼロか一のビットの代わりに、測るまで、状態の組み合わせにいられ、特別な形で結びつけられる、量子ビットを使います。"
+     },
+     {
+      "sp": 0,
+      "en": "Is it just a much faster computer?",
+      "jp": "単に、ずっと速いコンピューターですか？"
+     },
+     {
+      "sp": 1,
+      "en": "No, and that's a common misunderstanding. It's good at certain specific problems, not everything. For everyday tasks like browsing or documents, ordinary computers remain better.",
+      "jp": "いいえ、よくある誤解です。特定の問題が得意であって、全てではありません。閲覧や文書のような日常の作業は、普通のコンピューターの方が、今も優れています。"
+     },
+     {
+      "sp": 0,
+      "en": "Which problems might it help with?",
+      "jp": "どんな問題に、役立つ可能性がありますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Simulating molecules and materials, certain optimization problems, and breaking some kinds of cryptography. Research is active, and claims should be read with care about what was actually demonstrated.",
+      "jp": "分子や材料の模擬、ある種の最適化問題、一部の暗号を破ることです。研究は活発で、主張は、実際に何が示されたかに、注意して読むべきです。"
+     },
+     {
+      "sp": 0,
+      "en": "Why is building one so hard?",
+      "jp": "なぜ、作るのが、そんなに難しいのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Qubits are fragile. Heat, noise, and vibration disturb them, so many systems run at extremely low temperatures, and errors must be corrected using many physical qubits for each reliable one.",
+      "jp": "量子ビットは、壊れやすいからです。熱、雑音、振動が乱すので、多くの装置は、極低温で動き、信頼できる一つのために、多くの物理的な量子ビットを使って、誤りを訂正しなければなりません。"
+     },
+     {
+      "sp": 0,
+      "en": "Will quantum computers replace today's computers?",
+      "jp": "量子コンピューターは、今のコンピューターに、取って代わりますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Very unlikely. The realistic picture is cooperation: classical computers do most work, and a quantum device may be called for specific parts, like a specialized accelerator.",
+      "jp": "極めて可能性が低いです。現実的な姿は、協力です。普通のコンピューターが、大半の仕事をし、量子の装置は、専用の加速器のように、特定の部分のために呼ばれるかもしれません。"
+     }
+    ]
+   },
+   {
+    "t": "第5講：量子と暗号、そして備え",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Does quantum computing threaten encryption?",
+      "jp": "量子コンピューティングは、暗号を脅かしますか？"
+     },
+     {
+      "sp": 1,
+      "en": "A large, reliable quantum computer could break widely used public-key methods, like those used for key exchange and signatures. Symmetric encryption and hashes are affected much less.",
+      "jp": "大規模で、信頼できる量子コンピューターは、鍵の交換や署名に使う、広く使われている公開鍵の方式を、破れる可能性があります。共通鍵暗号やハッシュへの影響は、はるかに小さいです。"
+     },
+     {
+      "sp": 0,
+      "en": "Can such a machine do that today?",
+      "jp": "そのような機械は、今日、それができますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Not at a practical scale, as far as is publicly known. But experts take it seriously, because the timeline is uncertain and encrypted data can be stored now and decrypted later.",
+      "jp": "公に知られている限り、実用的な規模では、できません。ただ、時期が不確かで、暗号化されたデータを、今保存し、後で解読できるので、専門家は、真剣に受け止めています。"
+     },
+     {
+      "sp": 0,
+      "en": "What is post-quantum cryptography?",
+      "jp": "ポスト量子暗号とは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "New algorithms designed to resist quantum attacks, running on ordinary computers. Standards bodies have been selecting and standardizing them, and software is starting to adopt them.",
+      "jp": "量子の攻撃に耐えるよう設計され、普通のコンピューターで動く、新しい方式です。標準化の機関が、その選定と標準化を進め、ソフトウェアが、採用を始めています。"
+     },
+     {
+      "sp": 0,
+      "en": "What should an organization do now?",
+      "jp": "組織は、今、何をすべきですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Take inventory of where cryptography is used, design systems so algorithms can be swapped, follow official guidance, and plan a gradual migration. This is called crypto-agility.",
+      "jp": "暗号がどこで使われているかを、洗い出し、方式を取り替えられるようにシステムを設計し、公式の指針に従い、段階的な移行を計画します。暗号の俊敏性と呼ばれます。"
+     },
+     {
+      "sp": 0,
+      "en": "What is the lesson for keeping up with technology?",
+      "jp": "技術についていくための教訓は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Separate hype from fundamentals. Ask what a technology really does, what its limits are, and how it connects to what you know. That habit works for chips, quantum, AI, and whatever comes next.",
+      "jp": "誇張と基本を分けます。その技術が、実際に何をし、限界は何で、すでに知っていることと、どうつながるかを問います。その習慣は、チップ、量子、AI、そして次に来る何にでも通用します。"
+     }
+    ]
+   }
+  ]
+ }
+]

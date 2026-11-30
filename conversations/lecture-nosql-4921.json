@@ -1,0 +1,291 @@
+[
+ {
+  "id": "lecture-nosql",
+  "ic": "🗄",
+  "n": "データベース深掘り講義：NoSQLと分散（やさしい→難しい）",
+  "hint": "Lecture style on advanced databases: Ken teaches Mia indexes and transactions, why NoSQL exists, document and key-value stores, replication and sharding, the CAP idea and eventual consistency, and how to choose, linking to the SQL, Python, cloud and logging lectures",
+  "level": 4,
+  "keywords": [
+   "script",
+   "lecture",
+   "coding"
+  ],
+  "d": [
+   {
+    "t": "第1講：SQLの復習と、インデックスと取引",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, we studied SQL. Why is there more to learn about databases?",
+      "jp": "ケン、SQLを学びました。なぜ、データベースには、まだ学ぶことがあるのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Because real systems face speed, safety, and scale. A query that works on a hundred rows can crawl on a hundred million, so you need to understand what's under the surface.",
+      "jp": "実際のシステムは、速さ、安全、規模に直面するからです。百行で動く検索が、一億行では這うように遅くなるので、表面の下にあるものを理解する必要があります。"
+     },
+     {
+      "sp": 0,
+      "en": "What is an index?",
+      "jp": "インデックスとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "It's like the index at the back of a book. Instead of reading every page, the database jumps straight to the right rows. Searches become far faster.",
+      "jp": "本の巻末の索引のようなものです。全ページを読む代わりに、データベースが、正しい行へ直接飛びます。検索が、はるかに速くなります。"
+     },
+     {
+      "sp": 0,
+      "en": "Then why not index every column?",
+      "jp": "では、全ての列にインデックスを付けないのは、なぜですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Each index takes space and slows down writes, because it must be updated too. Index the columns you search and join on, and measure the result.",
+      "jp": "各インデックスは、場所を取り、書き込みを遅くします。それも更新する必要があるからです。検索や結合に使う列に付け、結果を測ります。"
+     },
+     {
+      "sp": 0,
+      "en": "What is a transaction?",
+      "jp": "トランザクションとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A group of steps that succeed or fail together. In a bank transfer, taking money from one account and adding it to another must both happen, or neither.",
+      "jp": "一緒に成功するか、一緒に失敗する、一連の手順です。銀行の送金では、一方の口座から引き、もう一方に足すことが、両方起きるか、どちらも起きないかです。"
+     },
+     {
+      "sp": 0,
+      "en": "What does ACID mean?",
+      "jp": "ACIDとは何を意味しますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Four promises: atomic, all or nothing; consistent, rules stay valid; isolated, transactions don't disturb each other; durable, committed data survives a crash.",
+      "jp": "四つの約束です。原子性は、全てか無か。一貫性は、規則が守られる。分離性は、取引が互いを乱さない。永続性は、確定したデータが、障害を越えて残る。"
+     }
+    ]
+   },
+   {
+    "t": "第2講：なぜNoSQLがあるのか",
+    "l": [
+     {
+      "sp": 0,
+      "en": "What is NoSQL?",
+      "jp": "NoSQLとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A family of databases that don't use the classic table-and-join model. The name is misleading: it often means \"not only SQL.\" Each kind is built for a particular need.",
+      "jp": "昔ながらの、表と結合のモデルを使わない、データベースの仲間です。名前は誤解を招き、「SQLだけではない」という意味が多いです。それぞれの種類が、特定の必要のために作られています。"
+     },
+     {
+      "sp": 0,
+      "en": "What kinds are there?",
+      "jp": "どんな種類がありますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Key-value stores, document stores, wide-column stores, and graph databases. Four shapes of data, four sets of strengths.",
+      "jp": "キーバリュー型、ドキュメント型、ワイドカラム型、グラフ型です。四つのデータの形、四つの強みです。"
+     },
+     {
+      "sp": 0,
+      "en": "What is a document database?",
+      "jp": "ドキュメント型のデータベースとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "It stores whole records as JSON-like documents. A user with their addresses and preferences can live in one document, with a flexible shape. Python dictionaries map to it naturally.",
+      "jp": "レコード全体を、JSONのような文書として保存します。ある利用者と、その住所や好みが、一つの文書に入り、形も柔軟です。Pythonの辞書が、自然に対応します。"
+     },
+     {
+      "sp": 0,
+      "en": "And key-value?",
+      "jp": "キーバリュー型は？"
+     },
+     {
+      "sp": 1,
+      "en": "The simplest: give a key, get a value, extremely fast. It's perfect for caches, sessions, and counters. Memory-based stores answer in a fraction of a millisecond.",
+      "jp": "最も単純です。キーを渡すと、値が返り、非常に速いです。キャッシュ、セッション、カウンターに最適です。メモリ上の保存は、ミリ秒の何分の一かで答えます。"
+     },
+     {
+      "sp": 0,
+      "en": "When would I choose a graph database?",
+      "jp": "グラフ型は、いつ選びますか？"
+     },
+     {
+      "sp": 1,
+      "en": "When relationships are the point: social networks, fraud rings, and recommendations. Following links across many hops is natural there and painful in plain tables.",
+      "jp": "関係そのものが主役のときです。交流サイト、不正の組織、おすすめ。多くの段数のつながりをたどるのは、そこでは自然で、普通の表では苦痛です。"
+     }
+    ]
+   },
+   {
+    "t": "第3講：複製と分割",
+    "l": [
+     {
+      "sp": 0,
+      "en": "What if one database server isn't enough?",
+      "jp": "一台のデータベースのサーバーで足りなければ？"
+     },
+     {
+      "sp": 1,
+      "en": "You can replicate, meaning keep copies on several servers, and shard, meaning split the data across servers. They solve different problems.",
+      "jp": "複製、つまり複数のサーバーに写しを持つことと、分割、つまりデータをサーバーに分けることができます。解決する問題が違います。"
+     },
+     {
+      "sp": 0,
+      "en": "What does replication give us?",
+      "jp": "複製は、何をもたらしますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Availability and read capacity. If one server fails, another takes over, and reads can be spread across copies. It's also the basis of backups and recovery.",
+      "jp": "可用性と、読み取りの余力です。一台が壊れても、別のが引き継ぎ、読み取りを写しに分けられます。バックアップや復旧の土台でもあります。"
+     },
+     {
+      "sp": 0,
+      "en": "And sharding?",
+      "jp": "分割は？"
+     },
+     {
+      "sp": 1,
+      "en": "Capacity for data and writes. Each shard holds a slice, chosen by a key, such as user ID. But queries across shards are harder, and choosing the key well is critical.",
+      "jp": "データと書き込みの余力です。各分割が、利用者IDのようなキーで選んだ、一部を持ちます。ただ、分割をまたぐ検索は難しく、キーをうまく選ぶことが、決定的です。"
+     },
+     {
+      "sp": 0,
+      "en": "What is a hot spot?",
+      "jp": "ホットスポットとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "When one shard gets most of the traffic, like a celebrity's account. Even spreading is the goal, and a bad key can overload a single server while others sit idle.",
+      "jp": "一つの分割に、通信の大半が集まることで、有名人のアカウントのようなものです。均等に広げるのが目標で、悪いキーは、他が遊んでいる間に、一台を過負荷にします。"
+     },
+     {
+      "sp": 0,
+      "en": "Is this connected to the cloud lecture?",
+      "jp": "これは、クラウド講義とつながりますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Yes. Cloud providers offer managed databases with replication, backups, and scaling built in. Most teams should use them instead of running databases by hand.",
+      "jp": "はい。クラウドの提供者は、複製、バックアップ、拡張が組み込まれた、管理されたデータベースを提供します。多くのチームは、手作業でデータベースを動かす代わりに、それを使うべきです。"
+     }
+    ]
+   },
+   {
+    "t": "第4講：整合性とCAP",
+    "l": [
+     {
+      "sp": 0,
+      "en": "What is eventual consistency?",
+      "jp": "結果整合性とは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "After a write, copies may briefly disagree, but they will agree soon. You might read slightly old data for a moment. Many large systems accept this for speed and availability.",
+      "jp": "書き込みの後、写し同士が、少しの間、食い違うかもしれませんが、すぐ一致します。一瞬、少し古いデータを読むかもしれません。多くの大規模なシステムは、速さと可用性のために、これを受け入れます。"
+     },
+     {
+      "sp": 0,
+      "en": "When is that not acceptable?",
+      "jp": "それが許されないのは、いつですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Money, inventory, and permissions. If two people could buy the last item, or a removed user could still log in, you need strong consistency, even at some cost.",
+      "jp": "お金、在庫、権限です。二人が最後の一個を買えたり、削除された利用者が、まだログインできたりするなら、多少の負担があっても、強い一貫性が必要です。"
+     },
+     {
+      "sp": 0,
+      "en": "What is the CAP idea?",
+      "jp": "CAPの考えとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "When the network between servers breaks, you must choose: stay consistent and refuse some requests, or stay available and risk disagreement. You can't have both during a partition.",
+      "jp": "サーバー間のネットワークが切れたとき、選ばなければなりません。一貫性を保ち、一部のリクエストを断るか、可用性を保ち、食い違いの危険を負うか。分断の間は、両方を得られません。"
+     },
+     {
+      "sp": 0,
+      "en": "Is this just theory?",
+      "jp": "これは、理論だけの話ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "No, it's practical. Networks do fail. Knowing which side your system chooses lets you design the user experience when it happens, instead of being surprised.",
+      "jp": "いいえ、実践的です。ネットワークは、実際に壊れます。自分のシステムが、どちら側を選ぶかを知れば、それが起きたとき、驚く代わりに、利用者の体験を設計できます。"
+     },
+     {
+      "sp": 0,
+      "en": "How do I handle two writers changing the same data?",
+      "jp": "二人の書き手が、同じデータを変えるときは、どう扱いますか？"
+     },
+     {
+      "sp": 1,
+      "en": "With versions or locks, so a stale write is rejected, or with merge rules. It's the same problem as a Git conflict, but happening in milliseconds.",
+      "jp": "版や鍵を使い、古い書き込みが断られるようにするか、統合の規則を使います。Gitのコンフリクトと、同じ問題が、ミリ秒で起きるのです。"
+     }
+    ]
+   },
+   {
+    "t": "第5講：選び方と、運用の習慣",
+    "l": [
+     {
+      "sp": 0,
+      "en": "How do I choose a database for a new project?",
+      "jp": "新しいプロジェクトで、データベースを、どう選びますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Start from the data and the questions. If you have clear relationships and need reports and transactions, use a relational database. Its maturity is a huge advantage.",
+      "jp": "データと、その問いから始めます。関係が明確で、報告や取引が必要なら、リレーショナルのデータベースを使います。その成熟が、大きな強みです。"
+     },
+     {
+      "sp": 0,
+      "en": "So SQL is not outdated?",
+      "jp": "では、SQLは、時代遅れではないのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Not at all. Most systems still rely on it, and modern relational databases even handle JSON. Choose NoSQL for a specific need, not because it sounds modern.",
+      "jp": "全くです。多くのシステムが、今もそれに頼り、現代のリレーショナルのデータベースは、JSONも扱います。NoSQLは、現代的に聞こえるからでなく、特定の必要のために選びます。"
+     },
+     {
+      "sp": 0,
+      "en": "What about backups?",
+      "jp": "バックアップは？"
+     },
+     {
+      "sp": 1,
+      "en": "Untested backups are hopes, not backups. Schedule them, copy them elsewhere, and practice restoring. Decide how much data loss and downtime you can tolerate.",
+      "jp": "試していないバックアップは、期待であって、バックアップではありません。予定を組み、別の場所に写し、復元を練習します。どれだけのデータの損失と停止に耐えられるかを決めます。"
+     },
+     {
+      "sp": 0,
+      "en": "What are the security basics for databases?",
+      "jp": "データベースの、安全の基本は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Never expose it to the internet, use least privilege accounts, encrypt data at rest and in transit, and use parameterized queries to prevent injection.",
+      "jp": "インターネットに公開せず、最小権限のアカウントを使い、保存時と通信時にデータを暗号化し、インジェクションを防ぐために、パラメーター化した検索を使います。"
+     },
+     {
+      "sp": 0,
+      "en": "What should I monitor?",
+      "jp": "何を監視すべきですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Slow queries, connections, disk space, and replication lag. Those four tell you most problems early, and tie directly into the logging and monitoring lecture.",
+      "jp": "遅い検索、接続数、ディスクの空き、複製の遅れです。その四つが、多くの問題を早く教えてくれ、ログ設計と監視の講義に、直接つながります。"
+     }
+    ]
+   }
+  ]
+ }
+]

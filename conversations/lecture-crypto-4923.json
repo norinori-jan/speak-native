@@ -1,0 +1,291 @@
+[
+ {
+  "id": "lecture-crypto",
+  "ic": "🔑",
+  "n": "暗号とブロックチェーン講義（やさしい→難しい）",
+  "hint": "Lecture style on cryptography and blockchain: Ken teaches Mia symmetric and public-key encryption, hashes and signatures, passwords and passphrases and password managers, key management, how a blockchain works, and its limits, linking to TLS, identity, Git and security operations lectures",
+  "level": 4,
+  "keywords": [
+   "script",
+   "lecture",
+   "coding"
+  ],
+  "d": [
+   {
+    "t": "第1講：暗号の基本の道具",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, what is cryptography actually for?",
+      "jp": "ケン、暗号は、実際には何のためにありますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Three goals: keeping secrets, which is confidentiality; detecting tampering, which is integrity; and proving who sent something, which is authenticity.",
+      "jp": "三つの目的です。秘密を守る機密性、改ざんを見つける完全性、誰が送ったかを証明する真正性です。"
+     },
+     {
+      "sp": 0,
+      "en": "What is symmetric encryption?",
+      "jp": "共通鍵暗号とは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "One shared key both locks and unlocks the data. It's fast and used for the bulk of data, but both sides must somehow share the key safely.",
+      "jp": "一つの共通の鍵が、データを閉じ、開けます。速く、大量のデータに使いますが、双方が、鍵を安全に共有する必要があります。"
+     },
+     {
+      "sp": 0,
+      "en": "And public-key encryption?",
+      "jp": "では、公開鍵暗号は？"
+     },
+     {
+      "sp": 1,
+      "en": "A pair of keys: a public key anyone can use to encrypt for you, and a private key only you hold to decrypt. It solves the key-sharing problem.",
+      "jp": "鍵の組です。誰でも、あなた宛てに暗号化できる公開鍵と、あなただけが持ち、復号できる秘密鍵。鍵の共有の問題を、解決します。"
+     },
+     {
+      "sp": 0,
+      "en": "Is that what TLS uses?",
+      "jp": "それは、TLSが使うものですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Yes. TLS uses public-key methods to agree on a shared key, then switches to fast symmetric encryption for the conversation. The best of both.",
+      "jp": "はい。TLSは、公開鍵の方式で、共通鍵に合意し、会話には、速い共通鍵暗号に切り替えます。両方の良いところです。"
+     },
+     {
+      "sp": 0,
+      "en": "Should I invent my own encryption?",
+      "jp": "自分で、暗号を考案してもよいですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Never. Use well-reviewed, standard libraries and algorithms. Secure cryptography takes experts years of public scrutiny, and homemade schemes almost always have hidden flaws.",
+      "jp": "決してだめです。十分に検証された、標準のライブラリと方式を使います。安全な暗号は、専門家が、何年もの公開の検討をかけて作るもので、自作の方式には、ほぼ必ず、隠れた欠陥があります。"
+     }
+    ]
+   },
+   {
+    "t": "第2講：ハッシュと署名",
+    "l": [
+     {
+      "sp": 0,
+      "en": "What is a hash again?",
+      "jp": "ハッシュとは、何でしたか？"
+     },
+     {
+      "sp": 1,
+      "en": "A fixed-size fingerprint of any data. The same input always gives the same hash, a tiny change gives a completely different one, and you can't go backward.",
+      "jp": "どんなデータからも作る、固定の大きさの指紋です。同じ入力は、常に同じハッシュで、小さな変更は、全く違うものになり、逆戻りはできません。"
+     },
+     {
+      "sp": 0,
+      "en": "Where are hashes used?",
+      "jp": "ハッシュは、どこで使われますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Checking a download wasn't altered, storing passwords, finding duplicates, and Git itself, which identifies every commit by its hash.",
+      "jp": "ダウンロードが、改変されていないことの確認、パスワードの保存、重複の発見、そして、各コミットをハッシュで識別するGit自体です。"
+     },
+     {
+      "sp": 0,
+      "en": "What is a digital signature?",
+      "jp": "電子署名とは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "You hash a message, then encrypt that hash with your private key. Anyone with your public key can verify it came from you and wasn't changed.",
+      "jp": "メッセージをハッシュにし、そのハッシュを、秘密鍵で暗号化します。公開鍵を持つ誰もが、それが、あなたから来て、変わっていないことを確認できます。"
+     },
+     {
+      "sp": 0,
+      "en": "How does that relate to certificates?",
+      "jp": "それは、証明書と、どう関わりますか？"
+     },
+     {
+      "sp": 1,
+      "en": "A certificate is a public key signed by a trusted authority. Your browser verifies that signature, which is how it trusts a website's key.",
+      "jp": "証明書は、信頼された認証局が署名した、公開鍵です。ブラウザがその署名を確認し、ウェブサイトの鍵を信頼する仕組みです。"
+     },
+     {
+      "sp": 0,
+      "en": "Can a hash be broken?",
+      "jp": "ハッシュは、破られることがありますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Older algorithms like MD5 and SHA-1 have known weaknesses and shouldn't be used for security. Use current standard ones, and always check what experts currently recommend.",
+      "jp": "MD5やSHA-1のような古い方式は、既知の弱点があり、安全のために使うべきではありません。現在の標準を使い、専門家が今、何を勧めているかを、常に確認します。"
+     }
+    ]
+   },
+   {
+    "t": "第3講：パスワードと鍵の管理",
+    "l": [
+     {
+      "sp": 0,
+      "en": "How should passwords be managed in daily life?",
+      "jp": "日常で、パスワードは、どう管理すべきですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Use a password manager. It creates long, random, unique passwords and fills them in, so you remember only one strong master passphrase.",
+      "jp": "パスワード管理ツールを使います。長く、ランダムで、他と違うパスワードを作り、自動で入力するので、強い一つの主合言葉だけを覚えます。"
+     },
+     {
+      "sp": 0,
+      "en": "What is a passphrase?",
+      "jp": "パスフレーズとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A long password made of several random words, like a short odd sentence. It's easier to remember than random symbols, and its length makes it strong.",
+      "jp": "いくつかのランダムな単語でできた、短い奇妙な文のような、長いパスワードです。ランダムな記号より覚えやすく、長さが強さになります。"
+     },
+     {
+      "sp": 0,
+      "en": "Why random words, not a favorite phrase?",
+      "jp": "なぜ、好きな言葉でなく、ランダムな単語なのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Famous phrases and personal facts are guessable. True randomness is what makes it strong. Let a tool choose the words, or roll dice, instead of picking them yourself.",
+      "jp": "有名な言葉や、個人的な事実は、推測されます。本当のランダムさが、強さを作ります。自分で選ばず、道具に単語を選ばせるか、サイコロを振ります。"
+     },
+     {
+      "sp": 0,
+      "en": "Is a password manager safe if the company is attacked?",
+      "jp": "パスワード管理ツールは、その会社が攻撃されても、安全ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Well-designed ones encrypt your vault with your master passphrase on your device, so the company can't read it. Still, protect the master passphrase and turn on MFA for the account.",
+      "jp": "よく設計されたものは、端末上で、主合言葉で保管庫を暗号化するので、会社は読めません。それでも、主合言葉を守り、そのアカウントには、MFAを有効にします。"
+     },
+     {
+      "sp": 0,
+      "en": "What about keys and secrets in software?",
+      "jp": "ソフトウェアの、鍵や秘密は、どうですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Store them in a secret manager or hardware-backed store, rotate them regularly, and never put them in Git. Plan for how to replace a key quickly if it leaks.",
+      "jp": "秘密の管理の仕組みや、ハードウェアで守られた保管領域に入れ、定期的に取り替え、Gitには決して入れません。鍵が漏れたとき、素早く取り替える方法を、あらかじめ計画します。"
+     }
+    ]
+   },
+   {
+    "t": "第4講：ブロックチェーンの仕組み",
+    "l": [
+     {
+      "sp": 0,
+      "en": "What is a blockchain?",
+      "jp": "ブロックチェーンとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A shared record book made of blocks. Each block contains a batch of records and the hash of the previous block, so they form a chain that is very hard to alter quietly.",
+      "jp": "ブロックでできた、共有の記録の帳簿です。各ブロックが、記録のまとまりと、前のブロックのハッシュを含むので、こっそり変えるのがとても難しい、鎖になります。"
+     },
+     {
+      "sp": 0,
+      "en": "Why is it hard to alter?",
+      "jp": "なぜ、変えるのが難しいのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "If you change an old block, its hash changes, which breaks the link in the next block, and the next. You'd have to redo everything after it, and convince the network.",
+      "jp": "古いブロックを変えると、そのハッシュが変わり、次のブロックのつながりが壊れ、その次も壊れます。その後の全てをやり直し、ネットワークを納得させる必要があります。"
+     },
+     {
+      "sp": 0,
+      "en": "Who keeps the book?",
+      "jp": "誰が、その帳簿を持つのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Many computers, each with a copy. They follow rules, called consensus, to agree on which new blocks to accept, without one central owner.",
+      "jp": "多くのコンピューターが、それぞれ写しを持ちます。合意と呼ばれる規則に従い、中心の持ち主なしに、どの新しいブロックを受け入れるかを、一致させます。"
+     },
+     {
+      "sp": 0,
+      "en": "Where do signatures come in?",
+      "jp": "署名は、どこで関わりますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Every transaction is signed with the owner's private key, so the network can verify it without trusting the sender. Lose the private key, and the assets are gone.",
+      "jp": "全ての取引が、持ち主の秘密鍵で署名されるので、ネットワークは、送り手を信頼せずに、確認できます。秘密鍵をなくせば、資産もなくなります。"
+     },
+     {
+      "sp": 0,
+      "en": "What are smart contracts?",
+      "jp": "スマートコントラクトとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Programs stored on a blockchain that run automatically when conditions are met. They're powerful, but bugs are hard to fix once deployed, so careful testing and audits are essential.",
+      "jp": "ブロックチェーン上に置かれ、条件が満たされると、自動で実行されるプログラムです。強力ですが、配備後のバグは直しにくく、慎重な試験と監査が必須です。"
+     }
+    ]
+   },
+   {
+    "t": "第5講：限界と、現実の見方",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Is blockchain useful for everything?",
+      "jp": "ブロックチェーンは、何にでも役立ちますか？"
+     },
+     {
+      "sp": 1,
+      "en": "No. It's useful when many parties who don't fully trust each other need a shared, tamper-evident record. For most systems, an ordinary database is simpler, faster, and cheaper.",
+      "jp": "いいえ。互いを完全には信頼しない、多くの当事者が、共有の、改ざんの分かる記録を必要とするときに役立ちます。大半のシステムでは、普通のデータベースの方が、簡単で、速く、安いです。"
+     },
+     {
+      "sp": 0,
+      "en": "What are the common risks?",
+      "jp": "よくある危険は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Lost or stolen keys, scams, bugs in contracts, and fake sites that trick people into signing a transaction. Most losses come from people and software, not from broken math.",
+      "jp": "鍵の紛失や盗難、詐欺、契約のバグ、人をだまして取引に署名させる偽のサイトです。損失の多くは、壊れた数学でなく、人とソフトウェアから起きます。"
+     },
+     {
+      "sp": 0,
+      "en": "Is a blockchain anonymous?",
+      "jp": "ブロックチェーンは、匿名ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Usually pseudonymous, not anonymous. Records are public, and addresses can sometimes be linked to real people. Privacy needs deliberate design.",
+      "jp": "たいてい、仮名であって、匿名ではありません。記録は公開で、アドレスが、実在の人に結びつくこともあります。プライバシーは、意図した設計が必要です。"
+     },
+     {
+      "sp": 0,
+      "en": "How should I think about investments in this area?",
+      "jp": "この分野の投資は、どう考えるべきですか？"
+     },
+     {
+      "sp": 1,
+      "en": "I'm not a financial advisor, and prices are very volatile. Understand the technology separately from the price, never invest money you can't afford to lose, and be skeptical of promises of easy profit.",
+      "jp": "私は、金融の助言者ではなく、価格はとても変動します。技術を、価格とは別に理解し、失えないお金は投じず、簡単な利益の約束には、懐疑的になります。"
+     },
+     {
+      "sp": 0,
+      "en": "What is the lasting lesson from all of cryptography?",
+      "jp": "暗号全体から得られる、変わらない教訓は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Trust the math, but verify the implementation, and protect the keys. Almost every real failure is in key handling, not in the algorithm.",
+      "jp": "数学を信頼し、実装を確かめ、鍵を守ることです。実際の失敗のほぼ全てが、方式でなく、鍵の扱いにあります。"
+     }
+    ]
+   }
+  ]
+ }
+]

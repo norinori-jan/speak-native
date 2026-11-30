@@ -1,0 +1,291 @@
+[
+ {
+  "id": "lecture-observ",
+  "ic": "🔭",
+  "n": "オブザーバビリティ講義：システムの中を見る（やさしい→難しい）",
+  "hint": "Lecture style on observability: Ken teaches Mia the difference between monitoring and observability, logs, metrics and traces, instrumentation, SLIs and SLOs, alerting on symptoms, debugging distributed systems and cost control, linking to the logging, Kubernetes, DevOps and AI lectures",
+  "level": 4,
+  "keywords": [
+   "script",
+   "lecture",
+   "coding"
+  ],
+  "d": [
+   {
+    "t": "第1講：監視とオブザーバビリティの違い",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, what is observability? Is it just monitoring with a new name?",
+      "jp": "ケン、オブザーバビリティとは何ですか？監視の、新しい名前ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Related but different. Monitoring checks things you already know to watch. Observability lets you ask new questions about unexpected problems, using the data your system emits.",
+      "jp": "関係はありますが、別です。監視は、見るべきと分かっていることを確認します。オブザーバビリティは、システムが出すデータを使い、予想外の問題について、新しい問いを立てられるようにします。"
+     },
+     {
+      "sp": 0,
+      "en": "Why does that matter now?",
+      "jp": "それは、なぜ今、重要なのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Modern systems have many small services, containers, and cloud parts. Failures come from interactions nobody predicted, so fixed dashboards aren't enough.",
+      "jp": "現代のシステムは、多くの小さなサービス、コンテナ、クラウドの部品を持ちます。障害は、誰も予測しなかった相互作用から起き、固定のダッシュボードでは足りません。"
+     },
+     {
+      "sp": 0,
+      "en": "What are the three signals?",
+      "jp": "三つの信号は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Logs, metrics, and traces. Logs are detailed events, metrics are numbers over time, and traces follow one request through all the services it touches.",
+      "jp": "ログ、メトリクス、トレースです。ログは詳しい出来事、メトリクスは時間を追う数字、トレースは、一つのリクエストが触れる全サービスを、たどる記録です。"
+     },
+     {
+      "sp": 0,
+      "en": "Which one should I start with?",
+      "jp": "どれから始めるべきですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Structured logs and a few key metrics first, as in the logging lecture. Add traces when you have several services talking to each other.",
+      "jp": "ログ講義のとおり、まず構造のあるログと、少数の重要なメトリクスです。複数のサービスが、互いに話すようになったら、トレースを足します。"
+     },
+     {
+      "sp": 0,
+      "en": "What is the goal in the end?",
+      "jp": "最終的な目標は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "To answer \"what is wrong, where, and why\" quickly, ideally before users complain. Shorter time to understand means shorter outages.",
+      "jp": "「何が、どこで、なぜおかしいか」に、素早く、できれば利用者が不満を言う前に、答えることです。理解の時間が短いほど、停止も短くなります。"
+     }
+    ]
+   },
+   {
+    "t": "第2講：メトリクスとトレース",
+    "l": [
+     {
+      "sp": 0,
+      "en": "What makes a useful metric?",
+      "jp": "役に立つメトリクスの条件は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "It's tied to user experience or system health, has clear units, and carries useful labels like service and region. Avoid labels with millions of values, which explode in cost.",
+      "jp": "利用者の体験や、システムの健全性に結びつき、単位が明確で、サービスや地域のような、有用な札を持つことです。何百万もの値を持つ札は避けます。費用が爆発します。"
+     },
+     {
+      "sp": 0,
+      "en": "What are the golden signals again?",
+      "jp": "ゴールデンシグナルとは、何でしたか？"
+     },
+     {
+      "sp": 1,
+      "en": "Traffic, errors, latency, and saturation. That's the same four I mentioned in the logging lecture: busy, failing, slow, and full.",
+      "jp": "通信量、エラー、遅延、飽和です。ログ講義で触れた四つと同じで、忙しさ、失敗、遅さ、満杯です。"
+     },
+     {
+      "sp": 0,
+      "en": "Why do people talk about percentiles?",
+      "jp": "なぜ、パーセンタイルの話が出るのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Averages hide pain. If most requests take 100 milliseconds but one in a hundred takes 10 seconds, the average looks fine while some users suffer. Look at the 95th and 99th percentiles.",
+      "jp": "平均は、痛みを隠します。大半が百ミリ秒でも、百に一つが十秒かかれば、平均は良く見えても、一部の利用者が苦しみます。九十五番目や九十九番目のパーセンタイルを見ます。"
+     },
+     {
+      "sp": 0,
+      "en": "What is a trace, concretely?",
+      "jp": "トレースとは、具体的には何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A timeline of one request: the web server called service A, which called the database for 200 milliseconds, then service B. You see where the time went.",
+      "jp": "一つのリクエストの時系列です。ウェブサーバーが、サービスAを呼び、それがデータベースを二百ミリ秒呼び、次にサービスB。時間がどこに使われたかが見えます。"
+     },
+     {
+      "sp": 0,
+      "en": "How are the pieces of a trace connected?",
+      "jp": "トレースの部品は、どうつながりますか？"
+     },
+     {
+      "sp": 1,
+      "en": "By a trace ID passed along with each call, and also written into the logs. Searching that ID in logs gives you the full story of one request.",
+      "jp": "各呼び出しとともに渡される、トレースIDによってで、ログにも書き込みます。そのIDをログで検索すれば、一つのリクエストの、全体の物語が得られます。"
+     }
+    ]
+   },
+   {
+    "t": "第3講：計測とSLO",
+    "l": [
+     {
+      "sp": 0,
+      "en": "How do I get the data out of my application?",
+      "jp": "アプリから、データを、どう取り出しますか？"
+     },
+     {
+      "sp": 1,
+      "en": "By instrumentation: adding code, or using libraries, that emit logs, metrics, and traces. Open standards like OpenTelemetry let you collect data without locking into one vendor.",
+      "jp": "計測によってです。ログ、メトリクス、トレースを出す、コードを足すか、ライブラリを使います。OpenTelemetryのような、オープンな標準が、特定の業者に縛られずに、データを集められるようにします。"
+     },
+     {
+      "sp": 0,
+      "en": "What is an SLI?",
+      "jp": "SLIとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A service level indicator: a measurement of what users experience, like the share of requests that succeed fast enough. Choose indicators users would actually notice.",
+      "jp": "サービスレベル指標で、利用者が体験することの測定です。十分に速く成功したリクエストの割合のように。利用者が実際に気づくものを選びます。"
+     },
+     {
+      "sp": 0,
+      "en": "And an SLO?",
+      "jp": "SLOは？"
+     },
+     {
+      "sp": 1,
+      "en": "A service level objective: the target, such as \"99.9 percent of requests succeed over 30 days.\" It turns vague \"reliable\" into a number everyone agrees on.",
+      "jp": "サービスレベル目標で、「三十日間で、リクエストの99.9パーセントが成功する」のような目標です。あいまいな「信頼できる」を、全員が合意する数字に変えます。"
+     },
+     {
+      "sp": 0,
+      "en": "What is an error budget?",
+      "jp": "エラーバジェットとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "The allowed amount of failure: 100 minus the target. While the budget remains, you can ship quickly. When it's used up, you focus on reliability. It balances speed and stability.",
+      "jp": "許される失敗の量で、百から目標を引いたものです。予算が残る間は、速く出荷できます。使い切れば、信頼性に集中します。速さと安定の、釣り合いを取ります。"
+     },
+     {
+      "sp": 0,
+      "en": "Why not aim for 100 percent?",
+      "jp": "なぜ、百パーセントを目指さないのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "It's impossibly expensive and slows all progress. Users can't tell 99.99 from 100 anyway, because their own network fails more often.",
+      "jp": "非常に高価で、全ての進歩を遅らせます。利用者は、自分のネットワークの方が、よく失敗するので、99.99と百の違いを、いずれにせよ区別できません。"
+     }
+    ]
+   },
+   {
+    "t": "第4講：アラートと調査",
+    "l": [
+     {
+      "sp": 0,
+      "en": "What should we alert on?",
+      "jp": "何に対して、アラートを出すべきですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Symptoms users feel, like high error rates or slow responses, rather than every possible cause. A CPU spike alone may be harmless, but failing checkouts never are.",
+      "jp": "考え得る全ての原因でなく、高いエラー率や遅い応答のように、利用者が感じる症状です。CPUの急増だけなら、無害かもしれませんが、失敗する支払いは、決して無害ではありません。"
+     },
+     {
+      "sp": 0,
+      "en": "How do we investigate an alert?",
+      "jp": "アラートは、どう調べますか？"
+     },
+     {
+      "sp": 1,
+      "en": "From the symptom, narrow down: which service, which region, which version, which users? Use the metrics to locate, traces to find the slow step, and logs to see the exact error.",
+      "jp": "症状から絞り込みます。どのサービス、どの地域、どの版、どの利用者か。メトリクスで場所を見つけ、トレースで遅い手順を見つけ、ログで正確なエラーを見ます。"
+     },
+     {
+      "sp": 0,
+      "en": "What role do releases play?",
+      "jp": "リリースは、どんな役割を果たしますか？"
+     },
+     {
+      "sp": 1,
+      "en": "A huge one: most incidents follow a change. Mark deployments on your graphs, and the first question is always \"what changed recently?\"",
+      "jp": "非常に大きな役割です。多くのインシデントは、変更の後に起きます。グラフに配備の印を付け、最初の問いは、常に「最近、何が変わったか」です。"
+     },
+     {
+      "sp": 0,
+      "en": "Should every alert page someone at night?",
+      "jp": "全てのアラートが、夜に誰かを呼び出すべきですか？"
+     },
+     {
+      "sp": 1,
+      "en": "No. Only urgent, user-impacting ones. Others become tickets for working hours. Protecting people's sleep protects their judgment, and prevents burnout.",
+      "jp": "いいえ。緊急で、利用者に影響するものだけです。他は、勤務時間のための票にします。人の睡眠を守ることが、判断力を守り、燃え尽きを防ぎます。"
+     },
+     {
+      "sp": 0,
+      "en": "What should happen after an incident?",
+      "jp": "インシデントの後は、何をすべきですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A blameless review: what the data showed, what we missed, and what we'll add to detect it sooner. Every incident should improve the system's visibility.",
+      "jp": "責める人のいない振り返りです。データが何を示し、何を見逃し、より早く検知するために、何を足すか。全てのインシデントが、システムの見える度合いを、改善するべきです。"
+     }
+    ]
+   },
+   {
+    "t": "第5講：大規模での運用と、AI時代の観測",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Data volumes grow fast. How do we control cost?",
+      "jp": "データ量は、速く増えます。費用は、どう抑えますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Sample traces, drop noisy debug logs, set retention by value, and aggregate metrics. Decide what questions matter, then keep the data that answers them.",
+      "jp": "トレースを間引き、うるさいデバッグのログを捨て、価値に応じて保管期間を決め、メトリクスを集約します。大切な問いを決め、それに答えるデータを残します。"
+     },
+     {
+      "sp": 0,
+      "en": "How does this work with Kubernetes?",
+      "jp": "これは、Kubernetesと、どう働きますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Pods come and go, so telemetry must be collected centrally, with labels for service, pod, and version. Without that, evidence disappears with the pod.",
+      "jp": "ポッドは、現れては消えるので、データは、サービス、ポッド、版の札を付けて、集中して集めなければなりません。それが無いと、証拠は、ポッドと一緒に消えます。"
+     },
+     {
+      "sp": 0,
+      "en": "How does it connect to security?",
+      "jp": "セキュリティとは、どうつながりますか？"
+     },
+     {
+      "sp": 1,
+      "en": "The same data feeds detection: unusual access, strange traffic, and failed sign-ins. Observability and security operations share a foundation of good, trustworthy telemetry.",
+      "jp": "同じデータが、検知を支えます。普段と違うアクセス、変わった通信、失敗したサインイン。オブザーバビリティとセキュリティ運用は、良く、信頼できるデータという、土台を共有します。"
+     },
+     {
+      "sp": 0,
+      "en": "What about observing AI systems?",
+      "jp": "AIのシステムは、どう観測しますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Log prompts and responses with care for privacy, track latency, cost per request, error rates, and quality scores from evaluations. AI adds new signals: token use, and answer quality over time.",
+      "jp": "プライバシーに配慮して、プロンプトと応答を記録し、遅延、リクエストごとの費用、エラー率、評価による品質の点数を追います。AIは、トークンの使用量や、時間による回答の質という、新しい信号を加えます。"
+     },
+     {
+      "sp": 0,
+      "en": "Where do I start with my own projects?",
+      "jp": "自分のプロジェクトでは、どこから始めますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Add a request ID to every log line, track the four golden signals, set one SLO, and one alert on a user-visible symptom. Grow from there.",
+      "jp": "全てのログの行に、リクエストIDを付け、四つのゴールデンシグナルを追い、SLOを一つ、利用者に見える症状へのアラートを一つ設定します。そこから育てます。"
+     }
+    ]
+   }
+  ]
+ }
+]

@@ -1,0 +1,291 @@
+[
+ {
+  "id": "lecture-api",
+  "ic": "🧩",
+  "n": "API設計講義：使いやすく安全なAPIを作る（やさしい→難しい）",
+  "hint": "Lecture style on API design: Ken teaches Mia REST principles, resource naming, status codes and errors, versioning, pagination, authentication and rate limits, documentation and testing, linking to the Web, identity, DevOps and AI lectures",
+  "level": 4,
+  "keywords": [
+   "script",
+   "lecture",
+   "coding"
+  ],
+  "d": [
+   {
+    "t": "第1講：良いAPIとは何か",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, we've been calling APIs. What does it take to design a good one?",
+      "jp": "ケン、APIを呼んできました。良いものを設計するには、何が必要ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Think of it as a product for developers. It should be easy to understand, hard to misuse, and stable, so that people can rely on it for years.",
+      "jp": "開発者のための、製品だと考えます。理解しやすく、誤用しにくく、安定していて、何年も頼れることです。"
+     },
+     {
+      "sp": 0,
+      "en": "Who are the users of an API?",
+      "jp": "APIの利用者は、誰ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Other programmers, including your future self. If they must read your source code to use it, the design has failed.",
+      "jp": "他のプログラマーで、未来の自分も含みます。使うのに、あなたのソースを読む必要があるなら、設計は失敗です。"
+     },
+     {
+      "sp": 0,
+      "en": "What is REST?",
+      "jp": "RESTとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A style for web APIs built on HTTP. You treat things as resources with addresses, and you use standard methods like GET and POST to work with them.",
+      "jp": "HTTPの上に作る、ウェブのAPIの様式です。物事を、アドレスを持つ資源として扱い、GETやPOSTのような、標準のメソッドで操作します。"
+     },
+     {
+      "sp": 0,
+      "en": "Is REST the only way?",
+      "jp": "RESTだけが、方法ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "No. There are also GraphQL, where the client asks for exactly the fields it wants, and RPC styles. REST is the most common starting point, and what we'll focus on.",
+      "jp": "いいえ。クライアントが、欲しい項目だけを求めるGraphQLや、RPCの様式もあります。RESTが、最も一般的な出発点で、ここで中心にするものです。"
+     },
+     {
+      "sp": 0,
+      "en": "What's the first design step?",
+      "jp": "最初の設計の手順は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "List the things your users care about, such as customers and orders, before writing any code. Good naming here pays off for years.",
+      "jp": "コードを書く前に、顧客や注文のような、利用者が気にする物事を並べます。ここでの良い名前付けは、何年も報われます。"
+     }
+    ]
+   },
+   {
+    "t": "第2講：資源とメソッドの設計",
+    "l": [
+     {
+      "sp": 0,
+      "en": "How should I name the addresses?",
+      "jp": "アドレスは、どう名付けるべきですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Use nouns, not verbs, and plurals: slash customers, and slash customers slash 42. The method says the action, so you don't need \"getCustomer\" in the path.",
+      "jp": "動詞でなく名詞を、複数形で使います。customers と customers の42。動作はメソッドが示すので、道筋に「getCustomer」は要りません。"
+     },
+     {
+      "sp": 0,
+      "en": "Which method for which action?",
+      "jp": "どのメソッドが、どの動作に対応しますか？"
+     },
+     {
+      "sp": 1,
+      "en": "GET reads, POST creates, PUT replaces, PATCH changes part of it, and DELETE removes. Follow these conventions, and developers will guess correctly.",
+      "jp": "GETは読み、POSTは作り、PUTは置き換え、PATCHは一部を変え、DELETEは消します。この慣習に従えば、開発者が、正しく推測できます。"
+     },
+     {
+      "sp": 0,
+      "en": "What does idempotent mean?",
+      "jp": "冪等とは、どういう意味ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Repeating the call gives the same result as doing it once. Deleting the same item twice leaves the same state. This makes retries safe, which matters on bad networks.",
+      "jp": "呼び出しを繰り返しても、一度の場合と同じ結果になることです。同じものを二度消しても、状態は同じです。再試行が安全になり、悪いネットワークでは重要です。"
+     },
+     {
+      "sp": 0,
+      "en": "Is POST idempotent?",
+      "jp": "POSTは、冪等ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Usually not: sending it twice might create two orders. A common fix is an idempotency key, a unique ID the client sends so the server can ignore duplicates.",
+      "jp": "たいてい違います。二度送ると、注文が二つできるかもしれません。よくある対策は、冪等性のキーで、クライアントが送る一意のIDにより、サーバーが重複を無視できます。"
+     },
+     {
+      "sp": 0,
+      "en": "How do I represent relationships?",
+      "jp": "関係は、どう表しますか？"
+     },
+     {
+      "sp": 1,
+      "en": "With nested paths like customers, 42, orders, or links in the response. Keep nesting shallow, because deep paths become hard to use.",
+      "jp": "customers、42、orders のような入れ子の道筋や、応答の中のリンクで表します。入れ子は浅く保ちます。深い道筋は、使いにくくなります。"
+     }
+    ]
+   },
+   {
+    "t": "第3講：応答とエラーと版",
+    "l": [
+     {
+      "sp": 0,
+      "en": "What should a good response look like?",
+      "jp": "良い応答は、どんな形ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Consistent JSON with predictable field names, clear types, and the right status code. Consistency is more valuable than cleverness.",
+      "jp": "予測できる項目名、明確な型、正しいステータスコードを持つ、一貫したJSONです。一貫性は、巧妙さより価値があります。"
+     },
+     {
+      "sp": 0,
+      "en": "How should errors be reported?",
+      "jp": "エラーは、どう伝えるべきですか？"
+     },
+     {
+      "sp": 1,
+      "en": "With the proper 4xx or 5xx code and a body that explains: a stable error code, a human message, and which field was wrong. Never leak internal details like stack traces.",
+      "jp": "適切な4xxか5xxのコードと、説明する本文でです。安定したエラーコード、人が読める文、どの項目が悪かったか。スタックトレースのような、内部の詳細は、決して漏らしません。"
+     },
+     {
+      "sp": 0,
+      "en": "Why not leak details?",
+      "jp": "なぜ、詳細を漏らさないのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "They help attackers learn about your system. Log the details on the server, and give the client only what it needs to fix the request.",
+      "jp": "攻撃者が、システムについて知る手助けになるからです。詳細はサーバーに記録し、クライアントには、リクエストを直すのに必要なものだけを返します。"
+     },
+     {
+      "sp": 0,
+      "en": "What happens when the API must change?",
+      "jp": "APIを変える必要が出たら、どうなりますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Version it. Put a version in the path or header, so old clients keep working while new ones adopt the change. Breaking users silently is the worst outcome.",
+      "jp": "版を付けます。道筋やヘッダーに版を入れ、古いクライアントは動き続け、新しいものが変更を取り込めるようにします。黙って利用者を壊すのが、最悪の結果です。"
+     },
+     {
+      "sp": 0,
+      "en": "What is a breaking change?",
+      "jp": "破壊的変更とは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Removing a field, renaming it, or changing its meaning. Adding a new optional field is usually safe. Announce deprecations early, with dates.",
+      "jp": "項目の削除、名前の変更、意味の変更です。新しい、任意の項目を足すのは、たいてい安全です。廃止は、日付を付けて、早く告知します。"
+     }
+    ]
+   },
+   {
+    "t": "第4講：大量データと安全",
+    "l": [
+     {
+      "sp": 0,
+      "en": "What if a list has a million items?",
+      "jp": "一覧に、百万件あったら？"
+     },
+     {
+      "sp": 1,
+      "en": "Paginate: return a page at a time, with a limit and a cursor or page number. Never allow a request to return everything at once.",
+      "jp": "ページに分けます。上限と、カーソルやページ番号を付け、一度に一ページずつ返します。一度に全てを返すリクエストは、許しません。"
+     },
+     {
+      "sp": 0,
+      "en": "How do clients filter and sort?",
+      "jp": "クライアントは、どう絞り込み、並べ替えますか？"
+     },
+     {
+      "sp": 1,
+      "en": "With query parameters, like status equals open, and sort by date. Document exactly which are allowed, and validate them on the server.",
+      "jp": "状態が open、日付で並べ替え、のような、問い合わせのパラメーターでです。何が許されるかを正確に文書にし、サーバーで検証します。"
+     },
+     {
+      "sp": 0,
+      "en": "How does the API know who is calling?",
+      "jp": "APIは、誰が呼んでいるかを、どう知りますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Through authentication, usually a token in a header. Then authorization checks whether that caller may access that specific resource, not just any resource.",
+      "jp": "認証によって、たいていはヘッダーのトークンです。そして認可が、その呼び出し元が、その特定の資源に、アクセスしてよいかを確認します。ただ何かの資源ではありません。"
+     },
+     {
+      "sp": 0,
+      "en": "What is the most common API vulnerability?",
+      "jp": "APIで、最も多い脆弱性は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Broken object-level authorization: a user changes the number in the address from 42 to 43 and sees someone else's data. Always check ownership on every request.",
+      "jp": "オブジェクト単位の認可の不備です。利用者が、アドレスの数字を、42から43に変え、他人のデータを見ます。全てのリクエストで、持ち主を確認します。"
+     },
+     {
+      "sp": 0,
+      "en": "How do I protect against abuse?",
+      "jp": "悪用から、どう守りますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Rate limiting per caller, size limits on requests, input validation, and monitoring for unusual patterns. Return 429 with a retry hint when limits are hit.",
+      "jp": "呼び出し元ごとの回数制限、リクエストの大きさの制限、入力の検証、普段と違う動きの監視です。制限に達したら、再試行の目安を付けて、429を返します。"
+     }
+    ]
+   },
+   {
+    "t": "第5講：文書と試験と進化",
+    "l": [
+     {
+      "sp": 0,
+      "en": "How should an API be documented?",
+      "jp": "APIは、どう文書化すべきですか？"
+     },
+     {
+      "sp": 1,
+      "en": "With a machine-readable description, like OpenAPI, plus examples. From it you can generate docs, test tools, and client code, so it stays in sync.",
+      "jp": "OpenAPIのような、機械が読める記述と、例を使います。そこから、文書、試験の道具、クライアントのコードを作れるので、同期が保たれます。"
+     },
+     {
+      "sp": 0,
+      "en": "What's the value of examples?",
+      "jp": "例の価値は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Most developers start by copying a working example. A good first-call example, with real request and response, is the best documentation you can write.",
+      "jp": "多くの開発者は、動く例を写すところから始めます。実際のリクエストと応答のある、最初の呼び出しの良い例は、書ける最良の文書です。"
+     },
+     {
+      "sp": 0,
+      "en": "How do I test an API?",
+      "jp": "APIは、どう試験しますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Automated tests for each endpoint, including error cases and permission checks, run in the pipeline on every change. Contract tests catch accidental breaking changes.",
+      "jp": "各エンドポイントの自動の試験を、エラーや権限の確認も含めて、変更のたびにパイプラインで実行します。契約の試験が、うっかりの破壊的変更を見つけます。"
+     },
+     {
+      "sp": 0,
+      "en": "How does this relate to AI agents?",
+      "jp": "これは、AIエージェントと、どう関わりますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Agents call tools, and many tools are APIs. A clear, well-described, predictable API is easier for both people and models to use correctly. Good API design helps everyone.",
+      "jp": "エージェントは道具を呼び、その多くはAPIです。明確で、よく説明され、予測できるAPIは、人にもモデルにも、正しく使いやすいです。良いAPI設計は、全員を助けます。"
+     },
+     {
+      "sp": 0,
+      "en": "What is the mindset to keep?",
+      "jp": "持つべき心構えは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Treat your API as a promise. Make it simple, make it safe by default, and change it carefully. People build their work on top of it.",
+      "jp": "APIを、約束として扱います。単純にし、既定で安全にし、慎重に変えます。人は、その上に、自分の仕事を築くのです。"
+     }
+    ]
+   }
+  ]
+ }
+]
