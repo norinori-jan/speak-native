@@ -1,0 +1,406 @@
+[
+ {
+  "id": "lecture-route",
+  "ic": "🧭",
+  "n": "ネットワーク深掘り講義：ルーティング・IPv6・クラウド接続（やさしい→難しい）",
+  "hint": "Detailed lecture on advanced networking: Ken teaches Mia how routing tables and longest prefix match work, static and dynamic routing with OSPF and BGP, IPv6 addressing, CIDR and subnet planning, cloud connectivity with VPN, dedicated links, peering and hub-and-spoke designs, and a systematic way to troubleshoot, linking to the networking, VPN, cloud, logging and security operations lectures",
+  "level": 4,
+  "keywords": [
+   "script",
+   "lecture",
+   "coding"
+  ],
+  "d": [
+   {
+    "t": "第1講：ルーティングの考え方",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, in the networking lecture we said a router is the gate out of the neighborhood. How does it decide which gate to use?",
+      "jp": "ケン、ネットワーク講義で、ルーターは近所の外へ出る門だと言いました。どの門を使うかは、どうやって決めるのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "It uses a routing table. Each row says: for destinations in this range, send the packet to this next hop, through this interface.",
+      "jp": "ルーティングテーブルを使います。各行が、「この範囲の宛先なら、このネクストホップへ、このインターフェースから送る」と言っています。"
+     },
+     {
+      "sp": 0,
+      "en": "What if two rows match the same destination?",
+      "jp": "二つの行が、同じ宛先に一致したら、どうなりますか？"
+     },
+     {
+      "sp": 1,
+      "en": "The most specific row wins. It's called longest prefix match. A route for one small range beats a route for a huge range that happens to include it.",
+      "jp": "最も細かい行が勝ちます。最長一致と呼ばれます。小さな範囲の経路が、それを含む巨大な範囲の経路に勝ちます。"
+     },
+     {
+      "sp": 0,
+      "en": "And what is the default route?",
+      "jp": "では、デフォルトルートとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "It's the row that matches everything, written as zero slash zero. It's the catch-all: \"if you don't know where to send it, give it to this router.\" Your home router uses it to reach the internet.",
+      "jp": "全てに一致する行で、ゼロスラッシュゼロと書きます。何でも受ける経路で、「行き先が分からなければ、このルーターに渡す」という意味です。家庭のルーターは、これでインターネットに出ます。"
+     },
+     {
+      "sp": 0,
+      "en": "Who writes the routing table?",
+      "jp": "ルーティングテーブルは、誰が書きますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Three sources. Directly connected networks appear automatically. An administrator can add static routes by hand. And routing protocols let routers learn routes from each other, which we'll study next.",
+      "jp": "三つの出所があります。直接つながっているネットワークは、自動で現れます。管理者が、手で静的な経路を足せます。そして、ルーティングプロトコルにより、ルーター同士が経路を教え合えます。次に学びます。"
+     },
+     {
+      "sp": 0,
+      "en": "When is a static route a good choice?",
+      "jp": "静的な経路は、どんなときに良い選択ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "In small, stable networks, or for one special path. It's simple and predictable. But it doesn't adapt: if a link fails, a static route keeps pointing at the dead path unless you add a backup.",
+      "jp": "小さく安定したネットワークや、特別な一本の道に向いています。単純で、予測できます。ただ適応はしないので、回線が切れても、予備を足さない限り、死んだ道を指し続けます。"
+     },
+     {
+      "sp": 0,
+      "en": "How can I look at a routing table myself?",
+      "jp": "自分で、ルーティングテーブルを見るには、どうしますか？"
+     },
+     {
+      "sp": 1,
+      "en": "On Windows, use route print or Get-NetRoute in PowerShell. On Linux, use ip route. It's the first thing I read when traffic goes to the wrong place.",
+      "jp": "Windowsなら route print か、PowerShellの Get-NetRoute。Linuxなら ip route です。通信が、違う場所へ行くとき、私が最初に読むものです。"
+     }
+    ]
+   },
+   {
+    "t": "第2講：動的ルーティングとOSPF・BGP",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Why do we need routing protocols at all?",
+      "jp": "そもそも、なぜルーティングプロトコルが必要なのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Because large networks change. Links fail, new sites appear. Protocols let routers discover the map and adapt within seconds, without a human editing every table.",
+      "jp": "大きなネットワークは、変わるからです。回線が切れ、新しい拠点が現れます。プロトコルにより、ルーターが地図を見つけ、数秒で適応でき、人が全ての表を編集する必要がありません。"
+     },
+     {
+      "sp": 0,
+      "en": "What is OSPF?",
+      "jp": "OSPFとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A protocol used inside one organization. Every router shares what it's connected to, so each one builds the same map of the network, then calculates the shortest path using link costs.",
+      "jp": "一つの組織の内部で使うプロトコルです。全てのルーターが、つながっている先を共有するので、各々が同じネットワークの地図を作り、回線の費用を使って、最短の道を計算します。"
+     },
+     {
+      "sp": 0,
+      "en": "And BGP?",
+      "jp": "BGPは？"
+     },
+     {
+      "sp": 1,
+      "en": "BGP is the protocol that connects organizations to each other. The internet is thousands of independent networks, called autonomous systems, and BGP is how they announce which addresses they can reach.",
+      "jp": "BGPは、組織同士をつなぐプロトコルです。インターネットは、自律システムと呼ばれる、何千もの独立したネットワークで、BGPが、どのアドレスに届けるかを、互いに知らせる方法です。"
+     },
+     {
+      "sp": 0,
+      "en": "Does BGP choose the shortest path?",
+      "jp": "BGPは、最短の道を選びますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Not simply. It follows policy: business agreements, cost, and preferences. A provider may prefer a cheaper path even if it is longer. So BGP is as much about contracts as about distance.",
+      "jp": "単純には選びません。方針に従います。取引の契約、費用、好みです。提供者は、長くても、安い道を好むことがあります。BGPは、距離と同じくらい、契約の話でもあります。"
+     },
+     {
+      "sp": 0,
+      "en": "Can BGP go wrong?",
+      "jp": "BGPが、おかしくなることはありますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Yes. A network can announce addresses it doesn't own, by mistake or on purpose, and traffic gets pulled toward it. This is called a route leak or hijack. Filtering and validation exist to reduce it.",
+      "jp": "はい。あるネットワークが、自分のものでないアドレスを、間違いで、または故意に知らせ、通信がそちらへ引き寄せられます。経路の漏れや乗っ取りと呼ばれます。それを減らすために、絞り込みと検証の仕組みがあります。"
+     },
+     {
+      "sp": 0,
+      "en": "Do I need to configure these myself as a developer?",
+      "jp": "開発者として、自分で設定する必要がありますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Rarely. But you meet them in the cloud: cloud gateways often use BGP to exchange routes with your office. Knowing the idea helps you read the settings and understand outages.",
+      "jp": "まれです。ただ、クラウドで出会います。クラウドの接続装置が、BGPで、あなたの事務所と経路を交換することが多いです。考え方を知っていれば、設定を読み、障害を理解するのに役立ちます。"
+     }
+    ]
+   },
+   {
+    "t": "第3講：IPv6",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Why is IPv6 needed?",
+      "jp": "なぜ、IPv6が必要なのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "IPv4 has about four billion addresses, and they've run out. IPv6 has an astronomically larger space, so every device can have its own public address without sharing.",
+      "jp": "IPv4には、約四十億のアドレスしかなく、使い切られました。IPv6には、天文学的に大きな空間があり、全ての機器が、共有せずに、自分専用の公開アドレスを持てます。"
+     },
+     {
+      "sp": 0,
+      "en": "What does an IPv6 address look like?",
+      "jp": "IPv6のアドレスは、どんな見た目ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Eight groups of four hexadecimal digits, separated by colons. Long runs of zeros can be shortened with a double colon, once per address, which makes them readable.",
+      "jp": "十六進数四桁のグループが八つ、コロンで区切られます。ゼロが続く部分は、一つのアドレスに一回、二重コロンで短縮でき、読みやすくなります。"
+     },
+     {
+      "sp": 0,
+      "en": "How does a device get its address?",
+      "jp": "機器は、どうやってアドレスを得ますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Often by SLAAC: the router announces the network prefix, and the device builds its own address from it. DHCPv6 is also available when an administrator wants more control.",
+      "jp": "多くはSLAACです。ルーターがネットワークの接頭辞を知らせ、機器がそれから自分のアドレスを作ります。管理者がより管理したいときは、DHCPv6も使えます。"
+     },
+     {
+      "sp": 0,
+      "en": "Do we switch everything to IPv6 at once?",
+      "jp": "全てを、一度にIPv6へ切り替えますか？"
+     },
+     {
+      "sp": 1,
+      "en": "No. Most networks run dual stack, supporting both for years. Some use translation at the edge. A migration plan must test applications, because old software sometimes assumes IPv4 only.",
+      "jp": "いいえ。多くのネットワークは、デュアルスタックで、何年も両方に対応します。端で変換を使うところもあります。移行の計画では、アプリを試す必要があります。古いソフトが、IPv4だけを前提にしていることがあるからです。"
+     },
+     {
+      "sp": 0,
+      "en": "Is IPv6 more secure?",
+      "jp": "IPv6は、より安全ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Not automatically. Having a public address for every device removes the hiding effect of NAT, so firewall rules matter more. Also, don't forget to log and monitor IPv6 traffic, or attackers will use the path you ignore.",
+      "jp": "自動ではありません。全ての機器が公開アドレスを持つと、NATの隠す効果が無くなるので、ファイアウォールの規則が、より重要です。また、IPv6の通信も記録し、監視しないと、攻撃者が、無視された道を使います。"
+     },
+     {
+      "sp": 0,
+      "en": "Does it connect to the DNS lecture?",
+      "jp": "それは、DNS講義と、つながりますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Yes. IPv6 addresses are returned by AAAA records, pronounced \"quad A\". If your site has an AAAA record that is broken, some users will fail while others succeed, which is a confusing symptom.",
+      "jp": "はい。IPv6のアドレスは、クアッドエーと読む、AAAAレコードで返されます。壊れたAAAAレコードがあると、一部の利用者だけが失敗し、他は成功する、紛らわしい症状になります。"
+     }
+    ]
+   },
+   {
+    "t": "第4講：CIDRとアドレス設計",
+    "l": [
+     {
+      "sp": 0,
+      "en": "What does slash 24 mean after an address?",
+      "jp": "アドレスの後の、スラッシュ24は、何を意味しますか？"
+     },
+     {
+      "sp": 1,
+      "en": "It's CIDR notation. The number says how many bits are the network part. Slash 24 means the first 24 bits identify the network, leaving 8 bits for hosts, so 256 addresses in that block.",
+      "jp": "CIDR表記です。数字が、ネットワーク部が何ビットかを表します。スラッシュ24は、最初の24ビットがネットワークを表し、8ビットがホスト用で、そのブロックに、256個のアドレスがある、という意味です。"
+     },
+     {
+      "sp": 0,
+      "en": "Are all 256 usable?",
+      "jp": "256個全部が、使えますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Usually not. Two are reserved: the network address and the broadcast address. Cloud platforms reserve a few more for their own use, so always check the provider's documentation.",
+      "jp": "たいてい違います。二つは予約されています。ネットワークのアドレスと、ブロードキャストのアドレスです。クラウドの基盤は、自分用に、さらにいくつか予約するので、提供者の文書を、必ず確認します。"
+     },
+     {
+      "sp": 0,
+      "en": "Which ranges are private?",
+      "jp": "どの範囲が、プライベートですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Three blocks: ten dot zero dot zero dot zero slash eight; one seven two dot sixteen slash twelve; and one nine two dot one six eight slash sixteen. Use these inside your networks.",
+      "jp": "三つのブロックです。10.0.0.0のスラッシュ8、172.16.0.0のスラッシュ12、192.168.0.0のスラッシュ16。ネットワークの内部で、これらを使います。"
+     },
+     {
+      "sp": 0,
+      "en": "How should I plan address space for a company?",
+      "jp": "会社のアドレス空間は、どう計画すべきですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Plan for growth and for separation: different blocks for offices, data centers, and each cloud environment, with room to expand. Document it in one place, and keep a record of who owns each block.",
+      "jp": "成長と分離を考えて計画します。事務所、データセンター、各クラウド環境ごとに別のブロックを割り当て、広げる余地を残します。一か所に文書化し、各ブロックの持ち主を記録します。"
+     },
+     {
+      "sp": 0,
+      "en": "What is the most common mistake?",
+      "jp": "最も多い間違いは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Overlapping ranges. If your office and your cloud network both use the same private block, you can't connect them cleanly. Fixing it later is painful, so choose unique ranges from the beginning.",
+      "jp": "範囲の重複です。事務所とクラウドのネットワークが、同じプライベートのブロックを使うと、きれいにつなげません。後で直すのは苦痛なので、最初から、重ならない範囲を選びます。"
+     },
+     {
+      "sp": 0,
+      "en": "Is there a quick way to calculate subnets?",
+      "jp": "サブネットを、手早く計算する方法はありますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Use a subnet calculator or a few lines of Python with the ipaddress module. Calculate by tool, not by hand, and keep the results in your documentation.",
+      "jp": "サブネットの計算ツールや、Pythonのipaddressモジュールの、数行を使います。手計算でなく、道具で計算し、結果を文書に残します。"
+     }
+    ]
+   },
+   {
+    "t": "第5講：クラウドとの接続",
+    "l": [
+     {
+      "sp": 0,
+      "en": "How do we connect an office network to the cloud?",
+      "jp": "事務所のネットワークを、どうクラウドにつなぎますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Three main ways: a site-to-site VPN over the internet, a dedicated private link from a carrier, or peering between cloud networks. Each trades off cost, speed, and reliability.",
+      "jp": "主に三つです。インターネット越しの拠点間VPN、通信事業者の専用の私的な回線、クラウドのネットワーク同士のピアリング。それぞれ、費用、速さ、信頼性の折り合いが違います。"
+     },
+     {
+      "sp": 0,
+      "en": "When would I choose the VPN?",
+      "jp": "VPNは、いつ選びますか？"
+     },
+     {
+      "sp": 1,
+      "en": "When you need something quick and affordable. It's encrypted and ready in an hour, but it depends on the public internet, so speed and delay can vary.",
+      "jp": "手早く安価なものが必要なときです。暗号化され、一時間で準備できますが、公共のインターネットに依存するので、速さと遅延が、ばらつきます。"
+     },
+     {
+      "sp": 0,
+      "en": "And the dedicated link?",
+      "jp": "専用の回線は？"
+     },
+     {
+      "sp": 1,
+      "en": "For steady performance, high volume, or strict compliance. It's more expensive and takes weeks to install. Many companies use it as the main path, with a VPN as backup.",
+      "jp": "安定した性能、大量の通信、厳しい規則への対応のためです。より高価で、導入に数週間かかります。多くの会社が、それを主な道とし、VPNを予備にします。"
+     },
+     {
+      "sp": 0,
+      "en": "What is hub-and-spoke?",
+      "jp": "ハブアンドスポークとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A design with one central hub network holding shared services like the firewall, DNS, and the connection to the office. Other networks, called spokes, connect to the hub. It centralizes control and inspection.",
+      "jp": "ファイアウォール、DNS、事務所への接続のような、共有のサービスを持つ、中心のハブのネットワークが一つある設計です。スポークと呼ばれる、他のネットワークが、ハブにつながります。管理と検査を、一か所に集められます。"
+     },
+     {
+      "sp": 0,
+      "en": "How can a cloud service be reached without crossing the internet?",
+      "jp": "クラウドのサービスに、インターネットを通らずに届くには？"
+     },
+     {
+      "sp": 1,
+      "en": "With private endpoints. The service gets a private address inside your network, so traffic stays on your private paths, and you can turn off its public access entirely.",
+      "jp": "プライベートエンドポイントでです。サービスが、あなたのネットワークの中に、私的なアドレスを得るので、通信は私的な道に留まり、公開のアクセスを、完全に止められます。"
+     },
+     {
+      "sp": 0,
+      "en": "How does that connect to the security lectures?",
+      "jp": "それは、セキュリティの講義と、どうつながりますか？"
+     },
+     {
+      "sp": 1,
+      "en": "It shrinks the attack surface, which we discussed in the Azure and VPN lectures. Fewer public addresses, strict firewall rules, and logs for every path.",
+      "jp": "攻撃される面を小さくします。AzureとVPNの講義で話したことです。公開アドレスを減らし、厳しいファイアウォールの規則を置き、全ての道にログを残します。"
+     }
+    ]
+   },
+   {
+    "t": "第6講：つながらない原因を見つける",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Traffic between two networks fails. How do I investigate?",
+      "jp": "二つのネットワークの間の通信が、失敗します。どう調べますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Follow the path hop by hop. Use traceroute, or tracert on Windows, to see where packets stop. The last hop that answers shows where to look next.",
+      "jp": "道を、一区間ずつたどります。tracerouteや、Windowsの tracert で、パケットがどこで止まるかを見ます。最後に答えた区間が、次に見る場所を示します。"
+     },
+     {
+      "sp": 0,
+      "en": "What if traceroute shows nothing after one hop?",
+      "jp": "ある区間より先に、何も出なかったら？"
+     },
+     {
+      "sp": 1,
+      "en": "It might be a real block, or just a router that doesn't reply to those probes. Don't conclude too fast. Test the real application port with Test-NetConnection, because that's what matters.",
+      "jp": "本当の遮断かもしれませんし、その探りに応答しないルーターかもしれません。早く結論を出さないでください。大切なのは、本物のアプリのポートなので、Test-NetConnection で試します。"
+     },
+     {
+      "sp": 0,
+      "en": "What is MTU, and why does it cause strange problems?",
+      "jp": "MTUとは何ですか？なぜ、奇妙な問題を起こすのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "It's the largest packet size a link allows. Tunnels such as VPNs add headers, so packets can become too large and get dropped. Small requests work while big ones hang, which looks very odd.",
+      "jp": "回線が許す、最大のパケットの大きさです。VPNのようなトンネルは、ヘッダーを足すので、パケットが大きくなりすぎて、捨てられることがあります。小さなリクエストは動き、大きいものが止まる、とても奇妙な症状になります。"
+     },
+     {
+      "sp": 0,
+      "en": "What is asymmetric routing?",
+      "jp": "非対称ルーティングとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "When the request goes out one path and the reply returns another. Stateful firewalls only see half the conversation and drop it. The fix is to make both directions pass through the same device.",
+      "jp": "リクエストが一つの道で出て、返事が別の道で戻ることです。状態を持つファイアウォールは、会話の半分しか見えず、捨ててしまいます。直し方は、両方向が、同じ機器を通るようにすることです。"
+     },
+     {
+      "sp": 0,
+      "en": "What should I collect before asking someone for help?",
+      "jp": "助けを求める前に、何を集めておくべきですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Source and destination addresses, ports, times with time zone, what you tested, and the results. With firewall and flow logs for those times, an engineer can usually answer in minutes.",
+      "jp": "送信元と宛先のアドレス、ポート、タイムゾーン付きの時刻、試したこと、その結果です。その時刻のファイアウォールや通信のログがあれば、技術者は、たいてい数分で答えられます。"
+     },
+     {
+      "sp": 0,
+      "en": "What is the big lesson of this whole lecture?",
+      "jp": "この講義全体の、大きな教訓は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Networks are maps and rules. Know the map, which is the routes, the rules, which are the firewalls, and the names, which are DNS. When something breaks, check them in that order, and write down what you find.",
+      "jp": "ネットワークは、地図と規則です。地図である経路、規則であるファイアウォール、名前であるDNS。それを知っておきます。何かが壊れたら、その順で確認し、見つけたことを書き留めます。"
+     }
+    ]
+   }
+  ]
+ }
+]

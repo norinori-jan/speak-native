@@ -1,0 +1,376 @@
+[
+ {
+  "id": "lecture-agile",
+  "ic": "📋",
+  "n": "プロジェクト管理とアジャイル講義：計画・進め方・チーム（やさしい→難しい）",
+  "hint": "Detailed lecture on project management and agile: Ken teaches Mia what a project is, waterfall versus agile, Scrum roles and events, backlogs and user stories, estimation and flow with Kanban, risk and communication, metrics and retrospectives, and how it connects to DevOps, Git, security and personal projects, linking to the DevOps, observability and security operations lectures",
+  "level": 3,
+  "keywords": [
+   "script",
+   "lecture",
+   "coding"
+  ],
+  "d": [
+   {
+    "t": "第1講：プロジェクトとは何か",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, I build apps alone. Do I need project management?",
+      "jp": "ケン、私は一人でアプリを作っています。プロジェクト管理は、必要ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Yes, in a lighter form. A project is work with a goal, a limited time, and limited resources. Even alone, you juggle too many ideas, so a clear goal and a simple plan keep you from drifting.",
+      "jp": "はい、より軽い形で必要です。プロジェクトは、目標と、限られた時間と、限られた資源のある仕事です。一人でも、多すぎる案を抱えるので、明確な目標と、単純な計画が、迷走を防ぎます。"
+     },
+     {
+      "sp": 0,
+      "en": "What are the basic elements of any project?",
+      "jp": "どんなプロジェクトにも共通する、基本の要素は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Scope, time, cost, and quality, with people and risk around them. If you change one, the others are affected. More features in the same time means lower quality or more cost.",
+      "jp": "範囲、時間、費用、品質で、その周りに、人とリスクがあります。一つを変えれば、他にも影響します。同じ時間で機能を増やせば、品質が下がるか、費用が増えます。"
+     },
+     {
+      "sp": 0,
+      "en": "Why do projects fail?",
+      "jp": "なぜ、プロジェクトは失敗しますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Common causes: unclear goals, scope that keeps growing, unrealistic estimates, poor communication, and ignored risks. Notice that most causes are about people and clarity, not technology.",
+      "jp": "よくある原因は、不明確な目標、増え続ける範囲、非現実的な見積もり、悪い意思疎通、無視されたリスクです。ほとんどが、技術でなく、人と明確さに関わることに、注意してください。"
+     },
+     {
+      "sp": 0,
+      "en": "How do I define a good goal?",
+      "jp": "良い目標は、どう決めますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Make it specific and checkable: \"Users can export their data as a file by the end of March,\" not \"improve the app.\" A goal you can verify tells you when you're done.",
+      "jp": "具体的で、確認できるものにします。「アプリを改善する」でなく、「三月末までに、利用者がデータをファイルに書き出せる」。確認できる目標が、いつ終わりかを教えてくれます。"
+     },
+     {
+      "sp": 0,
+      "en": "What is a stakeholder?",
+      "jp": "ステークホルダーとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Anyone affected by or interested in the project: users, customers, managers, and the team. Find out what each of them needs early, because surprises late in a project are expensive.",
+      "jp": "プロジェクトに影響を受ける、または関心を持つ全員です。利用者、顧客、管理職、チーム。それぞれが何を必要とするかを、早く見つけます。後半の驚きは、高くつくからです。"
+     }
+    ]
+   },
+   {
+    "t": "第2講：ウォーターフォールとアジャイル",
+    "l": [
+     {
+      "sp": 0,
+      "en": "What is the waterfall approach?",
+      "jp": "ウォーターフォールとは、どういう進め方ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "You complete phases in order: requirements, design, build, test, release. It works when requirements are stable and well understood, like building a bridge. But changes in the middle are costly.",
+      "jp": "要件、設計、構築、試験、リリースを、順番に完了させます。橋を作るように、要件が安定し、よく理解されているときに向いています。ただ、途中の変更は、費用がかかります。"
+     },
+     {
+      "sp": 0,
+      "en": "And agile?",
+      "jp": "アジャイルは？"
+     },
+     {
+      "sp": 1,
+      "en": "You work in short cycles, delivering a small working piece each time, getting feedback, and adjusting. It's built for situations where you learn what's needed while building, which is typical for software.",
+      "jp": "短い周期で作業し、毎回、動く小さな一部を届け、フィードバックを得て、調整します。作りながら、必要なものを学ぶ状況のためのもので、ソフトウェアでは典型的です。"
+     },
+     {
+      "sp": 0,
+      "en": "What are the values behind agile?",
+      "jp": "アジャイルの背後にある、価値観は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "The Agile Manifesto prefers individuals and conversations, working software, customer collaboration, and responding to change. It doesn't reject documents or plans, but it values the items on the left more.",
+      "jp": "アジャイルマニフェストは、個人と対話、動くソフトウェア、顧客との協働、変化への対応を、より重んじます。文書や計画を否定するのでなく、左の項目を、より価値あるものとします。"
+     },
+     {
+      "sp": 0,
+      "en": "Is agile always better?",
+      "jp": "アジャイルは、常に、より良いのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "No. It needs a team that communicates well, customers who give feedback, and the ability to ship in small pieces. For fixed-scope, regulated work, a more planned approach, or a hybrid, may fit better.",
+      "jp": "いいえ。よく意思疎通するチーム、フィードバックをくれる顧客、小さな単位で出荷できる力が必要です。範囲が固定で、規制のある仕事には、より計画的な方法や、混ぜたやり方が、合うこともあります。"
+     },
+     {
+      "sp": 0,
+      "en": "What is a minimum viable product?",
+      "jp": "実用最小限の製品とは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "The smallest version that delivers real value and lets you learn from users. It prevents building a giant product nobody wanted. Ship something small, listen, and improve.",
+      "jp": "本物の価値を届け、利用者から学べる、最小の版です。誰も欲しがらなかった巨大な製品を作るのを防ぎます。小さなものを出し、耳を傾け、改善します。"
+     }
+    ]
+   },
+   {
+    "t": "第3講：スクラムの仕組み",
+    "l": [
+     {
+      "sp": 0,
+      "en": "What is Scrum?",
+      "jp": "スクラムとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "The most popular agile framework. Work is done in fixed-length cycles called sprints, usually one to four weeks. Each sprint produces a usable increment of the product.",
+      "jp": "最も人気のあるアジャイルの枠組みです。作業は、スプリントと呼ばれる、固定の長さの周期で行われ、通常は一週から四週間です。各スプリントが、製品の使える増分を生みます。"
+     },
+     {
+      "sp": 0,
+      "en": "What are the roles?",
+      "jp": "役割は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Three. The Product Owner decides what's most valuable to build. The Scrum Master helps the team follow the process and removes obstacles. The Developers build the product. Together, they're the Scrum Team.",
+      "jp": "三つです。プロダクトオーナーが、何を作るのが最も価値があるかを決めます。スクラムマスターが、チームが進め方に従うのを助け、障害を取り除きます。開発者が、製品を作ります。三者で、スクラムチームです。"
+     },
+     {
+      "sp": 0,
+      "en": "What events happen in a sprint?",
+      "jp": "スプリントの中では、どんな行事がありますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Sprint planning at the start, a short daily meeting to sync, a sprint review to show the work and get feedback, and a retrospective to improve how the team works. The rhythm creates predictability.",
+      "jp": "最初のスプリント計画、同期のための短い毎日の会合、仕事を見せてフィードバックを得るスプリントレビュー、チームの働き方を改善する振り返りです。そのリズムが、予測可能性を生みます。"
+     },
+     {
+      "sp": 0,
+      "en": "What is a backlog?",
+      "jp": "バックログとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "An ordered list of everything that might be needed in the product. The top items are small, clear, and ready to work on. The lower items can stay vague until they come closer. The Product Owner keeps it ordered by value.",
+      "jp": "製品に必要かもしれない全てを、順番に並べた一覧です。上の項目は、小さく、明確で、取りかかれる状態。下の項目は、近づくまで、あいまいなままで構いません。プロダクトオーナーが、価値の順に保ちます。"
+     },
+     {
+      "sp": 0,
+      "en": "What is a user story?",
+      "jp": "ユーザーストーリーとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A short description from the user's view: \"As a learner, I want to replay a sentence, so that I can practice listening.\" It focuses on who wants what and why, and leaves the details for conversation.",
+      "jp": "利用者の視点の短い説明です。「学習者として、一つの文を再生し直したい。聞き取りを練習するために」。誰が、何を、なぜ望むかに集中し、詳細は、対話に任せます。"
+     },
+     {
+      "sp": 0,
+      "en": "How do we know a story is done?",
+      "jp": "ストーリーが、終わったことは、どう分かりますか？"
+     },
+     {
+      "sp": 1,
+      "en": "With acceptance criteria and a definition of done: clear checks such as tests pass, code is reviewed, and it's deployed. Without a shared definition, \"done\" means different things to different people.",
+      "jp": "受け入れ基準と、完了の定義によります。試験が通る、コードが確認される、配備されるなどの、明確な確認です。共有の定義が無いと、「完了」が、人によって違う意味になります。"
+     }
+    ]
+   },
+   {
+    "t": "第4講：カンバンと見積もりと流れ",
+    "l": [
+     {
+      "sp": 0,
+      "en": "What is Kanban?",
+      "jp": "カンバンとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A visual board with columns like To Do, In Progress, and Done. Work items move across it. The key rule is a limit on work in progress, so the team finishes things before starting new ones.",
+      "jp": "「やること」「進行中」「完了」のような、列を持つ、見える板です。作業の項目が、その上を動きます。重要な決まりは、進行中の作業の上限で、チームが新しいものを始める前に、終わらせます。"
+     },
+     {
+      "sp": 0,
+      "en": "Why limit work in progress?",
+      "jp": "なぜ、進行中の作業を、制限するのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Because starting many things at once slows everything down and hides problems. Finishing one thing, getting feedback, and moving to the next gets value to users faster.",
+      "jp": "多くのことを同時に始めると、全てが遅くなり、問題が隠れるからです。一つを終え、フィードバックを得て、次へ進むほうが、利用者へ価値を、より速く届けます。"
+     },
+     {
+      "sp": 0,
+      "en": "How do we estimate how long work will take?",
+      "jp": "作業にどれくらいかかるかを、どう見積もりますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Many agile teams use relative sizing, like story points, comparing a task to ones they've done before. It's more reliable than guessing hours, because people judge \"bigger or smaller than that\" better than absolute time.",
+      "jp": "多くのアジャイルのチームは、ストーリーポイントのように、相対的な大きさを使い、過去にやった作業と比べます。時間を推測するより確実です。人は、絶対的な時間より、「あれより大きいか小さいか」の判断が上手だからです。"
+     },
+     {
+      "sp": 0,
+      "en": "What is velocity?",
+      "jp": "ベロシティとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "The amount of work a team completes per sprint, measured over several sprints. It helps forecast how much will fit in the next one. It's a planning tool for the team, not a score to compare teams or to pressure people.",
+      "jp": "チームが、一回のスプリントで完了させる作業量を、数回のスプリントにわたって測ったものです。次のスプリントに、どれだけ入るかの予測に役立ちます。チームの計画の道具であって、チーム同士を比べたり、人に圧力をかけたりする点数ではありません。"
+     },
+     {
+      "sp": 0,
+      "en": "How do you handle a deadline that can't move?",
+      "jp": "動かせない締め切りは、どう扱いますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Fix the time and flex the scope. Order the backlog by value, build the most important parts first, and agree early on what can be dropped. This way, you always have something useful to ship.",
+      "jp": "時間を固定し、範囲を柔軟にします。バックログを価値の順に並べ、最も大切な部分を先に作り、何を落としてよいかを、早く合意します。そうすれば、常に、出荷できる役に立つものがあります。"
+     },
+     {
+      "sp": 0,
+      "en": "What do I do about unexpected urgent work?",
+      "jp": "予期しない、急ぎの仕事は、どうしますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Make it visible, decide what it replaces, and be honest about the trade-off. Adding work without removing something just spreads the team thin and breaks promises.",
+      "jp": "見える形にし、何と入れ替えるかを決め、トレードオフを正直に伝えます。何も外さずに仕事を足せば、チームが薄く引き延ばされ、約束が破られるだけです。"
+     }
+    ]
+   },
+   {
+    "t": "第5講：リスクと意思疎通",
+    "l": [
+     {
+      "sp": 0,
+      "en": "How do we manage risk?",
+      "jp": "リスクは、どう管理しますか？"
+     },
+     {
+      "sp": 1,
+      "en": "List what could go wrong, estimate how likely and how harmful each item is, and decide on a response: avoid it, reduce it, transfer it, or accept it. Review the list regularly, because risks change.",
+      "jp": "何がうまくいかない可能性があるかを挙げ、各々が、どれくらい起きやすく、どれくらい有害かを見積もり、対応を決めます。避ける、減らす、移す、受け入れる。リスクは変わるので、定期的に見直します。"
+     },
+     {
+      "sp": 0,
+      "en": "What are typical software project risks?",
+      "jp": "ソフトウェアのプロジェクトの、典型的なリスクは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Unclear requirements, a key person leaving, a dependency on an external service, technical unknowns, and security problems found late. Early prototypes and small releases are strong tools for revealing risk.",
+      "jp": "不明確な要件、鍵となる人の退職、外部のサービスへの依存、技術的な未知、後で見つかるセキュリティの問題。早い試作と、小さなリリースが、リスクを明らかにする、強い道具です。"
+     },
+     {
+      "sp": 0,
+      "en": "How should a team communicate?",
+      "jp": "チームは、どう意思疎通すべきですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Frequently, openly, and in the right channel. Short daily syncs, a visible board, and written decisions. Bad news should travel fast, and people must feel safe to say \"I'm stuck\" or \"I made a mistake.\"",
+      "jp": "頻繁に、率直に、適切な経路で。短い毎日の同期、見える板、書かれた決定。悪い知らせは、速く伝わるべきで、人が「行き詰まった」「間違えた」と言っても、安全だと感じられなければなりません。"
+     },
+     {
+      "sp": 0,
+      "en": "What makes a good meeting?",
+      "jp": "良い会議の条件は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A clear purpose, an agenda, the right people, a time limit, and written outcomes with owners. If a meeting could have been a message, send the message instead.",
+      "jp": "明確な目的、議題、適切な参加者、時間の制限、持ち主付きの、書かれた結果です。会議でなくても済む内容なら、メッセージを送ります。"
+     },
+     {
+      "sp": 0,
+      "en": "How do you handle conflict in a team?",
+      "jp": "チームの対立は、どう扱いますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Focus on the problem, not the person. Listen first, restate what you heard, and look for shared goals. Most conflicts come from unclear expectations, so clarify roles and agreements.",
+      "jp": "人でなく、問題に焦点を当てます。まず聞き、聞いたことを言い直し、共通の目標を探します。多くの対立は、不明確な期待から来るので、役割と合意を明確にします。"
+     }
+    ]
+   },
+   {
+    "t": "第6講：品質と改善、そして他の分野とのつながり",
+    "l": [
+     {
+      "sp": 0,
+      "en": "How does agile connect to DevOps?",
+      "jp": "アジャイルは、DevOpsと、どうつながりますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Agile makes small, frequent changes possible in planning, and DevOps makes them possible in delivery with automated tests and pipelines. Together they let a team release often, safely, and learn from real use.",
+      "jp": "アジャイルは、計画の面で、小さく頻繁な変更を可能にし、DevOpsは、自動の試験とパイプラインで、配信の面で可能にします。両者で、チームが頻繁に、安全にリリースし、実際の使用から学べます。"
+     },
+     {
+      "sp": 0,
+      "en": "How does Git support the process?",
+      "jp": "Gitは、この進め方を、どう支えますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Branches and pull requests organize the work of each story, reviews improve quality, and the history is a record of decisions. Linking commits to backlog items connects planning to the actual code.",
+      "jp": "ブランチとプルリクエストが、各ストーリーの作業を整理し、確認が品質を高め、履歴が決定の記録になります。コミットをバックログの項目に結びつければ、計画と実際のコードが、つながります。"
+     },
+     {
+      "sp": 0,
+      "en": "Where does security fit in an agile team?",
+      "jp": "アジャイルのチームでは、セキュリティは、どこに入りますか？"
+     },
+     {
+      "sp": 1,
+      "en": "In every sprint, not at the end. Add security checks to the definition of done, include threat thinking when writing stories, and scan dependencies in the pipeline. Fixing security early is far cheaper than fixing it after release.",
+      "jp": "終わりでなく、毎スプリントにです。完了の定義にセキュリティの確認を入れ、ストーリーを書くときに脅威を考え、パイプラインで依存関係を検査します。早くセキュリティを直すほうが、リリース後に直すより、はるかに安いです。"
+     },
+     {
+      "sp": 0,
+      "en": "What is a retrospective?",
+      "jp": "振り返りとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A regular meeting where the team reviews how it worked: what went well, what didn't, and what to try next. The point is to improve the process itself, with small, concrete actions someone owns.",
+      "jp": "チームが、どう働いたかを見直す、定期的な会合です。何がうまくいき、何がだめで、次に何を試すか。目的は、進め方自体の改善で、誰かが持つ、小さく具体的な行動にします。"
+     },
+     {
+      "sp": 0,
+      "en": "How do I apply this to my own solo projects?",
+      "jp": "自分の一人のプロジェクトに、どう応用しますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Keep a simple board with three columns, limit yourself to one or two items in progress, ship small increments every week, and do a short weekly review. Write down what you learned. It's agile for one person.",
+      "jp": "三つの列の、単純な板を持ち、進行中を一つか二つに制限し、毎週小さな増分を出荷し、短い週ごとの振り返りをします。学んだことを書き留めます。一人のための、アジャイルです。"
+     },
+     {
+      "sp": 0,
+      "en": "What is the key mindset?",
+      "jp": "鍵となる心構えは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Work in small steps, learn from reality, and keep improving. Plans are useful, but the ability to adapt is more valuable. That mindset helps in every area we've studied.",
+      "jp": "小さな歩みで進み、現実から学び、改善し続けることです。計画は役に立ちますが、適応する力のほうが、より価値があります。その心構えは、これまで学んだ全ての分野で役立ちます。"
+     }
+    ]
+   }
+  ]
+ }
+]

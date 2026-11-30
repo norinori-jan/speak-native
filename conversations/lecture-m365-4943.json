@@ -1,0 +1,406 @@
+[
+ {
+  "id": "lecture-m365",
+  "ic": "📬",
+  "n": "Microsoft 365管理講義：テナントとライセンスと守り（やさしい→難しい）",
+  "hint": "Detailed lecture on Microsoft 365 administration: Ken teaches Mia tenants, users, groups and licenses, Exchange mail flow and email security, Teams and SharePoint sharing and governance, security defaults and conditional access, data protection, auditing and a safe admin routine, linking to the identity, Intune, KQL, security operations and Excel lectures",
+  "level": 4,
+  "keywords": [
+   "script",
+   "lecture",
+   "coding"
+  ],
+  "d": [
+   {
+    "t": "第1講：Microsoft 365とは何で、管理者は何をするのか",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, what exactly is Microsoft 365, and what does an administrator manage?",
+      "jp": "ケン、Microsoft 365とは、正確には何ですか？管理者は、何を管理するのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "It's a bundle of cloud services: email with Exchange, files with SharePoint and OneDrive, chat and meetings with Teams, and the Office apps. The administrator manages who can use them, what they may do, and how the company's data stays safe.",
+      "jp": "クラウドのサービスの束です。Exchangeのメール、SharePointとOneDriveのファイル、Teamsのチャットと会議、そしてOfficeのアプリ。管理者は、誰が使えるか、何をしてよいか、会社のデータをどう安全に保つかを管理します。"
+     },
+     {
+      "sp": 0,
+      "en": "What is a tenant?",
+      "jp": "テナントとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Your organization's own space in Microsoft's cloud. It holds all your users, groups, settings, and data, and it's tied to your domain name. Everything in this lecture happens inside a tenant.",
+      "jp": "マイクロソフトのクラウドの中の、あなたの組織専用の空間です。全てのユーザー、グループ、設定、データを持ち、ドメイン名に結びついています。この講義のことは、全てテナントの中で起きます。"
+     },
+     {
+      "sp": 0,
+      "en": "Where do administrators work?",
+      "jp": "管理者は、どこで作業しますか？"
+     },
+     {
+      "sp": 1,
+      "en": "In the admin center, a web portal with sections for users, billing, and each service. For repeatable or bulk work, they use PowerShell and the Microsoft Graph, which you already know from earlier lectures.",
+      "jp": "管理センターという、ウェブのポータルです。ユーザー、請求、各サービスの区画があります。繰り返しや、まとめての作業には、以前の講義で知っている、PowerShellとMicrosoft Graphを使います。"
+     },
+     {
+      "sp": 0,
+      "en": "How does it connect to Entra ID?",
+      "jp": "それは、Entra IDと、どうつながりますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Entra ID is the identity service behind every Microsoft 365 sign-in. Users, groups, MFA, and conditional access all live there, so M365 administration is really identity administration plus service settings.",
+      "jp": "Entra IDが、全てのMicrosoft 365のサインインの裏にある、IDのサービスです。ユーザー、グループ、MFA、条件付きアクセスが、全てそこにあるので、M365の管理は、実は、IDの管理に、サービスの設定を足したものです。"
+     },
+     {
+      "sp": 0,
+      "en": "What is the most important habit for an administrator?",
+      "jp": "管理者にとって、最も大切な習慣は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Respect the power of the role. A single wrong click can affect thousands of people. Use the least privileged admin role for each task, work from a separate admin account, and write down every change you make.",
+      "jp": "役割の力を、尊重することです。クリック一つの間違いが、何千人にも影響し得ます。作業ごとに、最小権限の管理者の役割を使い、別の管理者アカウントから作業し、行った変更を全て書き留めます。"
+     },
+     {
+      "sp": 0,
+      "en": "What are admin roles?",
+      "jp": "管理者の役割とは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Built-in roles that grant limited powers, like User Administrator, Helpdesk Administrator, or Security Reader. Global Administrator can do everything, so keep very few of those accounts, protect them with strong MFA, and never use them daily.",
+      "jp": "ユーザー管理者、ヘルプデスク管理者、セキュリティ閲覧者のように、限られた力を与える、組み込みの役割です。全体管理者は、何でもできるので、そのアカウントを、ごく少数にし、強いMFAで守り、日常には、決して使いません。"
+     }
+    ]
+   },
+   {
+    "t": "第2講：ユーザーとグループとライセンス",
+    "l": [
+     {
+      "sp": 0,
+      "en": "How do I create a user?",
+      "jp": "ユーザーは、どうやって作りますか？"
+     },
+     {
+      "sp": 1,
+      "en": "In the admin center, enter the name, the username, and assign licenses. For many users, use a CSV file with PowerShell or Graph, which avoids typing mistakes and leaves a record of what you did.",
+      "jp": "管理センターで、名前とユーザー名を入力し、ライセンスを割り当てます。多くのユーザーなら、CSVのファイルとPowerShellやGraphを使い、入力の間違いを避け、何をしたかの記録も残します。"
+     },
+     {
+      "sp": 0,
+      "en": "What is a license?",
+      "jp": "ライセンスとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "The right to use a set of services, billed per user. A license determines which features a person gets: mail, Teams, security tools, or advanced management. Unassigned licenses cost money, so track them.",
+      "jp": "サービスの組を使う権利で、ユーザーごとに請求されます。ライセンスが、その人が得る機能を決めます。メール、Teams、セキュリティの道具、高度な管理。割り当てられていないライセンスも、お金がかかるので、把握します。"
+     },
+     {
+      "sp": 0,
+      "en": "Is there a smarter way than assigning licenses one by one?",
+      "jp": "ライセンスを一つずつ割り当てるより、賢い方法はありますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Yes, group-based licensing. You assign a license to a group, and everyone in it receives it automatically. When someone changes teams, their group changes, and their license follows.",
+      "jp": "はい、グループによるライセンス割り当てです。グループにライセンスを割り当て、その中の全員が、自動で受け取ります。誰かが部署を移れば、グループが変わり、ライセンスも付いていきます。"
+     },
+     {
+      "sp": 0,
+      "en": "What types of groups exist?",
+      "jp": "グループには、どんな種類がありますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Security groups, for permissions. Microsoft 365 groups, which come with a shared mailbox, files, and Teams. And distribution lists, for sending email. Choose by purpose, and name them consistently.",
+      "jp": "権限のための、セキュリティグループ。共有のメールボックス、ファイル、Teamsが付く、Microsoft 365グループ。メールを送るための、配布リスト。目的で選び、名前の付け方を揃えます。"
+     },
+     {
+      "sp": 0,
+      "en": "What about guest users?",
+      "jp": "ゲストのユーザーは、どうですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Guests are people from outside your company, invited to collaborate. They get limited access, but they still need governance: review them regularly, remove the ones no longer needed, and restrict what they can see.",
+      "jp": "会社の外の人で、共同作業のために招待されます。限られたアクセスを得ますが、それでも管理が必要です。定期的に見直し、不要になった人を外し、見られるものを制限します。"
+     },
+     {
+      "sp": 0,
+      "en": "What happens when someone leaves the company?",
+      "jp": "誰かが会社を辞めたら、どうなりますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Follow a checklist: block sign-in, revoke sessions, convert the mailbox to shared if needed, transfer files, remove licenses, and review the groups. Doing it the same way every time prevents forgotten access.",
+      "jp": "チェックリストに従います。サインインの遮断、セッションの取り消し、必要ならメールボックスを共有に変換、ファイルの引き継ぎ、ライセンスの回収、グループの見直し。毎回同じ方法で行うと、忘れられたアクセスを防げます。"
+     }
+    ]
+   },
+   {
+    "t": "第3講：メールの流れと、メールの安全",
+    "l": [
+     {
+      "sp": 0,
+      "en": "How does email actually travel?",
+      "jp": "メールは、実際に、どう届きますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Your mail system looks up the recipient's domain in DNS, finds the MX record, and delivers the message to that server. Everything depends on correct DNS records, which links to our networking lectures.",
+      "jp": "メールのシステムが、DNSで、受信者のドメインを調べ、MXレコードを見つけ、そのサーバーへ配送します。全てが、正しいDNSのレコードに依存し、ネットワークの講義につながります。"
+     },
+     {
+      "sp": 0,
+      "en": "How do we stop people from faking our domain?",
+      "jp": "私たちのドメインを、他人が偽装するのを、どう防ぎますか？"
+     },
+     {
+      "sp": 1,
+      "en": "With three DNS records. SPF lists the servers allowed to send for your domain. DKIM adds a digital signature to messages. DMARC tells receivers what to do when a message fails those checks.",
+      "jp": "三つのDNSレコードでです。SPFは、あなたのドメインのために、送ってよいサーバーを列挙します。DKIMは、メッセージに電子署名を加えます。DMARCは、その確認に失敗したメッセージを、どう扱うかを、受信側に伝えます。"
+     },
+     {
+      "sp": 0,
+      "en": "Why are those three important?",
+      "jp": "なぜ、その三つが重要なのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Without them, attackers can send emails that look like they come from your company, and your customers or staff may trust them. With them, receiving systems can reject the fakes, and your real messages avoid the spam folder.",
+      "jp": "無ければ、攻撃者が、会社から来たように見えるメールを送れ、顧客や社員が信じるかもしれません。有れば、受信側のシステムが、偽物を拒否でき、本物のメッセージも、迷惑メールに入りにくくなります。"
+     },
+     {
+      "sp": 0,
+      "en": "What protections exist against phishing and malware in email?",
+      "jp": "メールの、フィッシングやマルウェアへの、守りには、何がありますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Filtering for spam, attachment scanning in a sandbox, link checking at click time, and impersonation protection for executives. Defender for Office 365 provides many of these, and the settings need tuning for your company.",
+      "jp": "迷惑メールの選別、隔離環境での添付の検査、クリック時のリンクの確認、経営陣へのなりすまし対策です。Defender for Office 365が、その多くを提供し、設定は、あなたの会社に合わせて調整が必要です。"
+     },
+     {
+      "sp": 0,
+      "en": "How do I investigate a suspicious email in the tenant?",
+      "jp": "テナントの中で、怪しいメールを、どう調べますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Use message trace to see who received it and when, and the security tools to remove it from all mailboxes. This is the phishing response from the security operations lecture, applied in practice.",
+      "jp": "メッセージの追跡で、誰が、いつ受け取ったかを見て、セキュリティの道具で、全てのメールボックスから削除します。セキュリティ運用講義の、フィッシング対応の実践です。"
+     },
+     {
+      "sp": 0,
+      "en": "What about auto-forwarding rules?",
+      "jp": "自動転送の規則は、どうですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Attackers who take over a mailbox often add a hidden forwarding rule to steal mail quietly. Block external auto-forwarding by policy, and audit forwarding rules regularly. It's a favorite persistence trick.",
+      "jp": "メールボックスを乗っ取った攻撃者は、隠れた転送の規則を足し、静かにメールを盗むことが多いです。外部への自動転送を、ポリシーで止め、転送の規則を定期的に監査します。攻撃者が好む、居座りの手口です。"
+     }
+    ]
+   },
+   {
+    "t": "第4講：TeamsとSharePointと共有の管理",
+    "l": [
+     {
+      "sp": 0,
+      "en": "How should Teams and SharePoint be organized?",
+      "jp": "TeamsとSharePointは、どう整理すべきですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Each team has a SharePoint site behind it for its files. Decide a naming convention and an owner for every team, so that in two years you can still tell what each one is for and who is responsible.",
+      "jp": "各チームの裏に、ファイルのためのSharePointのサイトがあります。全てのチームに、名前の付け方と持ち主を決め、二年後にも、それぞれが何のためで、誰が責任者かが分かるようにします。"
+     },
+     {
+      "sp": 0,
+      "en": "What is the risk of sharing?",
+      "jp": "共有の危険は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Oversharing. A link that says \"anyone with the link\" can be forwarded to anyone. Prefer links for specific people, set expiration, and limit external sharing to the places that need it.",
+      "jp": "共有のしすぎです。「リンクを知っている全員」という共有は、誰にでも転送できます。特定の人へのリンクを選び、期限を設定し、外部との共有を、必要な場所だけに限ります。"
+     },
+     {
+      "sp": 0,
+      "en": "How do permissions work in SharePoint?",
+      "jp": "SharePointの権限は、どう働きますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Through site-level roles: owners, members, and visitors, usually given through groups. Avoid giving permissions to individual files unless necessary, because they become impossible to audit.",
+      "jp": "サイト単位の役割で、持ち主、メンバー、閲覧者があり、たいていグループで与えます。必要でなければ、個別のファイルに権限を与えません。監査が、不可能になるからです。"
+     },
+     {
+      "sp": 0,
+      "en": "What is a sensitivity label?",
+      "jp": "秘密度ラベルとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A tag you apply to files or messages, like Confidential. It can enforce protections automatically: encryption, restricted sharing, or visible markings. The protection travels with the file, even outside your tenant.",
+      "jp": "「機密」のように、ファイルやメッセージに付ける印です。暗号化、共有の制限、見える表示のような、守りを、自動で強制できます。守りは、テナントの外に出ても、ファイルと一緒に付いていきます。"
+     },
+     {
+      "sp": 0,
+      "en": "How do we prevent accidental data leaks?",
+      "jp": "うっかりのデータ漏えいは、どう防ぎますか？"
+     },
+     {
+      "sp": 1,
+      "en": "With data loss prevention policies. They detect sensitive patterns, such as credit card numbers, and warn or block when someone tries to share them. Start in a monitor-only mode, tune it, and then enforce.",
+      "jp": "データ損失防止のポリシーでです。クレジットカード番号のような、機微な形を検知し、共有しようとしたときに、警告または遮断します。まず、監視だけの状態で始め、調整してから、強制します。"
+     },
+     {
+      "sp": 0,
+      "en": "What about meetings and chat?",
+      "jp": "会議とチャットは、どうですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Control who can join meetings, who can present, and whether recordings are stored and shared. Teach people that chat is not a private diary: company policy and retention rules may apply to it.",
+      "jp": "誰が会議に参加でき、発表でき、録画が保存、共有されるかを制御します。チャットは、私的な日記ではなく、会社の方針や保存の規則が、適用されることがあると、人に教えます。"
+     }
+    ]
+   },
+   {
+    "t": "第5講：サインインの守りと、監査",
+    "l": [
+     {
+      "sp": 0,
+      "en": "What are the most important sign-in protections?",
+      "jp": "最も大切な、サインインの守りは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "MFA for everyone, ideally phishing-resistant methods, blocking legacy authentication, and conditional access policies. The free security defaults give a baseline. Larger companies build custom conditional access.",
+      "jp": "全員のMFA、できればフィッシングに強い方式、古い認証方式の遮断、そして条件付きアクセスのポリシーです。無料のセキュリティの既定が、最低限を与えます。大きな会社は、独自の条件付きアクセスを作ります。"
+     },
+     {
+      "sp": 0,
+      "en": "Why block legacy authentication?",
+      "jp": "なぜ、古い認証方式を、遮断するのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Old protocols can't do MFA, so attackers use them to guess passwords without being challenged. Blocking them closes a major hole, but first find which old apps still depend on them, so you don't break business.",
+      "jp": "古いプロトコルは、MFAを使えないので、攻撃者が、確認されずに、パスワードを推測するのに使います。遮断すれば、大きな穴が塞がりますが、先に、まだそれに依存している古いアプリを見つけ、業務を壊さないようにします。"
+     },
+     {
+      "sp": 0,
+      "en": "How do I protect administrator accounts?",
+      "jp": "管理者のアカウントは、どう守りますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Require phishing-resistant MFA, use just-in-time elevation so admin roles are active only when needed, and monitor every admin sign-in. These accounts are the highest-value targets in the tenant.",
+      "jp": "フィッシングに強いMFAを必須にし、必要なときだけ管理者の役割が有効になる、必要な時の昇格を使い、全ての管理者のサインインを監視します。これらのアカウントは、テナントで最も価値の高い標的です。"
+     },
+     {
+      "sp": 0,
+      "en": "Where do I find out who did what?",
+      "jp": "誰が何をしたかは、どこで分かりますか？"
+     },
+     {
+      "sp": 1,
+      "en": "In the audit log. It records admin actions, file access, sharing, and mailbox activity. Make sure auditing is turned on and retained long enough, and search it during investigations.",
+      "jp": "監査ログです。管理者の操作、ファイルへのアクセス、共有、メールボックスの活動を記録します。監査が有効で、十分長く保存されるようにし、調査のときに検索します。"
+     },
+     {
+      "sp": 0,
+      "en": "How can I analyze all that data?",
+      "jp": "その全てのデータを、どう分析しますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Send logs to a central platform and query them with KQL, as in the KQL lecture, or export to Excel and use pivot tables. Dashboards in Power BI can show sign-in failures, risky users, and license usage to managers.",
+      "jp": "ログを中央の基盤に送り、KQL講義のように、KQLで検索するか、Excelに書き出して、ピボットを使います。Power BIのダッシュボードが、サインインの失敗、危険なユーザー、ライセンスの使用状況を、管理職に示せます。"
+     },
+     {
+      "sp": 0,
+      "en": "What does Intune add?",
+      "jp": "Intuneは、何を加えますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Device compliance. Conditional access can require a managed, healthy device before allowing access to email or files. Combine identity and device checks, which is the zero trust approach from earlier lectures.",
+      "jp": "端末の準拠です。条件付きアクセスが、メールやファイルへのアクセスの前に、管理された健全な端末を要求できます。IDと端末の確認を組み合わせます。以前の講義の、ゼロトラストの考え方です。"
+     }
+    ]
+   },
+   {
+    "t": "第6講：安全な管理の習慣と、学び方",
+    "l": [
+     {
+      "sp": 0,
+      "en": "How should changes to the tenant be made safely?",
+      "jp": "テナントへの変更は、どう安全に行うべきですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Like production software. Plan the change, test it with a small pilot group, communicate to users, apply it, verify, and keep a rollback plan. Many policies have a report-only mode that shows the impact before enforcement.",
+      "jp": "本番のソフトウェアと同じようにです。変更を計画し、小さな試験の集団で試し、利用者に知らせ、適用し、確認し、元に戻す計画を持ちます。多くのポリシーには、強制の前に影響を示す、報告だけの状態があります。"
+     },
+     {
+      "sp": 0,
+      "en": "What is a break-glass account?",
+      "jp": "ブレークグラスアカウントとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "An emergency administrator account kept for the day when normal access fails, for example if conditional access locks everyone out. It has a very long password stored securely offline, is excluded from normal policies, and is monitored with alerts whenever it's used.",
+      "jp": "条件付きアクセスが全員を締め出したときのように、通常のアクセスが失敗する日のために保管する、非常用の管理者アカウントです。非常に長いパスワードを、安全に、オフラインで保管し、通常のポリシーから除外し、使われるたびにアラートで監視します。"
+     },
+     {
+      "sp": 0,
+      "en": "What routine tasks should be regular?",
+      "jp": "定期的に行うべき、日常の作業は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Review admin roles and guest users, check license usage, review risky sign-ins, check the secure score recommendations, verify backups and retention, and read the service health and message center announcements.",
+      "jp": "管理者の役割とゲストの見直し、ライセンスの使用状況の確認、危険なサインインの確認、セキュアスコアの提案の確認、バックアップと保存の検証、サービスの状態とメッセージセンターのお知らせを読むことです。"
+     },
+     {
+      "sp": 0,
+      "en": "Why read the message center?",
+      "jp": "なぜ、メッセージセンターを読むのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Microsoft changes features constantly, and announcements warn you before a change affects your users. Ignoring them is how administrators get surprised by a new default or a retired feature.",
+      "jp": "マイクロソフトは、絶えず機能を変え、お知らせが、変更が利用者に影響する前に、警告します。無視すると、新しい既定や、廃止された機能に、管理者が驚かされることになります。"
+     },
+     {
+      "sp": 0,
+      "en": "How can I practice without risking a real company?",
+      "jp": "本物の会社を危険にさらさずに、どう練習できますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Use a trial or developer tenant that Microsoft offers, as we discussed. Create fake users, set policies, break things on purpose, and learn how to recover. Then practice the same tasks with PowerShell and Graph.",
+      "jp": "以前話した、マイクロソフトが提供する、試用や開発者のテナントを使います。偽のユーザーを作り、ポリシーを設定し、わざと壊し、復旧のしかたを学びます。そして、同じ作業を、PowerShellとGraphで練習します。"
+     },
+     {
+      "sp": 0,
+      "en": "What is the main lesson of this lecture?",
+      "jp": "この講義の、主な教訓は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Administration is risk management. Give the least access, turn on strong sign-in, watch the logs, change things carefully, and document everything. Those habits keep a tenant safe even as features change.",
+      "jp": "管理は、リスクの管理です。最小のアクセスを与え、強いサインインを有効にし、ログを見張り、慎重に変更し、全てを文書にします。その習慣が、機能が変わっても、テナントを安全に保ちます。"
+     }
+    ]
+   }
+  ]
+ }
+]

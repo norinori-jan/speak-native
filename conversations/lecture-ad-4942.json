@@ -1,0 +1,396 @@
+[
+ {
+  "id": "lecture-ad",
+  "ic": "🏢",
+  "n": "Windowsとディレクトリ講義：Active Directoryの基礎から現代の管理まで（やさしい→難しい）",
+  "hint": "Detailed lecture on Windows enterprise identity: Ken teaches Mia what a directory is, domains, users, groups and organizational units, Kerberos and authentication, Group Policy, common attacks and hardening, and the move to cloud identity with Entra ID and hybrid setups, linking to the identity, device management, security operations and cloud lectures",
+  "level": 4,
+  "keywords": [
+   "script",
+   "lecture",
+   "coding"
+  ],
+  "d": [
+   {
+    "t": "第1講：ディレクトリとは何か",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, my company uses Active Directory. What is it, in plain words?",
+      "jp": "ケン、私の会社は、アクティブディレクトリを使っています。やさしい言葉で言うと、何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "It's the company's central directory of identities: users, computers, and groups, plus the rules for who can sign in where. Think of it as the official staff register that every system consults.",
+      "jp": "会社の、IDの中心の名簿です。ユーザー、コンピューター、グループと、誰がどこにサインインできるかの規則です。全てのシステムが参照する、公式の社員名簿だと考えてください。"
+     },
+     {
+      "sp": 0,
+      "en": "Why not keep a separate account on each computer?",
+      "jp": "なぜ、各コンピューターに、別々のアカウントを持たないのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Imagine a thousand computers and a thousand people. Creating, updating, and removing accounts on each one is impossible to manage. With a directory, you change something once, and it applies everywhere.",
+      "jp": "千台のコンピューターと、千人の人を想像してください。各々でアカウントを作り、更新し、削除するのは、管理しきれません。ディレクトリなら、一度変えれば、全てに適用されます。"
+     },
+     {
+      "sp": 0,
+      "en": "What is a domain?",
+      "jp": "ドメインとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A boundary of administration and security. Computers that join the domain trust its directory for sign-in. A domain controller is the server that holds the directory and answers sign-in requests.",
+      "jp": "管理と安全の境界です。ドメインに参加したコンピューターは、サインインのために、そのディレクトリを信頼します。ドメインコントローラーは、ディレクトリを持ち、サインインの要求に答えるサーバーです。"
+     },
+     {
+      "sp": 0,
+      "en": "Why are domain controllers so important?",
+      "jp": "なぜ、ドメインコントローラーは、そんなに重要なのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Because whoever controls them controls every identity. That's why they are treated as the most sensitive servers: few administrators, strong protection, and careful monitoring.",
+      "jp": "それを握る人が、全てのIDを握るからです。だから、最も機密性の高いサーバーとして扱われます。少数の管理者、強い保護、慎重な監視です。"
+     },
+     {
+      "sp": 0,
+      "en": "Is it only about sign-in?",
+      "jp": "サインインだけの話ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "No. It also provides name lookup through DNS, controls access to file shares and printers, and delivers settings to computers. A broken directory can stop a whole office.",
+      "jp": "いいえ。DNSによる名前の検索も提供し、ファイル共有やプリンターへのアクセスを制御し、コンピューターに設定を配ります。ディレクトリが壊れると、事務所全体が止まり得ます。"
+     },
+     {
+      "sp": 0,
+      "en": "How does it connect to the identity lecture?",
+      "jp": "それは、認証講義と、どうつながりますか？"
+     },
+     {
+      "sp": 1,
+      "en": "It's the on-premises version of the same ideas: authentication, authorization, groups, and least privilege. Later we'll see how Entra ID is the cloud version, and how they work together.",
+      "jp": "同じ考えの、社内に置く版です。認証、認可、グループ、最小権限。後で、Entra IDが、クラウド版であり、両者がどう一緒に働くかを見ます。"
+     }
+    ]
+   },
+   {
+    "t": "第2講：ユーザーとグループとOU",
+    "l": [
+     {
+      "sp": 0,
+      "en": "How are objects organized inside the directory?",
+      "jp": "ディレクトリの中では、物がどう整理されていますか？"
+     },
+     {
+      "sp": 1,
+      "en": "In a tree. Organizational units, or OUs, are like folders that group users and computers, for example by department or location. They help you delegate management and apply settings to the right people.",
+      "jp": "木の形です。組織単位、略してOUが、部署や場所ごとに、ユーザーとコンピューターをまとめる、フォルダーのようなものです。管理を委任し、正しい人に設定を適用するのに役立ちます。"
+     },
+     {
+      "sp": 0,
+      "en": "Why use groups instead of giving permissions to each person?",
+      "jp": "なぜ、各人に権限を与えず、グループを使うのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "It scales and stays clear. You give a permission to the group once, and then add or remove people. When someone changes teams, you change their group membership, not a hundred individual settings.",
+      "jp": "規模が広がっても、分かりやすいからです。グループに一度、権限を与え、人を足したり外したりします。誰かが部署を移れば、百の個別の設定でなく、所属するグループを変えます。"
+     },
+     {
+      "sp": 0,
+      "en": "What is the rule for using groups well?",
+      "jp": "グループを、うまく使う決まりは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Put users in role-based groups, and give permissions to groups that represent a resource. This way, you can answer two questions easily: who can access this, and what can this person access.",
+      "jp": "ユーザーを、役割ごとのグループに入れ、権限は、資源を表すグループに与えます。そうすれば、「誰がこれにアクセスできるか」と「この人は何にアクセスできるか」に、簡単に答えられます。"
+     },
+     {
+      "sp": 0,
+      "en": "What are service accounts?",
+      "jp": "サービスアカウントとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Accounts used by programs, not people, such as a backup tool. They often have broad access and passwords that never change, which makes them popular targets. Give them minimal rights and prefer managed service accounts that rotate passwords automatically.",
+      "jp": "バックアップの道具のように、人でなくプログラムが使うアカウントです。広いアクセスと、決して変わらないパスワードを持つことが多く、狙われやすいです。最小の権限にし、パスワードを自動で取り替える、管理されたサービスアカウントを選びます。"
+     },
+     {
+      "sp": 0,
+      "en": "How should administrators work?",
+      "jp": "管理者は、どう作業すべきですか？"
+     },
+     {
+      "sp": 1,
+      "en": "With separate accounts. One normal account for email and browsing, and a different administrator account used only for admin tasks, only from secure machines. That prevents a phishing click from handing over the whole directory.",
+      "jp": "アカウントを分けます。メールや閲覧に使う通常のアカウントと、管理の作業にだけ、安全なマシンからだけ使う、別の管理者アカウント。フィッシングのクリックが、ディレクトリ全体を渡すのを防ぎます。"
+     },
+     {
+      "sp": 0,
+      "en": "What about leavers?",
+      "jp": "退職者は、どうしますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Disable the account immediately when someone leaves, and review their group memberships and access. Forgotten accounts of former employees are a classic risk, so make it a standard process with a checklist.",
+      "jp": "誰かが辞めたら、すぐにアカウントを無効にし、グループの所属とアクセスを見直します。元社員の、忘れられたアカウントは、古典的な危険なので、チェックリスト付きの、標準の手順にします。"
+     }
+    ]
+   },
+   {
+    "t": "第3講：Kerberosと認証の流れ",
+    "l": [
+     {
+      "sp": 0,
+      "en": "What happens when I sign in to a domain computer?",
+      "jp": "ドメインのコンピューターにサインインすると、何が起きますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Your computer talks to a domain controller using a protocol called Kerberos. You prove your identity once, and you receive a ticket granting ticket. It's like a wristband at a festival.",
+      "jp": "コンピューターが、ケルベロスというプロトコルで、ドメインコントローラーと話します。一度、身元を証明すると、チケット発行用のチケットを受け取ります。お祭りの、リストバンドのようなものです。"
+     },
+     {
+      "sp": 0,
+      "en": "And when I open a file share?",
+      "jp": "ファイル共有を開くときは？"
+     },
+     {
+      "sp": 1,
+      "en": "Your computer shows that wristband to the domain controller and asks for a service ticket for that specific server. The server accepts the ticket without ever seeing your password.",
+      "jp": "コンピューターが、そのリストバンドをドメインコントローラーに見せ、その特定のサーバー用の、サービスチケットを求めます。サーバーは、あなたのパスワードを見ることなく、そのチケットを受け入れます。"
+     },
+     {
+      "sp": 0,
+      "en": "Why is that design good?",
+      "jp": "その設計は、なぜ良いのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "The password isn't sent around the network, and you get single sign-on: one sign-in opens many resources. Tickets also expire, which limits how long a stolen one is useful.",
+      "jp": "パスワードがネットワークを流れず、シングルサインオンが得られます。一度のサインインで、多くの資源が開きます。チケットには期限もあり、盗まれたものが、使える期間を限ります。"
+     },
+     {
+      "sp": 0,
+      "en": "What are the older methods?",
+      "jp": "古い方式は、何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "NTLM is an older challenge-response method, still used as a fallback. It's weaker, and attackers like it. A good hardening goal is to reduce and eventually disable NTLM where it's not needed.",
+      "jp": "NTLMは、古い、挑戦と応答の方式で、今も代替として使われます。より弱く、攻撃者が好みます。良い堅牢化の目標は、必要のない所で、NTLMを減らし、最終的に無効にすることです。"
+     },
+     {
+      "sp": 0,
+      "en": "Why does time matter in Kerberos?",
+      "jp": "なぜ、ケルベロスでは、時刻が重要なのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Tickets carry timestamps, and clocks that differ too much make sign-in fail. If many users suddenly cannot sign in, check time synchronization early. It's a surprisingly common cause.",
+      "jp": "チケットに時刻の印があり、時計が大きくずれると、サインインが失敗します。多くの利用者が、突然サインインできなくなったら、早めに時刻の同期を確認します。驚くほど多い原因です。"
+     },
+     {
+      "sp": 0,
+      "en": "How do sign-in events appear in the logs?",
+      "jp": "サインインは、ログに、どう現れますか？"
+     },
+     {
+      "sp": 1,
+      "en": "As numbered security events: successful and failed sign-ins, ticket requests, and account changes. Sent to a central place, they let you detect password guessing and unusual admin activity, as in the security operations lecture.",
+      "jp": "番号の付いたセキュリティのイベントとして、成功と失敗のサインイン、チケットの要求、アカウントの変更が現れます。中央に送れば、セキュリティ運用講義のように、パスワードの推測や、普段と違う管理の活動を検知できます。"
+     }
+    ]
+   },
+   {
+    "t": "第4講：グループポリシーと端末の管理",
+    "l": [
+     {
+      "sp": 0,
+      "en": "What is Group Policy?",
+      "jp": "グループポリシーとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A way to push settings to many computers and users at once: password rules, screen lock time, firewall settings, software restrictions. Policies are linked to OUs, so they apply to exactly the objects you choose.",
+      "jp": "多くのコンピューターと利用者に、設定を一度に配る方法です。パスワードの規則、画面ロックの時間、ファイアウォールの設定、ソフトの制限。ポリシーはOUに結び付けるので、選んだ対象だけに適用されます。"
+     },
+     {
+      "sp": 0,
+      "en": "What happens if two policies conflict?",
+      "jp": "二つのポリシーが、衝突したら、どうなりますか？"
+     },
+     {
+      "sp": 1,
+      "en": "There's an order: local, site, domain, then OU, with later ones overriding earlier ones, unless a setting is enforced. Understanding this order is the key to troubleshooting policy problems.",
+      "jp": "順序があります。ローカル、サイト、ドメイン、そしてOU。強制されない限り、後のものが前のものを上書きします。この順序を理解するのが、ポリシーの問題を調べる鍵です。"
+     },
+     {
+      "sp": 0,
+      "en": "How do I see which policies applied to a computer?",
+      "jp": "どのポリシーが、コンピューターに適用されたかは、どう見ますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Run gpresult on the computer, or use the Resultant Set of Policy tool. It lists the applied policies and which one won for each setting.",
+      "jp": "コンピューターで gpresult を実行するか、結果のポリシーの道具を使います。適用されたポリシーと、各設定で、どれが勝ったかが並びます。"
+     },
+     {
+      "sp": 0,
+      "en": "Is Group Policy still relevant with Intune?",
+      "jp": "Intuneがあっても、グループポリシーは、今も関係ありますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Yes, in many companies. Group Policy manages domain-joined computers, and Intune manages cloud-managed ones. Many organizations run both during a long transition, and some settings exist in both worlds.",
+      "jp": "はい、多くの会社で。グループポリシーが、ドメインに参加したコンピューターを管理し、Intuneが、クラウドで管理されたものを管理します。多くの組織が、長い移行の間、両方を動かし、両方の世界に存在する設定もあります。"
+     },
+     {
+      "sp": 0,
+      "en": "How should changes to policy be handled?",
+      "jp": "ポリシーの変更は、どう扱うべきですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Carefully. A wrong policy can lock out every user at once. Test on a small pilot OU first, document the change, keep backups, and keep a rollback plan.",
+      "jp": "慎重にです。間違ったポリシーは、全ての利用者を一度に締め出せます。まず小さな試験用のOUで試し、変更を文書にし、バックアップを取り、元に戻す計画を持ちます。"
+     }
+    ]
+   },
+   {
+    "t": "第5講：よくある攻撃と守り",
+    "l": [
+     {
+      "sp": 0,
+      "en": "How do attackers abuse Active Directory?",
+      "jp": "攻撃者は、アクティブディレクトリを、どう悪用しますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Typically in stages: steal one user's password, find an account with more rights, and move across machines until they reach a domain administrator. The directory itself reveals who has which access, which helps them.",
+      "jp": "たいてい段階的にです。一人のパスワードを盗み、より権限のあるアカウントを見つけ、ドメイン管理者に届くまで、マシンを移動します。ディレクトリ自体が、誰がどのアクセスを持つかを示すので、彼らを助けます。"
+     },
+     {
+      "sp": 0,
+      "en": "What is credential theft in memory?",
+      "jp": "メモリ上の、資格情報の窃取とは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "When someone logs in to a computer, secrets can sit in its memory. If an attacker controls that computer, they may extract them and reuse them elsewhere. That's why administrators must never log in to ordinary workstations.",
+      "jp": "誰かがコンピューターにログインすると、秘密がそのメモリに残ることがあります。攻撃者がそのコンピューターを握れば、それを取り出し、他で再利用できます。だから、管理者は、普通の作業用コンピューターに、決してログインしてはいけません。"
+     },
+     {
+      "sp": 0,
+      "en": "What is a tiered administration model?",
+      "jp": "階層化した管理のモデルとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "You divide the environment into tiers: domain controllers at the top, servers in the middle, workstations at the bottom. Higher-tier accounts never log in to lower tiers. That cuts off the main path attackers use to climb.",
+      "jp": "環境を階層に分けます。最上位にドメインコントローラー、中間にサーバー、下にワークステーション。上位のアカウントは、下位の層に、決してログインしません。攻撃者が登る、主な道を断ちます。"
+     },
+     {
+      "sp": 0,
+      "en": "What else belongs in a hardening checklist?",
+      "jp": "堅牢化のチェックリストには、他に何が入りますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Strong and unique local administrator passwords, MFA for administrators, patching domain controllers quickly, limiting old protocols, restricting who can change group membership, and regular backups of the directory.",
+      "jp": "強く一意の、ローカル管理者のパスワード、管理者へのMFA、ドメインコントローラーの素早い更新、古いプロトコルの制限、グループの所属を変えられる人の制限、ディレクトリの定期的なバックアップです。"
+     },
+     {
+      "sp": 0,
+      "en": "Which events should I alert on?",
+      "jp": "どのイベントに、アラートを出すべきですか？"
+     },
+     {
+      "sp": 1,
+      "en": "New members added to privileged groups, many failed sign-ins followed by a success, administrator logins from unusual machines, and changes to security policies. These are high-signal events with few false alarms.",
+      "jp": "特権のあるグループへの、新しい追加、多数の失敗の後の成功したサインイン、普段と違うマシンからの管理者のログイン、セキュリティのポリシーの変更。誤報の少ない、信号の強いイベントです。"
+     },
+     {
+      "sp": 0,
+      "en": "Is there a tool to find weaknesses?",
+      "jp": "弱点を見つける道具は、ありますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Yes, security assessment tools can scan the directory for risky settings and paths to admin rights. Run them in your own environment, with authorization, and fix findings in priority order.",
+      "jp": "はい。セキュリティの評価の道具が、ディレクトリを調べ、危険な設定や、管理者権限への道を見つけられます。自分の環境で、許可を得て実行し、見つかったものを、優先順に直します。"
+     }
+    ]
+   },
+   {
+    "t": "第6講：クラウドのIDへの移行",
+    "l": [
+     {
+      "sp": 0,
+      "en": "How does Entra ID relate to Active Directory?",
+      "jp": "Entra IDは、アクティブディレクトリと、どう関係しますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Entra ID is Microsoft's cloud identity service. It isn't just a copy of Active Directory. It's built for web apps, and uses modern protocols and tokens, while the older directory uses Kerberos for internal resources.",
+      "jp": "Entra IDは、マイクロソフトの、クラウドのIDのサービスです。アクティブディレクトリの、ただの写しではありません。ウェブのアプリのために作られ、現代のプロトコルとトークンを使い、古いディレクトリは、社内の資源にケルベロスを使います。"
+     },
+     {
+      "sp": 0,
+      "en": "How do companies use both?",
+      "jp": "会社は、両方を、どう使いますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Hybrid identity: a synchronization tool copies users from the on-premises directory to the cloud, so people have one identity for both. Password hash sync or federation controls how sign-in is verified.",
+      "jp": "ハイブリッドIDです。同期の道具が、社内のディレクトリから、クラウドへユーザーを写し、人が、両方に対して一つのIDを持ちます。パスワードのハッシュの同期や、フェデレーションが、サインインの確認方法を決めます。"
+     },
+     {
+      "sp": 0,
+      "en": "What does device join mean here?",
+      "jp": "ここでの、端末の参加とは、どういう意味ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A computer can join the on-premises domain, join Entra ID directly, or be hybrid joined to both. Cloud-joined devices are managed by Intune, and fit remote work well.",
+      "jp": "コンピューターは、社内のドメインに参加するか、Entra IDに直接参加するか、両方にハイブリッドで参加できます。クラウドに参加した端末は、Intuneで管理され、リモートの働き方に合います。"
+     },
+     {
+      "sp": 0,
+      "en": "What is the benefit of moving to cloud identity?",
+      "jp": "クラウドのIDへ移る利点は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Conditional access, strong MFA and passkeys, easy sign-in to cloud apps, less infrastructure to maintain, and better visibility through sign-in logs. It's also where Microsoft's newest security features appear first.",
+      "jp": "条件付きアクセス、強いMFAとパスキー、クラウドのアプリへの簡単なサインイン、維持するインフラの減少、サインインのログによる、より良い見える化です。マイクロソフトの、最新のセキュリティ機能が、最初に現れる場所でもあります。"
+     },
+     {
+      "sp": 0,
+      "en": "What are the risks of the hybrid period?",
+      "jp": "ハイブリッドの期間の、危険は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Two worlds to defend. A compromise on-premises can spread to the cloud through synchronization, and the reverse is possible too. Protect the sync server like a domain controller, and monitor both sides.",
+      "jp": "守る世界が二つあることです。社内の侵害が、同期を通して、クラウドへ広がることがあり、逆もあり得ます。同期のサーバーを、ドメインコントローラーのように守り、両側を監視します。"
+     },
+     {
+      "sp": 0,
+      "en": "What is the practical advice for someone starting out?",
+      "jp": "始めたばかりの人への、実践的な助言は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Learn the directory concepts first: objects, groups, authentication, and policy. Then practice in a lab with a free evaluation, and learn the cloud counterpart of each concept. The ideas transfer, even as the products change.",
+      "jp": "まず、ディレクトリの概念を学びます。物、グループ、認証、ポリシー。次に、無料の評価版で、試験用の環境で練習し、各概念のクラウド側の相手を学びます。製品が変わっても、考え方は引き継がれます。"
+     }
+    ]
+   }
+  ]
+ }
+]

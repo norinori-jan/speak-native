@@ -3780,7 +3780,13 @@ function loadPackagedConversation(){
   {id:'lecture-crypto',file:'lecture-crypto-4923.json'},
   {id:'lecture-nosql',file:'lecture-nosql-4921.json'},
   {id:'lecture-observ',file:'lecture-observ-4925.json'},
-  {id:'lecture-safe',file:'lecture-safe-4931.json'}
+  {id:'lecture-safe',file:'lecture-safe-4931.json'},
+  {id:'lecture-ad',file:'lecture-ad-4942.json'},
+  {id:'lecture-agile',file:'lecture-agile-4944.json'},
+  {id:'lecture-iot',file:'lecture-iot-4946.json'},
+  {id:'lecture-m365',file:'lecture-m365-4943.json'},
+  {id:'lecture-ml',file:'lecture-ml-4945.json'},
+  {id:'lecture-route',file:'lecture-route-4941.json'}
  ];
  var pending=packs.filter(function(p){return !CONV_DATA.some(function(s){return s.id===p.id})});
  if(!pending.length)return Promise.resolve();
@@ -3842,7 +3848,7 @@ function playAll(){
   if(my!==S.tok)return;
   var line=un.l,i=un.i,u;
   if(un.k==='jp'){
-   u=new SpeechSynthesisUtterance(String(line.jp));u.lang='ja-JP';var jv=pickJa(GEN[line.sp]||'f');if(jv){u.voice=jv;u.lang=jv.lang}u.rate=S.slow?0.8:0.95;
+   u=new SpeechSynthesisUtterance(jaSpeak(line));u.lang='ja-JP';var jv=pickJa(GEN[line.sp]||'f');if(jv){u.voice=jv;u.lang=jv.lang}u.rate=S.slow?0.8:0.9;
   }else{
    u=new SpeechSynthesisUtterance(makeSpeakText(line.speak||line.en));
    u.lang='en-US';var g=GEN[line.sp]||'f';var v=pickV(g,line.sp);if(v){u.voice=v;u.lang=v.lang}
@@ -3868,6 +3874,13 @@ function playAll(){
  });
 }
 var LANGL={en:'',enjp:'順番：英語→日本語',jpen:'順番：日本語→英語',jp:'順番：日本語だけ'};
+var JAD=[['Microsoft 365','マイクロソフト サンロクゴ'],['Microsoft','マイクロソフト'],['PowerShell','パワーシェル'],['JavaScript','ジャバスクリプト'],['TypeScript','タイプスクリプト'],['GitHub','ギットハブ'],['Kubernetes','クバネティス'],['Entra ID','エントラ アイディー'],['Entra','エントラ'],['Active Directory','アクティブ ディレクトリ'],['OpenTelemetry','オープン テレメトリ'],['OpenAPI','オープン エーピーアイ'],['Power BI','パワー ビーアイ'],['Power Query','パワー クエリ'],['Intune','インチューン'],['Defender','ディフェンダー'],['Docker','ドッカー'],['Linux','リナックス'],['Python','パイソン'],['Azure','アジュール'],['Excel','エクセル'],['Wi-Fi','ワイファイ'],['iPhone','アイフォン'],['Android','アンドロイド'],['Windows','ウィンドウズ'],['Java','ジャバ'],['Git','ギット'],['JSON','ジェイソン'],['YAML','ヤムル'],['SQL','エスキューエル'],['NoSQL','ノーエスキューエル'],['KQL','ケーキューエル'],['DAX','ダックス'],['CSV','シーエスブイ'],['HTTPS','エイチティーティーピーエス'],['HTTP','エイチティーティーピー'],['TLS','ティーエルエス'],['VPN','ブイピーエヌ'],['DNS','ディーエヌエス'],['IPv6','アイピーブイロク'],['IPv4','アイピーブイヨン'],['IP','アイピー'],['TCP','ティーシーピー'],['UDP','ユーディーピー'],['NAT','ナット'],['VLAN','ブイラン'],['BGP','ビージーピー'],['OSPF','オーエスピーエフ'],['LLM','エルエルエム'],['GPU','ジーピーユー'],['CPU','シーピーユー'],['API','エーピーアイ'],['MFA','エムエフエー'],['RBAC','アールバック'],['PWA','ピーダブリューエー'],['AI','エーアイ'],['IoT','アイオーティー'],['RAG','ラグ'],['MCP','エムシーピー'],['SLO','エスエルオー'],['SLI','エスエルアイ'],['CI/CD','シーアイ シーディー'],['CI','シーアイ'],['CD','シーディー'],['IaC','アイエーシー'],['ACID','アシッド'],['CAP','キャップ'],['MD5','エムディーファイブ'],['SHA-1','シャーワン'],['OAuth','オーオース'],['SOC','ソック'],['ID','アイディー'],['PC','ピーシー'],['OS','オーエス'],['URL','ユーアールエル'],['UTC','ユーティーシー'],['AD','エーディー'],['GPO','ジーピーオー'],['LDAP','エルダップ'],['SSO','エスエスオー'],['MDM','エムディーエム'],['ML','エムエル'],['ATT&CK','アタック'],['MITRE','マイター']];
+function jaSpeak(line){var t=String(line.jps||line.jp||'');if(line.jps)return t;
+ JAD.forEach(function(p){t=t.replace(new RegExp('(^|[^A-Za-z0-9])'+p[0].replace(/[.*+?^${}()|[\]\\\/&]/g,'\\$&')+'(?![A-Za-z0-9])','g'),function(m,g){return g+p[1]})});
+ var L={A:'エー',B:'ビー',C:'シー',D:'ディー',E:'イー',F:'エフ',G:'ジー',H:'エイチ',I:'アイ',J:'ジェー',K:'ケー',L:'エル',M:'エム',N:'エヌ',O:'オー',P:'ピー',Q:'キュー',R:'アール',S:'エス',T:'ティー',U:'ユー',V:'ブイ',W:'ダブリュー',X:'エックス',Y:'ワイ',Z:'ゼット'};
+ t=t.replace(/\b[A-Z]{2,6}\b/g,function(m){return m.split('').map(function(c){return L[c]||c}).join('')});
+ t=t.replace(/[「」『』（）()]/g,'、').replace(/・/g,'、').replace(/[→↔⇄]/g,'、').replace(/、{2,}/g,'、').replace(/\s*\/\s*/g,'、');
+ return t}
 function pickJa(g){try{var vs=(speechSynthesis.getVoices()||[]).filter(function(v){return/^ja[-_]/i.test(v.lang)});if(!vs.length)return null;
  var M=/otoya|ichiro|hattori|takeru|male/i,F=/kyoko|o-ren|haruka|ayumi|sayaka|female/i;var re=g==='m'?M:F;
  return vs.find(function(v){return re.test(v.name)})||vs[0]}catch(e){return null}}

@@ -1,0 +1,396 @@
+[
+ {
+  "id": "lecture-iot",
+  "ic": "📡",
+  "n": "ハードウェアとIoT講義：センサーから雲まで（やさしい→難しい）",
+  "hint": "Detailed lecture on hardware and IoT: Ken teaches Mia how computers are built from parts, microcontrollers versus computers, sensors and actuators, power and signals, communication protocols like Wi-Fi, Bluetooth and MQTT, edge and cloud, security and updates for devices, and a first project, linking to the networking, cloud, security, Linux and semiconductor lectures",
+  "level": 3,
+  "keywords": [
+   "script",
+   "lecture",
+   "coding"
+  ],
+  "d": [
+   {
+    "t": "第1講：コンピューターの部品",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, what are the basic parts inside a computer?",
+      "jp": "ケン、コンピューターの中の、基本の部品は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A processor to compute, memory to hold working data, storage to keep data permanently, and input and output to talk to the world. A power supply feeds them all, and a motherboard connects everything together.",
+      "jp": "計算するプロセッサー、作業中のデータを持つメモリ、データを永続的に保つストレージ、外の世界と話す入力と出力です。電源が全てに供給し、マザーボードが全てをつなぎます。"
+     },
+     {
+      "sp": 0,
+      "en": "What is the difference between memory and storage?",
+      "jp": "メモリとストレージの違いは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Memory is fast but temporary: it forgets when power is off. Storage is slower but permanent, like a disk or flash. The processor works with memory, and loads programs from storage.",
+      "jp": "メモリは速いが一時的で、電源が切れると忘れます。ストレージは、より遅いが永続的で、ディスクやフラッシュのようなものです。プロセッサーはメモリで作業し、ストレージからプログラムを読み込みます。"
+     },
+     {
+      "sp": 0,
+      "en": "What is firmware?",
+      "jp": "ファームウェアとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Software stored in a device that controls its hardware at the lowest level, such as the program that starts a computer before the operating system loads. Updating it is important for security, but a failed update can make a device unusable.",
+      "jp": "機器の中に保存され、最も低い層でハードウェアを制御するソフトウェアです。OSが読み込まれる前に、コンピューターを起動するプログラムのようなもの。更新は、安全のために重要ですが、失敗した更新が、機器を使えなくすることもあります。"
+     },
+     {
+      "sp": 0,
+      "en": "How do electrical signals become data?",
+      "jp": "電気の信号は、どうやってデータになりますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Circuits switch between two voltage levels, which represent zeros and ones. Groups of bits form numbers, letters, and instructions. This is the same foundation we saw in the semiconductor lecture.",
+      "jp": "回路が、二つの電圧の水準を切り替え、それがゼロと一を表します。ビットの集まりが、数、文字、命令を作ります。半導体講義で見た、同じ土台です。"
+     },
+     {
+      "sp": 0,
+      "en": "Why should a software developer care about hardware?",
+      "jp": "なぜ、ソフトウェアの開発者が、ハードウェアを気にするべきですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Because performance, battery life, and many bugs trace back to hardware limits: memory size, processor speed, and storage speed. Understanding the machine helps you write software that fits it.",
+      "jp": "性能、電池の持ち、多くのバグが、メモリの大きさ、プロセッサーの速さ、ストレージの速さという、ハードウェアの限界に行き着くからです。機械を理解すると、それに合うソフトウェアを書けます。"
+     },
+     {
+      "sp": 0,
+      "en": "How does the cloud relate?",
+      "jp": "クラウドとは、どう関係しますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Cloud servers are just computers in data centers, with the same parts. A virtual machine takes a slice of one. Knowing the parts helps you choose the right size and understand costs.",
+      "jp": "クラウドのサーバーは、データセンターにある、同じ部品を持つ、ただのコンピューターです。仮想マシンは、その一部を切り取ります。部品を知れば、適切な大きさを選び、費用を理解するのに役立ちます。"
+     }
+    ]
+   },
+   {
+    "t": "第2講：マイコンとセンサーとアクチュエーター",
+    "l": [
+     {
+      "sp": 0,
+      "en": "What is a microcontroller?",
+      "jp": "マイコンとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A tiny computer on one chip, with a processor, a little memory, and pins to connect to the outside world. It runs one program, uses very little power, and costs very little. It's the brain of many everyday devices.",
+      "jp": "一つのチップの上の、小さなコンピューターで、プロセッサー、少しのメモリ、外の世界につなぐ端子を持ちます。一つのプログラムを動かし、とても省電力で、とても安価です。多くの身近な機器の頭脳です。"
+     },
+     {
+      "sp": 0,
+      "en": "How is it different from a computer like a laptop?",
+      "jp": "ノートパソコンのようなコンピューターとは、何が違いますか？"
+     },
+     {
+      "sp": 1,
+      "en": "A laptop runs a full operating system and many programs. A microcontroller runs one dedicated task, often without an operating system, with tiny memory. A small single-board computer sits in between: it can run Linux, with more power and more energy use.",
+      "jp": "ノートパソコンは、完全なOSと多くのプログラムを動かします。マイコンは、一つの専用の仕事を、多くはOSなしで、小さなメモリで動かします。小型の一枚基板のコンピューターは、その中間で、Linuxを動かせ、より力があり、より電力を使います。"
+     },
+     {
+      "sp": 0,
+      "en": "What is a sensor?",
+      "jp": "センサーとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A component that turns something physical into an electrical signal: temperature, light, motion, humidity, sound, or distance. The microcontroller reads that signal and converts it to a number.",
+      "jp": "温度、光、動き、湿度、音、距離のような、物理的なものを、電気信号に変える部品です。マイコンがその信号を読み、数値に変えます。"
+     },
+     {
+      "sp": 0,
+      "en": "And an actuator?",
+      "jp": "アクチュエーターは？"
+     },
+     {
+      "sp": 1,
+      "en": "The opposite: it turns a signal into action, like a motor, a relay, a speaker, or an LED. Sensors let a device perceive, actuators let it act, and the program in between decides what to do.",
+      "jp": "その反対で、信号を行動に変えます。モーター、リレー、スピーカー、LEDのように。センサーが機器に知覚させ、アクチュエーターが行動させ、その間のプログラムが、何をするかを決めます。"
+     },
+     {
+      "sp": 0,
+      "en": "What is the difference between analog and digital signals?",
+      "jp": "アナログとデジタルの信号の違いは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A digital signal is just on or off. An analog signal varies continuously, like a voltage that changes with temperature. A converter turns analog readings into numbers, with limited resolution and some noise.",
+      "jp": "デジタルの信号は、入か切かだけです。アナログの信号は、温度で変わる電圧のように、連続して変化します。変換器が、アナログの測定値を数に変えますが、分解能は限られ、雑音も入ります。"
+     },
+     {
+      "sp": 0,
+      "en": "Why do sensor readings need care?",
+      "jp": "なぜ、センサーの値には、注意が必要ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "They're noisy, can drift over time, and may need calibration. A good program averages several readings, checks for impossible values, and handles a sensor that stops responding. Reality is messier than the data sheet.",
+      "jp": "雑音があり、時間とともにずれ、較正が必要なことがあります。良いプログラムは、複数の測定値を平均し、あり得ない値を確認し、応答しなくなったセンサーに対処します。現実は、仕様書より、散らかっています。"
+     }
+    ]
+   },
+   {
+    "t": "第3講：電源と省電力",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Why is power such a big topic for devices?",
+      "jp": "なぜ、電源が、機器にとって、大きな話題なのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Because many devices run on batteries or small solar panels and need to last months or years. Every part of the design is shaped by power: the chip, the radio, how often it wakes, and how much it transmits.",
+      "jp": "多くの機器が、電池や小さな太陽電池で動き、数か月から数年、持つ必要があるからです。設計の全てが、電力に左右されます。チップ、無線、起きる頻度、送る量。"
+     },
+     {
+      "sp": 0,
+      "en": "How can a battery device last for years?",
+      "jp": "電池の機器が、何年も持つには、どうしますか？"
+     },
+     {
+      "sp": 1,
+      "en": "By sleeping most of the time. The device wakes up, takes a reading, sends a small message, and returns to deep sleep, using microamps while asleep. The radio is usually the biggest consumer, so transmit rarely.",
+      "jp": "ほとんどの時間、眠ることでです。機器が起き、測定し、小さなメッセージを送り、深い眠りに戻り、眠っている間は、マイクロアンペアを使います。無線が、たいてい最大の消費者なので、送信は、まれにします。"
+     },
+     {
+      "sp": 0,
+      "en": "What is voltage, and why do I need to match it?",
+      "jp": "電圧とは何ですか？なぜ、合わせる必要がありますか？"
+     },
+     {
+      "sp": 1,
+      "en": "It's the electrical pressure. Parts are designed for a specific voltage, such as three point three or five volts. Connecting mismatched parts can damage them, so always check the specifications before wiring.",
+      "jp": "電気の圧力です。部品は、三・三ボルトや五ボルトのように、特定の電圧のために設計されています。合わない部品をつなぐと、壊れることがあるので、配線の前に、必ず仕様を確認します。"
+     },
+     {
+      "sp": 0,
+      "en": "What safety rules apply?",
+      "jp": "どんな安全の決まりが、あたりますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Stay with low voltage while learning, never work on mains electricity without proper training, use correct fuses and wiring, and take care with lithium batteries, which can overheat if charged or damaged incorrectly.",
+      "jp": "学ぶ間は、低い電圧に留まり、適切な訓練なしに、家庭用の電源を扱わず、正しいヒューズと配線を使い、リチウム電池に注意します。間違った充電や、損傷で、過熱することがあります。"
+     },
+     {
+      "sp": 0,
+      "en": "How can I measure power use?",
+      "jp": "電力の使用量は、どう測りますか？"
+     },
+     {
+      "sp": 1,
+      "en": "With a multimeter or a dedicated power meter. Measure the sleep current and the active current, and calculate the average. Measuring early tells you whether your battery plan is realistic.",
+      "jp": "テスターや、専用の電力計で測ります。眠っている間の電流と、動作中の電流を測り、平均を計算します。早く測れば、電池の計画が現実的かが分かります。"
+     },
+     {
+      "sp": 0,
+      "en": "What about connecting to a wall power supply?",
+      "jp": "壁の電源につなぐ場合は、どうですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Use certified power adapters and good-quality cables. Poor power supplies cause random resets and strange bugs that look like software problems. Stable power is a quiet requirement of reliability.",
+      "jp": "認証された電源アダプターと、質の良いケーブルを使います。質の悪い電源は、ランダムな再起動や、ソフトの問題に見える、奇妙なバグを起こします。安定した電源は、信頼性の、静かな必要条件です。"
+     }
+    ]
+   },
+   {
+    "t": "第4講：通信の方式",
+    "l": [
+     {
+      "sp": 0,
+      "en": "How do IoT devices communicate?",
+      "jp": "IoTの機器は、どう通信しますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Over many types of links. Wi-Fi gives high speed but uses more power. Bluetooth Low Energy suits short range and phones. Cellular covers wide areas. And low-power wide-area radios reach far with tiny data, using very little energy.",
+      "jp": "多くの種類の回線でです。Wi-Fiは高速ですが、電力を多く使います。Bluetooth Low Energyは、短い距離とスマホに向きます。携帯回線は広い地域を覆います。低電力の広域の無線は、少量のデータで、遠くへ届き、とても少ない電力で済みます。"
+     },
+     {
+      "sp": 0,
+      "en": "How do I choose?",
+      "jp": "どう選びますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Ask: how far, how much data, how often, and what power is available? A sensor sending a few bytes every hour in a field needs a different link from a camera streaming video in a building.",
+      "jp": "どれだけ遠くか、どれだけのデータか、どれくらいの頻度か、どんな電源があるか、を問います。畑で、毎時間、数バイトを送るセンサーは、建物の中で動画を流すカメラとは、違う回線が必要です。"
+     },
+     {
+      "sp": 0,
+      "en": "What is MQTT?",
+      "jp": "MQTTとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A lightweight messaging protocol built for IoT. Devices publish messages to named topics, like \"home slash kitchen slash temperature,\" and other programs subscribe to topics they care about. A server called a broker passes messages between them.",
+      "jp": "IoTのために作られた、軽いメッセージのプロトコルです。機器が、「家のスラッシュ台所のスラッシュ温度」のような名前の付いたトピックにメッセージを発行し、他のプログラムが、関心のあるトピックを購読します。ブローカーというサーバーが、その間を取り持ちます。"
+     },
+     {
+      "sp": 0,
+      "en": "Why is publish and subscribe useful?",
+      "jp": "なぜ、発行と購読の方式が、便利なのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Because senders and receivers don't need to know each other. You can add a new dashboard or alert system without changing the sensor. It's flexible, and works over unreliable connections.",
+      "jp": "送り手と受け手が、互いを知る必要がないからです。センサーを変えずに、新しいダッシュボードやアラートの仕組みを足せます。柔軟で、不安定な回線でも動きます。"
+     },
+     {
+      "sp": 0,
+      "en": "Is HTTP also used?",
+      "jp": "HTTPも、使われますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Yes, especially for devices with enough power and for sending data to web services through APIs with JSON, as in the Web lecture. The choice depends on constraints. Simpler is better.",
+      "jp": "はい。特に、十分な電力のある機器や、Web講義のように、JSONを使うAPIで、ウェブのサービスにデータを送る場合に使われます。選択は、制約によります。単純なほうが良いです。"
+     },
+     {
+      "sp": 0,
+      "en": "How does networking knowledge help?",
+      "jp": "ネットワークの知識は、どう役立ちますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Everything applies: IP addresses, DNS, ports, firewalls, and TLS. A device that connects to your network is a new member of your network, and it needs the same planning and protection as any computer.",
+      "jp": "全てが当てはまります。IPアドレス、DNS、ポート、ファイアウォール、TLS。ネットワークにつながる機器は、ネットワークの新しい一員で、他のコンピューターと同じ、計画と保護が必要です。"
+     }
+    ]
+   },
+   {
+    "t": "第5講：エッジとクラウド",
+    "l": [
+     {
+      "sp": 0,
+      "en": "What is edge computing?",
+      "jp": "エッジコンピューティングとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Processing data near where it's produced, on the device or a local gateway, instead of sending everything to the cloud. It cuts delay, saves bandwidth, keeps working when the internet is down, and can protect privacy.",
+      "jp": "全てをクラウドへ送る代わりに、データが生まれる近くの、機器や、手元の中継装置で処理することです。遅延を減らし、通信量を節約し、インターネットが落ちても動き続け、プライバシーも守れます。"
+     },
+     {
+      "sp": 0,
+      "en": "What is the role of the cloud then?",
+      "jp": "では、クラウドの役割は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Long-term storage, heavy analysis, dashboards, machine learning, and managing thousands of devices from one place. A typical design does quick local decisions at the edge, and sends summaries to the cloud.",
+      "jp": "長期の保存、重い分析、ダッシュボード、機械学習、そして何千もの機器を、一か所から管理することです。典型的な設計は、素早い判断を端で行い、まとめをクラウドへ送ります。"
+     },
+     {
+      "sp": 0,
+      "en": "What does a typical pipeline look like?",
+      "jp": "典型的な、流れは、どんな形ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Sensor, microcontroller, gateway, message broker, cloud storage, analysis, and dashboard. Each stage needs error handling and monitoring, which ties back to the observability lecture.",
+      "jp": "センサー、マイコン、中継装置、メッセージのブローカー、クラウドの保存、分析、ダッシュボード。各段階に、エラー処理と監視が必要で、オブザーバビリティ講義に戻ります。"
+     },
+     {
+      "sp": 0,
+      "en": "How do we manage many devices?",
+      "jp": "多くの機器は、どう管理しますか？"
+     },
+     {
+      "sp": 1,
+      "en": "With a device management service: each device has its own identity, reports its status, and receives configuration and updates remotely. It's like Intune for things, at a much larger scale.",
+      "jp": "機器の管理のサービスでです。各機器が、自分のIDを持ち、状態を報告し、設定と更新を、遠隔で受け取ります。端末管理のIntuneの、モノ版で、はるかに大きな規模です。"
+     },
+     {
+      "sp": 0,
+      "en": "What happens when the network connection drops?",
+      "jp": "ネットワークの接続が切れたら、どうなりますか？"
+     },
+     {
+      "sp": 1,
+      "en": "A well-designed device keeps working, stores data locally, and sends it later. It retries with growing delays instead of flooding the network. Plan for failure from the start, because real networks are unreliable.",
+      "jp": "良く設計された機器は、動き続け、データを手元に保存し、後で送ります。ネットワークを溢れさせず、待ち時間を伸ばしながら、再試行します。現実のネットワークは不安定なので、最初から、失敗を想定して計画します。"
+     }
+    ]
+   },
+   {
+    "t": "第6講：IoTの安全と、最初の作品",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Why is IoT security a serious problem?",
+      "jp": "なぜ、IoTの安全は、深刻な問題なのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Devices are cheap, numerous, rarely updated, and often left with default passwords. Attackers have built huge networks of hijacked cameras and routers. A weak device can be a door into your whole network.",
+      "jp": "機器は、安く、数が多く、めったに更新されず、初期のパスワードのまま放置されがちです。攻撃者は、乗っ取ったカメラやルーターで、巨大な網を作ってきました。弱い機器が、ネットワーク全体への扉になり得ます。"
+     },
+     {
+      "sp": 0,
+      "en": "What are the basic protections?",
+      "jp": "基本の守りは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Change default passwords, give each device a unique identity, use encryption for communication, keep firmware updated, turn off unused services, and put IoT devices on a separate network segment so a compromise stays contained.",
+      "jp": "初期のパスワードを変え、各機器に一意のIDを与え、通信に暗号化を使い、ファームウェアを更新し続け、使わないサービスを止め、IoTの機器を別のネットワークの区画に置き、侵害が、広がらないようにします。"
+     },
+     {
+      "sp": 0,
+      "en": "How should updates work?",
+      "jp": "更新は、どう行うべきですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Over the air, signed so the device only accepts genuine firmware, with a safe rollback if the update fails. A device you can't update is a device you can't secure.",
+      "jp": "無線で、署名付きにし、機器が本物のファームウェアだけを受け入れるようにし、更新が失敗したときの、安全な巻き戻しも用意します。更新できない機器は、守れない機器です。"
+     },
+     {
+      "sp": 0,
+      "en": "What about privacy?",
+      "jp": "プライバシーは、どうですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Sensors can reveal a lot: when you're home, what you say, how you live. Collect only what you need, protect it in transit and at rest, and be transparent with users about what the device does.",
+      "jp": "センサーは、多くを明らかにします。いつ在宅か、何を話すか、どう暮らすか。必要なものだけを集め、通信中と保存中に守り、機器が何をするかを、利用者に正直に伝えます。"
+     },
+     {
+      "sp": 0,
+      "en": "What would be a good first project?",
+      "jp": "最初の作品として、何が良いですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A temperature sensor on a small board, sending readings over Wi-Fi to a small server you control. Then store them, plot them, and send yourself an alert if the value goes out of range. It touches hardware, networking, data, and security in one small project.",
+      "jp": "小さな基板に温度センサーを付け、自分で管理する小さなサーバーへ、Wi-Fiで測定値を送ります。それを保存し、グラフにし、値が範囲を外れたら、自分に通知を送ります。ハードウェア、ネットワーク、データ、セキュリティを、一つの小さな作品で扱います。"
+     },
+     {
+      "sp": 0,
+      "en": "What is the last piece of advice?",
+      "jp": "最後の助言は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Start small, measure real behavior, and always think about failure and security. Hardware teaches humility: the real world is noisy, so your software must be careful. That care makes you a better developer everywhere.",
+      "jp": "小さく始め、実際の動きを測り、常に、失敗と安全を考えます。ハードウェアは、謙虚さを教えます。現実の世界は雑音だらけなので、ソフトウェアは慎重でなければなりません。その慎重さが、どこでも、より良い開発者にしてくれます。"
+     }
+    ]
+   }
+  ]
+ }
+]

@@ -1,0 +1,406 @@
+[
+ {
+  "id": "lecture-ml",
+  "ic": "📈",
+  "n": "データ分析と機械学習の基礎講義：データから学ぶ（やさしい→難しい）",
+  "hint": "Detailed lecture on data analysis and machine learning basics: Ken teaches Mia the analysis workflow, cleaning data, descriptive statistics and visualization, correlation versus causation, what machine learning is, supervised and unsupervised learning, training and testing, overfitting, evaluation metrics, bias and ethics, and deployment, linking to the Python, SQL, Excel and Power BI, LLM, and logging lectures",
+  "level": 4,
+  "keywords": [
+   "script",
+   "lecture",
+   "coding"
+  ],
+  "d": [
+   {
+    "t": "第1講：データ分析の流れ",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, I hear \"data analysis\" and \"machine learning\" together. Are they the same?",
+      "jp": "ケン、「データ分析」と「機械学習」が、一緒に語られます。同じものですか？"
+     },
+     {
+      "sp": 1,
+      "en": "They overlap but differ. Data analysis answers questions about what happened and why, using summaries and charts. Machine learning builds models that find patterns and make predictions automatically. Good analysis comes first.",
+      "jp": "重なりますが、別です。データ分析は、要約とグラフを使い、何が起きて、なぜかという問いに答えます。機械学習は、パターンを見つけ、自動で予測する、モデルを作ります。良い分析が、先に来ます。"
+     },
+     {
+      "sp": 0,
+      "en": "What are the steps of an analysis?",
+      "jp": "分析の手順は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Ask a clear question, collect the data, clean it, explore it, analyze or model it, and communicate the results. Most of the time goes into the second and third steps, not the clever math.",
+      "jp": "明確な問いを立て、データを集め、整え、探り、分析やモデル化を行い、結果を伝えます。時間の大半は、巧妙な数学でなく、二番目と三番目の手順に使われます。"
+     },
+     {
+      "sp": 0,
+      "en": "Why is the question so important?",
+      "jp": "なぜ、問いが、それほど重要なのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Because data can't answer a vague question. \"How is the app doing?\" is vague. \"Did weekly active users grow after the update, and by how much?\" is something you can actually measure.",
+      "jp": "データは、あいまいな問いには答えられないからです。「アプリはどう？」は、あいまいです。「更新の後、週ごとの利用者は増えたか、どれだけか」は、実際に測れます。"
+     },
+     {
+      "sp": 0,
+      "en": "Where does data come from?",
+      "jp": "データは、どこから来ますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Databases, files like CSV, logs, APIs, and spreadsheets. We have already learned how to read them: SQL queries, Python scripts, and Excel tables. Analysis is where those skills come together.",
+      "jp": "データベース、CSVのようなファイル、ログ、API、表計算です。その読み方は、すでに学びました。SQLの検索、Pythonのスクリプト、Excelの表。分析は、それらの技術が、一つに集まる場所です。"
+     },
+     {
+      "sp": 0,
+      "en": "What tools should I learn first?",
+      "jp": "最初に、どんな道具を学ぶべきですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Python with a table library, plus SQL, plus a charting tool. With those three, you can handle most everyday analysis work, and the same skills feed into machine learning later.",
+      "jp": "表のライブラリを持つPython、SQL、そしてグラフの道具です。その三つで、日常の分析の大半を扱え、同じ技術が、後で機械学習にも活きます。"
+     },
+     {
+      "sp": 0,
+      "en": "How do I keep an analysis trustworthy?",
+      "jp": "分析を、信頼できるものに保つには、どうしますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Make it reproducible. Keep your steps in a script or notebook, record where the data came from and when, and note any assumptions. Someone else should be able to rerun it and get the same answer.",
+      "jp": "再現できるようにします。手順をスクリプトやノートに残し、データの出所と日付を記録し、仮定を書き留めます。他の人が、もう一度実行して、同じ答えを得られるようにします。"
+     }
+    ]
+   },
+   {
+    "t": "第2講：データを整える",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Why do people say data cleaning takes most of the time?",
+      "jp": "なぜ、データの整理が、時間の大半を占めると言われるのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Because real data is messy: missing values, duplicates, typos, inconsistent formats, and outliers. If you analyze dirty data, you get confident-looking but wrong answers. Garbage in, garbage out.",
+      "jp": "現実のデータは、散らかっているからです。欠けた値、重複、誤字、不揃いの形式、外れ値。汚れたデータを分析すると、自信ありげに見える、間違った答えが出ます。ゴミを入れれば、ゴミが出ます。"
+     },
+     {
+      "sp": 0,
+      "en": "How do I handle missing values?",
+      "jp": "欠けた値は、どう扱いますか？"
+     },
+     {
+      "sp": 1,
+      "en": "First understand why they're missing. Then choose: remove the rows, fill in a reasonable value, or keep them as \"unknown.\" Each choice affects the result, so write down what you did and why.",
+      "jp": "まず、なぜ欠けたかを理解します。次に選びます。行を除く、妥当な値で埋める、「不明」として残す。どの選択も結果に影響するので、何をなぜしたかを書き留めます。"
+     },
+     {
+      "sp": 0,
+      "en": "What are outliers?",
+      "jp": "外れ値とは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Values far from the rest. They might be errors, like a typo adding extra zeros, or real rare events. Investigate before deleting. Sometimes the outlier is the most interesting finding.",
+      "jp": "他から大きく離れた値です。ゼロが余分に付いた誤字のような、誤りの場合もあれば、本当に珍しい出来事の場合もあります。消す前に調べます。外れ値が、最も面白い発見のこともあります。"
+     },
+     {
+      "sp": 0,
+      "en": "What about inconsistent formats?",
+      "jp": "不揃いの形式は、どうですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Dates written in different styles, names with extra spaces, upper and lower case differences, and numbers stored as text. Standardize them early. A regular expression and a few lines of Python fix most of them.",
+      "jp": "違う書き方の日付、余分な空白の付いた名前、大文字小文字の違い、文字として保存された数字。早めに揃えます。正規表現と、Pythonの数行で、大半が直ります。"
+     },
+     {
+      "sp": 0,
+      "en": "How do I check data quality?",
+      "jp": "データの質は、どう確認しますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Count rows, check for duplicates, look at the range and distribution of each column, and compare totals with a trusted source. Simple checks catch many problems before they spread into the results.",
+      "jp": "行数を数え、重複を確認し、各列の範囲と分布を見て、合計を、信頼できる出所と比べます。単純な確認が、問題が結果に広がる前に、多くを見つけます。"
+     },
+     {
+      "sp": 0,
+      "en": "Is there a privacy aspect?",
+      "jp": "プライバシーの面は、ありますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Yes. Remove or mask personal information you don't need, limit who can access the data, and follow the rules that apply to your data. Analysis should never expose individuals unnecessarily.",
+      "jp": "はい。必要のない個人情報は、除くか、隠し、データに触れる人を制限し、そのデータに適用される規則に従います。分析は、不必要に、個人を露出させてはいけません。"
+     }
+    ]
+   },
+   {
+    "t": "第3講：要約と見える化と、統計の落とし穴",
+    "l": [
+     {
+      "sp": 0,
+      "en": "What are the first numbers to look at?",
+      "jp": "最初に見る数字は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Count, mean, median, minimum, maximum, and spread. The median is the middle value and resists outliers, so for things like income or response time, it often tells a truer story than the average.",
+      "jp": "件数、平均、中央値、最小、最大、ばらつきです。中央値は、真ん中の値で、外れ値に強いので、収入や応答時間のようなものでは、平均より、本当の姿を伝えることが多いです。"
+     },
+     {
+      "sp": 0,
+      "en": "Why plot the data?",
+      "jp": "なぜ、データをグラフにするのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Because charts reveal what numbers hide: trends, clusters, strange points. A histogram shows a distribution, a line chart shows change over time, and a scatter plot shows the relationship between two values.",
+      "jp": "グラフは、数字が隠すものを明らかにするからです。傾向、かたまり、奇妙な点。ヒストグラムは分布を、折れ線は時間の変化を、散布図は二つの値の関係を示します。"
+     },
+     {
+      "sp": 0,
+      "en": "What makes a chart honest?",
+      "jp": "グラフが、誠実であるための条件は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Start bars at zero, label the axes and units, avoid decoration that distorts, and choose the chart type that fits the question. A misleading chart can persuade people of something false.",
+      "jp": "棒グラフはゼロから始め、軸と単位に名前を付け、歪める飾りを避け、問いに合うグラフの種類を選びます。誤解を招くグラフは、人に、偽のことを信じさせ得ます。"
+     },
+     {
+      "sp": 0,
+      "en": "What is correlation?",
+      "jp": "相関とは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Two things moving together. Ice cream sales and sunburns rise together in summer. But correlation is not causation: the sun explains both, and ice cream does not cause sunburn.",
+      "jp": "二つのものが、一緒に動くことです。アイスクリームの売上と日焼けは、夏に一緒に増えます。でも、相関は因果ではありません。太陽が両方を説明し、アイスクリームは日焼けを起こしません。"
+     },
+     {
+      "sp": 0,
+      "en": "How can we tell if something truly causes an effect?",
+      "jp": "何かが、本当に影響を起こすかは、どう分かりますか？"
+     },
+     {
+      "sp": 1,
+      "en": "With controlled experiments, like A/B tests, where people are randomly assigned to versions. Without an experiment, be careful: say \"is associated with,\" not \"causes,\" and look for hidden factors.",
+      "jp": "A/Bテストのような、対照実験でです。人を、無作為に、版に割り当てます。実験が無いときは、慎重に。「原因である」でなく「関連している」と言い、隠れた要因を探します。"
+     },
+     {
+      "sp": 0,
+      "en": "What common mistakes should I avoid?",
+      "jp": "避けるべき、よくある間違いは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Drawing conclusions from too little data, cherry-picking results that fit your hope, ignoring how the data was collected, and mistaking a small difference for a real one. Always ask: how could I be wrong?",
+      "jp": "少なすぎるデータから結論を出すこと、希望に合う結果だけを選ぶこと、データの集め方を無視すること、小さな差を、本物の差と取り違えること。常に、「どうすれば自分は間違い得るか」と問います。"
+     }
+    ]
+   },
+   {
+    "t": "第4講：機械学習とは何か",
+    "l": [
+     {
+      "sp": 0,
+      "en": "What is machine learning, simply?",
+      "jp": "機械学習とは、簡単に言うと何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Instead of writing rules by hand, you show a program many examples and let it find the rules itself. A spam filter learns from thousands of emails marked spam or not spam, and then judges new ones.",
+      "jp": "規則を手で書く代わりに、プログラムに多くの例を見せ、規則を自分で見つけさせます。迷惑メールの選別は、迷惑かどうかの印が付いた、何千ものメールから学び、新しいものを判定します。"
+     },
+     {
+      "sp": 0,
+      "en": "What are the main types?",
+      "jp": "主な種類は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Supervised learning, where examples come with the correct answers. Unsupervised learning, where the program finds structure without labels, like grouping similar customers. And reinforcement learning, where an agent learns by trial and reward.",
+      "jp": "正解付きの例を使う、教師あり学習。ラベルなしで、似た顧客をまとめるように、構造を見つける、教師なし学習。試行と報酬で、エージェントが学ぶ、強化学習です。"
+     },
+     {
+      "sp": 0,
+      "en": "What kinds of problems does supervised learning solve?",
+      "jp": "教師あり学習は、どんな問題を解きますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Two main kinds. Classification predicts a category, like spam or not. Regression predicts a number, like tomorrow's sales. Knowing which one you have tells you which methods to try.",
+      "jp": "主に二種類です。分類は、迷惑かどうかのような、カテゴリーを予測します。回帰は、明日の売上のような、数値を予測します。どちらかを知ると、試す方法が決まります。"
+     },
+     {
+      "sp": 0,
+      "en": "What is a feature?",
+      "jp": "特徴量とは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "An input the model uses, like a customer's age, number of purchases, or time since last visit. Choosing and preparing good features often matters more than choosing a fancy algorithm.",
+      "jp": "モデルが使う入力で、顧客の年齢、購入回数、最後の訪問からの時間のようなものです。良い特徴量を選び、用意することが、凝った方式を選ぶことより、重要なことが多いです。"
+     },
+     {
+      "sp": 0,
+      "en": "How does the model learn?",
+      "jp": "モデルは、どうやって学びますか？"
+     },
+     {
+      "sp": 1,
+      "en": "It starts with a guess, measures how wrong its predictions are, and adjusts its internal numbers to reduce the error, repeating many times. That is training. The result is a model: a function you can apply to new data.",
+      "jp": "最初は推測から始め、予測がどれだけ間違っているかを測り、内部の数字を調整して誤りを減らし、それを何度も繰り返します。それが訓練です。結果が、モデルで、新しいデータに適用できる関数です。"
+     },
+     {
+      "sp": 0,
+      "en": "How does deep learning relate to this?",
+      "jp": "深層学習は、これと、どう関係しますか？"
+     },
+     {
+      "sp": 1,
+      "en": "It's a type of machine learning using many-layered neural networks, powerful for images, speech, and language. The large language models from the AI lecture are deep learning models trained on enormous text.",
+      "jp": "多層のニューラルネットワークを使う、機械学習の一種で、画像、音声、言語に強力です。AI講義の、大規模言語モデルは、膨大な文章で訓練された、深層学習のモデルです。"
+     }
+    ]
+   },
+   {
+    "t": "第5講：訓練と評価と、過学習",
+    "l": [
+     {
+      "sp": 0,
+      "en": "How do we know a model is any good?",
+      "jp": "モデルが良いかを、どうやって知りますか？"
+     },
+     {
+      "sp": 1,
+      "en": "You test it on data it has never seen. Split your data: a training set to learn from, and a test set kept aside to evaluate. Judging a model on its training data is like grading a student on the exact questions they memorized.",
+      "jp": "見たことのないデータで試します。データを分けます。学ぶための訓練用と、評価のために取っておく試験用。訓練のデータで判断するのは、暗記した問題そのもので、生徒を採点するようなものです。"
+     },
+     {
+      "sp": 0,
+      "en": "What is overfitting?",
+      "jp": "過学習とは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "When a model memorizes the training data, including its noise, and performs poorly on new data. It's very accurate on what it saw and useless in the real world. Simpler models, more data, and validation help prevent it.",
+      "jp": "モデルが、雑音も含めて、訓練のデータを丸暗記し、新しいデータでは、うまく動かないことです。見たものには、とても正確で、現実では役に立ちません。より単純なモデル、より多くのデータ、検証が、防ぎます。"
+     },
+     {
+      "sp": 0,
+      "en": "What is accuracy, and why isn't it enough?",
+      "jp": "正解率とは何ですか？なぜ、それだけでは足りないのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Accuracy is the share of correct predictions. But if only one percent of transactions are fraud, a model that always says \"not fraud\" is ninety-nine percent accurate and completely useless. We need better measures.",
+      "jp": "正しい予測の割合です。でも、取引の一パーセントだけが不正なら、常に「不正ではない」と言うモデルは、九十九パーセント正確で、全く役に立ちません。より良い指標が必要です。"
+     },
+     {
+      "sp": 0,
+      "en": "What are precision and recall?",
+      "jp": "適合率と再現率とは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Precision asks: of the items flagged as fraud, how many really were? Recall asks: of all the real fraud, how much did we catch? There's a trade-off between them, and the right balance depends on the cost of each kind of mistake.",
+      "jp": "適合率は、「不正とされたもののうち、本当に不正だったのは、どれだけか」を問います。再現率は、「本物の不正のうち、どれだけ捕まえたか」を問います。両者にはトレードオフがあり、適切な釣り合いは、各種の間違いの費用で決まります。"
+     },
+     {
+      "sp": 0,
+      "en": "What is cross-validation?",
+      "jp": "交差検証とは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Splitting the data into several parts and training and testing multiple times, each time holding out a different part. It gives a more reliable estimate of performance, especially when data is limited.",
+      "jp": "データを複数の部分に分け、毎回、違う部分を取り置いて、何度も訓練と試験を行います。特に、データが限られているとき、性能のより確かな見積もりを与えます。"
+     },
+     {
+      "sp": 0,
+      "en": "What is data leakage?",
+      "jp": "データ漏れとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "When information from the test set, or from the future, sneaks into training. The model looks brilliant in testing and fails in production. Always ask: would this information really be available at prediction time?",
+      "jp": "試験用のデータや、未来の情報が、訓練に紛れ込むことです。モデルは試験で素晴らしく見え、本番で失敗します。常に、「この情報は、予測のとき、本当に手に入るか」と問います。"
+     }
+    ]
+   },
+   {
+    "t": "第6講：責任と運用、そして他の分野とのつながり",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Can a model be biased?",
+      "jp": "モデルが、偏ることはありますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Yes. Models learn from data, and if the data reflects past unfairness or leaves out certain groups, the model can repeat or amplify it. Check performance across different groups, and ask who might be harmed by errors.",
+      "jp": "はい。モデルはデータから学び、データが過去の不公平を反映したり、特定の集団を欠いたりすれば、それを繰り返し、増幅し得ます。異なる集団ごとの性能を確認し、誤りで誰が害を受け得るかを問います。"
+     },
+     {
+      "sp": 0,
+      "en": "Should a model make important decisions alone?",
+      "jp": "モデルが、重要な決定を、単独で行ってよいですか？"
+     },
+     {
+      "sp": 1,
+      "en": "For high-stakes decisions about people, like loans or hiring, keep humans involved, make the reasoning as explainable as possible, and give people a way to appeal. Models support decisions; people remain responsible.",
+      "jp": "融資や採用のような、人に関わる重大な決定では、人を関わらせ、理由をできるだけ説明可能にし、異議を申し立てる道を与えます。モデルは決定を支え、責任は人に残ります。"
+     },
+     {
+      "sp": 0,
+      "en": "What happens after a model is built?",
+      "jp": "モデルを作った後は、どうなりますか？"
+     },
+     {
+      "sp": 1,
+      "en": "You deploy it, often behind an API, as in the API lecture. Then you monitor it, because the world changes. When the data in production drifts away from the training data, accuracy quietly drops.",
+      "jp": "API講義のように、たいてい、APIの後ろに配備します。そして監視します。世界は変わるからです。本番のデータが、訓練のデータから離れていくと、正確さが、静かに下がります。"
+     },
+     {
+      "sp": 0,
+      "en": "What should we monitor?",
+      "jp": "何を監視すべきですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Input data quality, prediction distributions, accuracy where feedback is available, latency, and cost. It's the observability lecture applied to models, and it tells you when to retrain.",
+      "jp": "入力データの質、予測の分布、フィードバックがある場合の正確さ、遅延、費用です。オブザーバビリティ講義を、モデルに応用したもので、いつ再訓練するかを教えてくれます。"
+     },
+     {
+      "sp": 0,
+      "en": "How do the earlier lectures help here?",
+      "jp": "これまでの講義は、ここで、どう役立ちますか？"
+     },
+     {
+      "sp": 1,
+      "en": "SQL and Python load and shape the data. Excel and Power BI present results to non-technical people. Git tracks your code and experiments. Security lectures remind you to protect the data. Everything you learned is part of this field.",
+      "jp": "SQLとPythonが、データを読み込み、整えます。ExcelとPower BIが、技術者でない人に結果を示します。Gitが、コードと実験を記録します。セキュリティの講義が、データを守ることを思い出させます。学んだ全てが、この分野の一部です。"
+     },
+     {
+      "sp": 0,
+      "en": "How do I start learning machine learning?",
+      "jp": "機械学習は、どう学び始めますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Pick a small dataset and a clear question. Load it with Python, clean it, plot it, and train a simple model. Measure it honestly on test data. Understanding one small project deeply teaches more than reading about many methods.",
+      "jp": "小さなデータと、明確な問いを選びます。Pythonで読み込み、整え、グラフにし、単純なモデルを訓練します。試験用のデータで、誠実に測ります。一つの小さなプロジェクトを深く理解するほうが、多くの方式について読むより、多くを教えてくれます。"
+     }
+    ]
+   }
+  ]
+ }
+]
