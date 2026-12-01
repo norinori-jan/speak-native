@@ -1,0 +1,406 @@
+[
+ {
+  "id": "lecture-law",
+  "ic": "⚖️",
+  "n": "個人情報・法令・ルール講義：守るべきものと決まり（やさしい→難しい）",
+  "hint": "Lecture style on personal data, rules and compliance: Ken teaches Mia what personal information is, data protection principles, security management and incident duties, open source licenses and copyright, AI-era legal questions, and compliance habits for small teams, linking to the crypto, safe design, logging, security operations, authentication, LLM, agent, Git and Microsoft 365 lectures (general education, not legal advice)",
+  "level": 4,
+  "keywords": [
+   "script",
+   "lecture",
+   "coding"
+  ],
+  "d": [
+   {
+    "t": "第1講：なぜルールがあるのか・個人情報とは",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, why do we need rules about data? I just write apps.",
+      "jp": "ケン、なぜデータにルールが必要なのですか？ 私はアプリを作っているだけです。"
+     },
+     {
+      "sp": 1,
+      "en": "Because apps hold information about real people. If it leaks or is misused, people can be hurt, for example by fraud or embarrassment. Rules set a shared minimum level of care.",
+      "jp": "アプリは実在の人の情報を持つからです。漏れたり悪用されたりすると、詐欺や恥ずかしい思いなどで人が傷つくことがあります。ルールは、守るべき最低限の配慮を皆で共有するためのものです。"
+     },
+     {
+      "sp": 0,
+      "en": "What counts as personal information?",
+      "jp": "何が個人情報にあたるのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Any information that can identify a person, alone or combined with other information. A name, an email address, a photo and a voice recording all count.",
+      "jp": "単独でも、他の情報と組み合わせても、人を特定できる情報です。名前、メールアドレス、写真、音声の録音などはすべて含まれます。"
+     },
+     {
+      "sp": 0,
+      "en": "What about a number, like a user ID?",
+      "jp": "ユーザーIDのような番号はどうですか？"
+     },
+     {
+      "sp": 1,
+      "en": "It can count too. If someone can look it up and find the person behind it, it points to a real individual. So don't think only about names.",
+      "jp": "それも該当することがあります。調べれば後ろにいる本人がわかるなら、実在の個人を指しているからです。名前だけで考えないでください。"
+     },
+     {
+      "sp": 0,
+      "en": "And if I remove the name from the data?",
+      "jp": "では、データから名前を消したらどうでしょう？"
+     },
+     {
+      "sp": 1,
+      "en": "Be careful. Combine age, town and job, and very few people match all three. So data without names can still identify someone when it is combined with other data.",
+      "jp": "注意が必要です。年齢、町、職業を組み合わせると、三つ全部に当てはまる人はごくわずかです。名前がなくても、他のデータと組み合わせると誰かを特定できることがあります。"
+     },
+     {
+      "sp": 0,
+      "en": "Are some kinds of data more sensitive than others?",
+      "jp": "他より慎重に扱うべきデータはありますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Yes. Health, beliefs, money, exact location and children's data are common examples. A leak of these can do more harm, so many rules ask for extra care.",
+      "jp": "はい。健康、信条、お金、正確な位置情報、子どものデータなどが代表例です。漏れると被害が大きくなりやすいので、多くのルールが特別な配慮を求めます。"
+     },
+     {
+      "sp": 0,
+      "en": "So the first step is to know what I actually hold?",
+      "jp": "つまり、最初の一歩は、自分が何を持っているかを知ることですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Exactly. In the crypto lecture we learned how to protect data with encryption, but you can only protect what you know you have. A simple list is a great start.",
+      "jp": "その通りです。暗号の講義で暗号化による保護を学びましたが、持っていると知っているものしか守れません。簡単な一覧を作ることが、とても良い出発点です。"
+     }
+    ]
+   },
+   {
+    "t": "第2講：データ保護の基本原則",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, I heard that data protection laws share some common ideas. What are they?",
+      "jp": "ケン、データ保護の法律には共通の考え方があると聞きました。それは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Yes, a few ideas appear almost everywhere. The first is purpose limitation: you collect data for a clear purpose, and you use it only for that purpose.",
+      "jp": "はい、ほぼどこにでも出てくる考え方がいくつかあります。一つ目は利用目的の限定です。明確な目的のためにデータを集め、その目的の範囲でだけ使います。"
+     },
+     {
+      "sp": 0,
+      "en": "What if I find a new use later?",
+      "jp": "後から新しい使い道を思いついたらどうしますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Then you should check whether it fits the original purpose. If it doesn't, you usually need to tell people again and, in many cases, ask for their permission.",
+      "jp": "元の目的に合っているか確認します。合っていなければ、通常は本人に改めて知らせ、多くの場合は同意を求める必要があります。"
+     },
+     {
+      "sp": 0,
+      "en": "Is there a rule about how much data to collect?",
+      "jp": "どれくらいデータを集めるかというルールはありますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Yes, it's called data minimization. Collect only what you really need. Data you never collected can never leak, so this is also a strong security idea. It connects to the safe design lecture.",
+      "jp": "はい、データ最小化といいます。本当に必要なものだけを集めます。集めなかったデータは漏れようがないので、これは強力なセキュリティの考え方でもあります。安全な設計の講義ともつながります。"
+     },
+     {
+      "sp": 0,
+      "en": "What about consent? Do I always need it?",
+      "jp": "同意は？ いつも必要なのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Not always. Consent is one possible basis for using data, and it should be clear and freely given. Some uses are based on other grounds, like fulfilling a contract. That differs by country.",
+      "jp": "いつもではありません。同意はデータを使うための根拠の一つで、明確で自由な意思によるものであるべきです。契約の履行など、別の根拠で認められる使い方もあります。これは国によって違います。"
+     },
+     {
+      "sp": 0,
+      "en": "And how long can I keep the data?",
+      "jp": "データはどれくらい保管できますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Only as long as you need it for the purpose. That is retention. People also have rights, such as asking to see their data, correct it, or have it deleted. Please remember that laws differ by country and change over time, so check the current rules or ask an expert, and note that this is general education, not legal advice.",
+      "jp": "目的に必要な期間だけです。これが保存期間の考え方です。また、本人には、自分のデータの開示、訂正、削除を求める権利などがあります。法律は国ごとに違い、時間とともに変わるので、最新の規則を確認するか専門家に相談してください。なお、これは一般的な教育であり、法的助言ではありません。"
+     },
+     {
+      "sp": 0,
+      "en": "So I should make it possible to find and delete one person's data?",
+      "jp": "では、一人分のデータを探して削除できるようにしておくべきですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Yes. Design for that from the start. It is much harder to add later, especially when data is copied into backups and logs, as we saw in the logging lecture.",
+      "jp": "はい。最初からそれを見据えて設計してください。後から追加するのはずっと難しく、特にバックアップやログにコピーされていると大変です。ログの講義で見た通りです。"
+     }
+    ]
+   },
+   {
+    "t": "第3講：セキュリティ管理・リスク評価・インシデント報告",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, technical measures are not enough, right? What else does security need?",
+      "jp": "ケン、技術的な対策だけでは足りないのですよね？ 他に何が必要ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Right. You also need management: clear rules, clear roles, and a habit of checking. Security is a process that people run, not a product you buy once.",
+      "jp": "その通りです。管理も必要です。明確なルール、明確な役割、そして点検の習慣です。セキュリティは一度買えば終わる製品ではなく、人が回し続ける仕組みです。"
+     },
+     {
+      "sp": 0,
+      "en": "What is a security policy?",
+      "jp": "セキュリティポリシーとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A written statement of what the organization will protect and how. Short, clear policies work best, like how to handle passwords, devices, and who may access what. A policy nobody reads protects nothing.",
+      "jp": "組織が何をどう守るかを書いた文書です。パスワードや端末の扱い、誰が何にアクセスできるかなどを、短くわかりやすく書くのが良いです。誰も読まない方針は何も守りません。"
+     },
+     {
+      "sp": 0,
+      "en": "How do we decide what to protect first?",
+      "jp": "何を優先して守るか、どう決めますか？"
+     },
+     {
+      "sp": 1,
+      "en": "With risk assessment. For each asset, you ask what could go wrong, how likely it is, and how bad the impact would be. Then you spend effort on the highest risks first.",
+      "jp": "リスク評価で決めます。資産ごとに、何が起こり得るか、どれくらい起こりやすいか、影響はどれくらい大きいかを考えます。そして、リスクの高いものから先に手を打ちます。"
+     },
+     {
+      "sp": 0,
+      "en": "I have heard of ISMS. What is that?",
+      "jp": "ISMSという言葉を聞きました。それは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "It stands for information security management system. It is a framework where you set rules, apply controls, check the results, and improve, in a repeating cycle. Some organizations get certified against such a standard.",
+      "jp": "情報セキュリティマネジメントシステムの略です。ルールを決め、対策を実施し、結果を確認し、改善するという循環を回す枠組みです。こうした規格に対して認証を受ける組織もあります。"
+     },
+     {
+      "sp": 0,
+      "en": "What happens in an audit?",
+      "jp": "監査では何が行われますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Someone checks whether you really do what your rules say. They look at records and ask questions. Good records make audits easy, and this links to the logging lecture and the security operations lecture.",
+      "jp": "ルールに書いた通りに実際にやっているかを、誰かが確認します。記録を見て質問します。記録が整っていれば監査は楽になります。ログの講義やセキュリティ運用の講義ともつながります。"
+     },
+     {
+      "sp": 0,
+      "en": "And if a leak happens anyway?",
+      "jp": "それでも漏えいが起きたら？"
+     },
+     {
+      "sp": 1,
+      "en": "Many rules require you to notify the authority and the affected people within a set time, sometimes a very short one. So prepare an incident response plan before it happens: who decides, who contacts whom, and what facts to record. Check the current rules for your country.",
+      "jp": "多くの規則で、決められた期間内、場合によってはとても短い期間内に、当局や影響を受けた人へ通知することが求められます。だから、起きる前にインシデント対応計画を用意します。誰が判断し、誰が誰に連絡し、どんな事実を記録するかです。自国の最新の規則を確認してください。"
+     }
+    ]
+   },
+   {
+    "t": "第4講：オープンソースライセンスと著作権",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, I use open source code all the time. Can I really use it freely?",
+      "jp": "ケン、私はいつもオープンソースのコードを使っています。本当に自由に使えるのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Open source is not the same as no rules. The author still owns the copyright, and the license is the permission that says what you may do. If there is no license, you generally have no permission to reuse it.",
+      "jp": "オープンソースは、ルールがないという意味ではありません。著作権は作者が持ち続けていて、ライセンスが、何をしてよいかを示す許可です。ライセンスがなければ、一般に再利用の許可はありません。"
+     },
+     {
+      "sp": 0,
+      "en": "What are the main types of licenses?",
+      "jp": "主なライセンスの種類は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Two big families. Permissive licenses let you do almost anything, even in closed products, if you keep the notice. Copyleft licenses require that, when you share your work built on theirs, you share it under similar terms.",
+      "jp": "大きく二つの系統があります。寛容型は、表示を残せば、非公開の製品の中でも、ほとんど何でもできます。コピーレフト型は、それを使った作品を配布するとき、似た条件で共有することを求めます。"
+     },
+     {
+      "sp": 0,
+      "en": "What does attribution mean?",
+      "jp": "表示義務とはどういう意味ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "You keep the author's name and the license text with the code, or show them in your app, usually in an about or notices page. It is a small task, but forgetting it breaks the license.",
+      "jp": "作者名とライセンス文を、コードと一緒に残すか、アプリの中、たいていは情報ページに表示します。小さな作業ですが、忘れるとライセンス違反になります。"
+     },
+     {
+      "sp": 0,
+      "en": "What about the libraries my libraries depend on?",
+      "jp": "使っているライブラリが依存するライブラリはどうですか？"
+     },
+     {
+      "sp": 1,
+      "en": "They count too. This is the software supply chain: your product includes code from many authors. A list of all components, often called a software bill of materials, helps you track licenses and also know where to patch when a vulnerability appears.",
+      "jp": "それも対象です。これがソフトウェアのサプライチェーンで、製品には多くの作者のコードが入っています。全部品の一覧、よくソフトウェア部品表と呼ばれるものがあると、ライセンスを追えますし、脆弱性が出たときにどこを直すかもわかります。"
+     },
+     {
+      "sp": 0,
+      "en": "Does copyright also apply to images, fonts and text?",
+      "jp": "著作権は、画像やフォント、文章にもありますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Yes. Content has its own licenses. Some are free to reuse with credit, some forbid commercial use, and some do not allow changes. Fonts and sound effects are often forgotten, so check them as carefully as code.",
+      "jp": "はい。コンテンツにもそれぞれのライセンスがあります。表示すれば自由に使えるもの、商用利用を禁じるもの、改変を認めないものがあります。フォントや効果音は忘れられがちなので、コードと同じくらい丁寧に確認してください。"
+     },
+     {
+      "sp": 0,
+      "en": "Can licenses conflict with each other?",
+      "jp": "ライセンス同士がぶつかることはありますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Yes. Some copyleft terms cannot be combined with some other terms. When you mix code, check compatibility early, because replacing a library late is expensive. In the Git lecture we saw history is permanent, so record where each piece came from.",
+      "jp": "あります。コピーレフトの条件の中には、他の条件と組み合わせられないものがあります。コードを混ぜるときは早めに互換性を確認してください。後からライブラリを替えるのは高くつきます。Gitの講義で履歴は残り続けると学んだので、各部分の出どころも記録しておきましょう。"
+     }
+    ]
+   },
+   {
+    "t": "第5講：AI時代の課題",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, AI tools are everywhere now. Are there legal issues?",
+      "jp": "ケン、今はAIツールがどこにでもあります。法的な問題はありますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Yes, and many are still being debated. Rules and court decisions differ by country and keep changing, so I will explain the questions to ask, not final answers.",
+      "jp": "はい、まだ議論中のことも多いです。規則や判決は国によって違い、変わり続けているので、最終的な答えではなく、どんな問いを立てるべきかを説明します。"
+     },
+     {
+      "sp": 0,
+      "en": "What is the issue with training data?",
+      "jp": "学習データには、どんな問題がありますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Models learn from huge amounts of text, images and code. Questions arise about whether the creators allowed it, whether personal data was included, and which licenses apply. If you train or fine-tune a model yourself, you must know where your data came from.",
+      "jp": "モデルは大量の文章、画像、コードから学びます。作者が許可したか、個人情報が含まれていないか、どのライセンスが適用されるか、といった問いが生まれます。自分でモデルを学習や微調整するなら、データの出どころを把握している必要があります。"
+     },
+     {
+      "sp": 0,
+      "en": "And the content that AI generates? Who owns it?",
+      "jp": "AIが作った内容は誰のものですか？"
+     },
+     {
+      "sp": 1,
+      "en": "It is unclear in many places and depends on how much human creativity went in. Generated output can also look like existing work by accident. So review it, and do not assume it is free of other people's rights.",
+      "jp": "多くの国で不明確で、人間の創作がどれくらい関わったかによります。生成物が偶然、既存の作品に似てしまうこともあります。だから内容を確認し、他人の権利と無関係だと思い込まないでください。"
+     },
+     {
+      "sp": 0,
+      "en": "Is it safe to paste my work into an AI tool?",
+      "jp": "仕事の内容をAIツールに貼り付けても安全ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "It depends on the tool and its terms. Ask where the input goes, whether it is stored, and whether it may be used for training. Never paste secrets, customer data or confidential documents into a tool you have not approved. In the LLM lecture we saw that the model only sees what you send it, so what you send leaves your control.",
+      "jp": "ツールとその規約によります。入力がどこへ行くか、保存されるか、学習に使われるかを確認してください。承認していないツールに、秘密情報、顧客データ、機密文書を貼ってはいけません。LLMの講義で、モデルは送った内容しか見えないと学びましたが、送った内容は自分の管理を離れます。"
+     },
+     {
+      "sp": 0,
+      "en": "What about AI agents that take actions for me?",
+      "jp": "私の代わりに行動するAIエージェントはどうですか？"
+     },
+     {
+      "sp": 1,
+      "en": "They add risk because they can read files and send messages. Give them least privilege and require approval for risky actions, as in the agent lecture. An agent can also be tricked by hidden instructions in the content it reads.",
+      "jp": "ファイルを読んだりメッセージを送ったりできるので、リスクが増えます。エージェントの講義のように、最小限の権限だけを与え、危険な操作には承認を求めてください。また、読み込んだ内容に隠された指示でだまされることもあります。"
+     },
+     {
+      "sp": 0,
+      "en": "Then who is responsible if the AI makes a mistake?",
+      "jp": "では、AIが間違えたとき、責任は誰にありますか？"
+     },
+     {
+      "sp": 1,
+      "en": "The people and organization using it. A tool cannot be held accountable; a human must be. So keep a person in the loop for important decisions, check the output, and record how you used it. Again, this is general education, not legal advice.",
+      "jp": "それを使う人と組織です。ツールに責任を負わせることはできず、人が負うことになります。重要な判断には人が関わり、出力を確認し、どう使ったかを記録してください。繰り返しますが、これは一般的な教育であり、法的助言ではありません。"
+     }
+    ]
+   },
+   {
+    "t": "第6講：小さなチームや個人開発者のコンプライアンス習慣",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, I'm just one developer. Do I really need all this compliance work?",
+      "jp": "ケン、私は一人の開発者です。こうした法令対応は本当に必要ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "If you handle other people's data, yes, but it can be small and simple. The goal is not paperwork for its own sake. The goal is to be able to explain what you do and show you take care.",
+      "jp": "他人のデータを扱うなら必要ですが、小さく簡単で構いません。目的は書類のための書類ではありません。自分が何をしているか説明でき、注意を払っていると示せることです。"
+     },
+     {
+      "sp": 0,
+      "en": "Where do I start?",
+      "jp": "どこから始めればよいですか？"
+     },
+     {
+      "sp": 1,
+      "en": "With records. Keep a short document for each app: what data you collect, why, where it is stored, who can see it, and how long you keep it. This is a data map, and it supports the principles from the second lecture.",
+      "jp": "記録からです。アプリごとに短い文書を作り、集めるデータ、理由、保存場所、閲覧できる人、保存期間を書きます。これがデータマップで、第2講の原則を支えます。"
+     },
+     {
+      "sp": 0,
+      "en": "What about outside services I use, like hosting or analytics?",
+      "jp": "ホスティングや解析などの外部サービスはどうですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Those are vendors, and they handle data on your behalf. Check where they store data, what their terms say, how they report incidents, and whether you can delete data later. Keep a list, and review it once or twice a year.",
+      "jp": "それらはベンダーで、あなたに代わってデータを扱います。データの保存場所、規約の内容、インシデントの報告方法、後でデータを削除できるかを確認します。一覧を作り、年に一、二回見直します。"
+     },
+     {
+      "sp": 0,
+      "en": "Should I write a privacy policy?",
+      "jp": "プライバシーポリシーは書くべきですか？"
+     },
+     {
+      "sp": 1,
+      "en": "If you collect personal data, usually yes. It must match reality: say what you really do, in plain language. A policy that promises more than you do is worse than a short honest one. Update it whenever the data map changes.",
+      "jp": "個人データを集めるなら、通常は必要です。実態と一致していなければなりません。実際にしていることを、平易な言葉で書きます。実際以上のことを約束する方針は、短くても正直な方針より悪いです。データマップが変わるたびに更新します。"
+     },
+     {
+      "sp": 0,
+      "en": "How does this connect to the technical side?",
+      "jp": "これは技術面とどうつながりますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Closely. Authentication, encryption, logging and backups are how you keep the promises you wrote. See the authentication lecture and the crypto lecture. And if you use Microsoft 365 or similar tools for work, follow the sharing and retention settings, as in the Microsoft 365 lecture.",
+      "jp": "とても密接です。認証、暗号化、ログ、バックアップは、書いた約束を守るための手段です。認証の講義と暗号の講義を見てください。仕事でMicrosoft 365のようなツールを使うなら、Microsoft 365の講義にあるように、共有や保存の設定に従ってください。"
+     },
+     {
+      "sp": 0,
+      "en": "When should I talk to a lawyer?",
+      "jp": "弁護士に相談すべきなのはいつですか？"
+     },
+     {
+      "sp": 1,
+      "en": "When you handle sensitive data or children's data, work across several countries, sign big contracts, choose a license for a business, or face a real incident or complaint. Asking early is cheaper than fixing later. Remember, this lecture is general education, not legal advice.",
+      "jp": "機微なデータや子どものデータを扱うとき、複数の国にまたがるとき、大きな契約を結ぶとき、事業のライセンスを選ぶとき、実際の事故や苦情に直面したときです。早く聞くほうが、後で直すより安く済みます。この講義は一般的な教育であり、法的助言ではないことを忘れないでください。"
+     }
+    ]
+   }
+  ]
+ }
+]

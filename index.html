@@ -3786,7 +3786,13 @@ function loadPackagedConversation(){
   {id:'lecture-iot',file:'lecture-iot-4946.json'},
   {id:'lecture-m365',file:'lecture-m365-4943.json'},
   {id:'lecture-ml',file:'lecture-ml-4945.json'},
-  {id:'lecture-route',file:'lecture-route-4941.json'}
+  {id:'lecture-route',file:'lecture-route-4941.json'},
+  {id:'lecture-cloud',file:'lecture-cloud-4951.json'},
+  {id:'lecture-dataeng',file:'lecture-dataeng-4952.json'},
+  {id:'lecture-law',file:'lecture-law-4955.json'},
+  {id:'lecture-os',file:'lecture-os-4956.json'},
+  {id:'lecture-test',file:'lecture-test-4953.json'},
+  {id:'lecture-ux',file:'lecture-ux-4954.json'}
  ];
  var pending=packs.filter(function(p){return !CONV_DATA.some(function(s){return s.id===p.id})});
  if(!pending.length)return Promise.resolve();

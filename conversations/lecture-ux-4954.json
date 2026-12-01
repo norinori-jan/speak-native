@@ -1,0 +1,406 @@
+[
+ {
+  "id": "lecture-ux",
+  "ic": "🎨",
+  "n": "UXとアクセシビリティと性能講義：使いやすい画面（やさしい→難しい）",
+  "hint": "Lecture style on UX, accessibility and performance: Ken teaches Mia users and tasks, interface basics, accessibility, performance as experience, mobile and PWA design, usability research, ethical design and AI features, linking to the Web, JavaScript, API, mobile, observability, LLM and agent lectures",
+  "level": 4,
+  "keywords": [
+   "script",
+   "lecture",
+   "coding"
+  ],
+  "d": [
+   {
+    "t": "第1講：UXとは何か：ユーザーとタスク",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, what does UX mean?",
+      "jp": "ケン、UXとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "UX stands for user experience. It is everything a person feels and does when using a product, from the first look to finishing a task and coming back later.",
+      "jp": "UXは、ユーザーエクスペリエンスの略です。最初に見たときから、作業を終え、また戻ってくるまで、製品を使う間に人が感じ、行うことのすべてです。"
+     },
+     {
+      "sp": 0,
+      "en": "Isn't it just about nice-looking design?",
+      "jp": "見た目のよいデザインのことでは、ないのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "No. Looks matter, but UX is mostly about whether people can do what they came to do easily. A beautiful app that confuses people has poor UX.",
+      "jp": "いいえ。見た目も大切ですが、UXは主に、人が来た目的を、簡単に果たせるかどうかです。きれいでも人を混乱させるアプリは、UXが悪いのです。"
+     },
+     {
+      "sp": 0,
+      "en": "Who are the users?",
+      "jp": "ユーザーとは誰ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "The real people who will use it, not the people who build it. They have different goals, skills, devices, and patience. A good team learns who they are before drawing any screens.",
+      "jp": "作る人ではなく、実際に使う人たちです。目的、技能、端末、我慢強さは、人それぞれ違います。よいチームは、画面を描く前に、それが誰なのかを知ります。"
+     },
+     {
+      "sp": 0,
+      "en": "What do you mean by tasks?",
+      "jp": "タスクとは、どういう意味ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A task is what the user wants to get done, like booking a ticket or finding a receipt. Start from the task, and ask: what is the shortest, clearest path to it?",
+      "jp": "タスクとは、チケットの予約や、領収書を探すことなど、ユーザーが済ませたいことです。タスクから始めて、そこへの最も短く分かりやすい道は何かを考えます。"
+     },
+     {
+      "sp": 0,
+      "en": "How do designers learn about users?",
+      "jp": "デザイナーは、どうやってユーザーを知るのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Mostly by watching and listening: interviews, observing people use the product, and reading support questions. Guessing is risky, because we know our own product too well.",
+      "jp": "主に、見て、聞くことです。インタビュー、使っている様子の観察、サポートへの問い合わせを読むことなどです。推測は危険です。自分の製品を、知りすぎているからです。"
+     },
+     {
+      "sp": 0,
+      "en": "Is UX only for designers?",
+      "jp": "UXは、デザイナーだけのものですか？"
+     },
+     {
+      "sp": 1,
+      "en": "No. Developers, writers, testers, and managers all shape it. Even a slow response or a vague message is a UX decision. We'll see more of that today.",
+      "jp": "いいえ。開発者、ライター、テスター、管理者も、みなUXを形作ります。遅い応答や、あいまいなメッセージも、UXの判断です。今日は、その例をもっと見ていきます。"
+     }
+    ]
+   },
+   {
+    "t": "第2講：画面の基本：階層・フィードバック・エラー・フォーム",
+    "l": [
+     {
+      "sp": 0,
+      "en": "What is the first thing to get right on a screen?",
+      "jp": "画面で最初に正しくすべきことは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Visual hierarchy: the most important thing should look the most important. Size, position, color, and spacing guide the eye so people know where to look first.",
+      "jp": "視覚的な階層です。最も大切なものが、最も大切に見えるべきです。大きさ、位置、色、余白が目を導き、どこを最初に見ればよいかが分かります。"
+     },
+     {
+      "sp": 0,
+      "en": "What about buttons?",
+      "jp": "ボタンは、どうですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Make the main action obvious, and make secondary actions quieter. If every button shouts, nothing stands out. Labels should say what happens, like “Save draft”, not just “OK”.",
+      "jp": "主な操作をはっきりさせ、ほかの操作は控えめにします。すべてのボタンが叫ぶと、何も目立ちません。ラベルは、単なる「OK」ではなく、「下書きを保存」のように、何が起きるかを書きます。"
+     },
+     {
+      "sp": 0,
+      "en": "What is feedback?",
+      "jp": "フィードバックとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Feedback means the system responds to what you did. When you tap a button, something should change: a color, a spinner, a message. Without it, people tap again and wonder if it worked.",
+      "jp": "システムが、あなたの操作に応えることです。ボタンを押したら、色、回る印、メッセージなど、何かが変わるべきです。それがないと、人は何度も押し、動いたのかと迷います。"
+     },
+     {
+      "sp": 0,
+      "en": "How should error messages be written?",
+      "jp": "エラーメッセージは、どう書くべきですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Say what went wrong, in plain words, and how to fix it. “Password must have at least eight characters” is helpful. “Error 4012” is not. And never blame the user.",
+      "jp": "何が悪かったかを、やさしい言葉で書き、直し方も伝えます。「パスワードは八文字以上必要です」は親切です。「エラー4012」は違います。そして、ユーザーを責めてはいけません。"
+     },
+     {
+      "sp": 0,
+      "en": "Forms seem annoying. Why?",
+      "jp": "フォームは、面倒に感じます。なぜですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Because every field is work. Ask only for what you need, put labels clearly above the fields, and use the right input type, so a phone shows a number pad for numbers.",
+      "jp": "どの入力欄も、手間だからです。必要なことだけを尋ね、ラベルを欄の上にはっきり置き、適切な入力の種類を使います。そうすれば、数字では、スマホが数字キーを出します。"
+     },
+     {
+      "sp": 0,
+      "en": "Any tip for forms?",
+      "jp": "フォームのコツはありますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Check mistakes early and politely, keep what the user typed when an error happens, and mark which fields are required. Losing someone's typing is a quick way to lose them.",
+      "jp": "間違いは、早く、丁寧に確認し、エラーが起きても入力内容は残し、必須の欄を示します。入力を失わせるのは、その人を失う近道です。"
+     }
+    ]
+   },
+   {
+    "t": "第3講：アクセシビリティ：誰にとっても使いやすく",
+    "l": [
+     {
+      "sp": 0,
+      "en": "What is accessibility?",
+      "jp": "アクセシビリティとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Accessibility means people with different abilities can use your product. That includes people who are blind, deaf, have limited movement, or find it hard to focus or read.",
+      "jp": "さまざまな能力の人が、あなたの製品を使えることです。目が見えない人、耳が聞こえない人、動きに制限がある人、集中や読むことが難しい人も含みます。"
+     },
+     {
+      "sp": 0,
+      "en": "How does a blind person use a website?",
+      "jp": "目が見えない人は、ウェブサイトをどう使いますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Often with a screen reader, software that reads the page aloud. It depends on good structure: real headings, labeled buttons, and meaningful links. If the structure is missing, the page is just noise.",
+      "jp": "多くは、ページを読み上げるソフトである、スクリーンリーダーを使います。それは、正しい見出し、ラベルのあるボタン、意味の分かるリンクといった、よい構造に頼っています。構造がないと、ページはただの雑音になります。"
+     },
+     {
+      "sp": 0,
+      "en": "What about images?",
+      "jp": "画像は、どうですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Give each meaningful image a text alternative, short text describing its purpose. Decorative images should have empty alternative text so the screen reader skips them. As in the Web lecture, this is plain HTML, so it costs little.",
+      "jp": "意味のある画像には、その目的を説明する短い文章である、代替テキストを付けます。飾りの画像は、空の代替テキストにして、読み上げを飛ばしてもらいます。ウェブの講義にあったように、ただのHTMLなので、手間はほとんどかかりません。"
+     },
+     {
+      "sp": 0,
+      "en": "And color and contrast?",
+      "jp": "色とコントラストは？"
+     },
+     {
+      "sp": 1,
+      "en": "Text needs enough contrast against its background, or many people can't read it, including anyone in bright sunlight. And never use color alone to show meaning, like red for error. Add an icon or words.",
+      "jp": "文字には、背景との十分なコントラストが必要です。足りないと、明るい日差しの下の人も含め、多くの人が読めません。また、エラーを赤で示すように、色だけで意味を伝えてはいけません。アイコンや言葉を添えます。"
+     },
+     {
+      "sp": 0,
+      "en": "What about people who can't use a mouse or touchscreen?",
+      "jp": "マウスやタッチ画面を使えない人は、どうですか？"
+     },
+     {
+      "sp": 1,
+      "en": "They use the keyboard, or switches and other devices that act like it. Everything must be reachable with the Tab key, in a sensible order, with a visible focus outline showing where you are.",
+      "jp": "キーボードや、それと同じように働くスイッチなどの機器を使います。すべてがTabキーで、自然な順序で届き、今どこにいるかを示す、見える枠が必要です。"
+     },
+     {
+      "sp": 0,
+      "en": "Is this only for a small group?",
+      "jp": "これは、少数の人のためだけですか？"
+     },
+     {
+      "sp": 1,
+      "en": "No, it helps everyone. Captions help on a noisy train, and big buttons help someone holding a baby. Disability can also be temporary, like a broken arm. Custom widgets built with scripts, as in the JavaScript lecture, are where accessibility often breaks.",
+      "jp": "いいえ、みんなの助けになります。字幕は騒がしい電車で役立ち、大きなボタンは、赤ちゃんを抱く人の助けになります。障害は、腕の骨折のように、一時的なこともあります。JavaScriptの講義のように、スクリプトで作った独自の部品は、アクセシビリティが壊れやすい場所です。"
+     }
+    ]
+   },
+   {
+    "t": "第4講：性能もUX：読み込みと反応の速さ",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Why is speed part of UX?",
+      "jp": "なぜ、速さがUXの一部なのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Because waiting is something users feel directly. A slow page feels broken, and many people leave if nothing appears quickly. Speed is a feature.",
+      "jp": "待つことは、ユーザーが直接感じるからです。遅いページは壊れているように感じられ、すぐに何も出ないと、多くの人が去ります。速さは、機能の一つです。"
+     },
+     {
+      "sp": 0,
+      "en": "What happens while a page loads?",
+      "jp": "ページの読み込み中には、何が起きていますか？"
+     },
+     {
+      "sp": 1,
+      "en": "The browser downloads files, builds the page, and draws it. Big images, too much script, and many network requests all add delay. Slow networks and cheap phones make it worse, so test on those.",
+      "jp": "ブラウザーが、ファイルをダウンロードし、ページを組み立て、描画します。大きな画像、多すぎるスクリプト、多くの通信は、どれも遅れを増やします。遅い回線や安いスマホでは、さらに悪くなるので、そこで試してください。"
+     },
+     {
+      "sp": 0,
+      "en": "Is “fast” one number?",
+      "jp": "「速い」とは、一つの数字ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "No. There are several moments: when the first content appears, when the main content is visible, and when the page responds to a tap. A page can look ready but still ignore your taps.",
+      "jp": "いいえ。いくつかの瞬間があります。最初の内容が出る時、主な内容が見える時、タップに反応する時です。ページは、準備できて見えても、タップを無視することがあります。"
+     },
+     {
+      "sp": 0,
+      "en": "What is responsiveness?",
+      "jp": "反応の速さとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "It is how quickly the interface reacts after you act. Around a tenth of a second feels instant. Much longer, and people need feedback, like a progress indicator, to feel in control.",
+      "jp": "操作した後、画面がどれだけ早く反応するかです。約十分の一秒なら、瞬時に感じます。それよりずっと長いと、進み具合の表示のようなフィードバックがないと、人は状況を把握できません。"
+     },
+     {
+      "sp": 0,
+      "en": "How do we keep a page from jumping around?",
+      "jp": "ページが、飛び跳ねないようにするには？"
+     },
+     {
+      "sp": 1,
+      "en": "Reserve space for images and ads so content doesn't shift when they load. Unexpected movement makes people tap the wrong thing, which is a real annoyance and sometimes costly.",
+      "jp": "画像や広告の場所を先に確保して、読み込み時に内容がずれないようにします。予期しない動きは、人に違うものを押させます。これは本当に迷惑で、時には損にもなります。"
+     },
+     {
+      "sp": 0,
+      "en": "How do we measure all this?",
+      "jp": "これらは、どうやって測りますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Two ways. Lab tests run in controlled conditions, which are good for debugging. Field data comes from real users' devices, which shows the truth. As in the observability lecture, look at the slow tail, not just the average.",
+      "jp": "二つの方法があります。ラボテストは、管理された条件で動かし、原因探しに向いています。フィールドデータは、実際のユーザーの端末から集め、真実を示します。オブザーバビリティの講義のように、平均だけでなく、遅い側の端も見ます。"
+     }
+    ]
+   },
+   {
+    "t": "第5講：モバイルとPWAの体験",
+    "l": [
+     {
+      "sp": 0,
+      "en": "What is different on a phone?",
+      "jp": "スマホでは、何が違いますか？"
+     },
+     {
+      "sp": 1,
+      "en": "The screen is small, fingers are big, and people are often moving, distracted, or on a weak connection. Design for one hand, short sessions, and interruptions, as in the mobile lecture.",
+      "jp": "画面は小さく、指は大きく、人はよく移動し、気が散り、弱い回線にいます。モバイルの講義のように、片手、短い利用、中断を前提に設計します。"
+     },
+     {
+      "sp": 0,
+      "en": "How big should buttons be?",
+      "jp": "ボタンは、どれくらいの大きさにすべきですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Touch targets should be large enough for a finger, with space between them. Tiny links packed together cause mis-taps. Place the main actions where the thumb reaches easily.",
+      "jp": "タッチの対象は、指に十分な大きさで、間隔も必要です。小さなリンクが詰まっていると、押し間違いが起きます。主な操作は、親指が届きやすい場所に置きます。"
+     },
+     {
+      "sp": 0,
+      "en": "What is a PWA again?",
+      "jp": "PWAとは、何でしたか？"
+     },
+     {
+      "sp": 1,
+      "en": "A progressive web app is a website that behaves more like an app. It can be installed on the home screen, open without browser bars, and work offline.",
+      "jp": "プログレッシブウェブアプリは、より普通のアプリのように振る舞うウェブサイトです。ホーム画面に追加でき、ブラウザーの枠なしで開き、オフラインでも動きます。"
+     },
+     {
+      "sp": 0,
+      "en": "How does offline work?",
+      "jp": "オフラインは、どう動くのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A service worker, a script that sits between the page and the network, can save files and data on the device. Then the app opens without a connection. Be honest about it: show when data is old, and sync changes through the API later, as in the API lecture.",
+      "jp": "サービスワーカーは、ページとネットワークの間に立つスクリプトで、ファイルやデータを端末に保存できます。すると、接続なしでもアプリが開きます。正直であることも大切です。データが古いことを示し、変更は、APIの講義のように、後でAPI経由で同期します。"
+     },
+     {
+      "sp": 0,
+      "en": "What about install prompts?",
+      "jp": "インストールの案内は、どうですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Ask at a good moment, after the person has seen value, not on the first visit. Let them say no and don't nag. Installing should be a choice that feels earned.",
+      "jp": "よい時に頼みます。初めての訪問ではなく、その人が価値を感じた後です。断れるようにして、しつこくしません。インストールは、納得して選ぶものであるべきです。"
+     },
+     {
+      "sp": 0,
+      "en": "And notifications?",
+      "jp": "では、通知は？"
+     },
+     {
+      "sp": 1,
+      "en": "Notifications are interruptions, so earn the right. Ask permission only when the benefit is clear, send only things that matter to the person, and make them easy to turn off. Too many alerts teach people to block everything.",
+      "jp": "通知は割り込みなので、その資格を得る必要があります。利点が明らかな時だけ許可を求め、その人に大切なことだけを送り、簡単に止められるようにします。通知が多すぎると、人はすべてを遮断するようになります。"
+     }
+    ]
+   },
+   {
+    "t": "第6講：調査と改善：ユーザビリティテスト、A/Bテスト、倫理的デザイン、AI機能",
+    "l": [
+     {
+      "sp": 0,
+      "en": "How do we know if a design really works?",
+      "jp": "デザインが本当に機能するかは、どう分かりますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Test it with real people. In a usability test, you give a user a task, ask them to think aloud, and watch where they struggle without helping. Even five participants reveal many big problems.",
+      "jp": "本当の人で試します。ユーザビリティテストでは、ユーザーにタスクを渡し、考えを声に出してもらい、手助けせずに、つまずく場所を観察します。五人でも、多くの大きな問題が見えてきます。"
+     },
+     {
+      "sp": 0,
+      "en": "Why not just ask what they like?",
+      "jp": "好みを聞くだけでは、だめですか？"
+     },
+     {
+      "sp": 1,
+      "en": "What people say and what they do differ. Opinions are useful, but behavior is stronger evidence. Ask them to do something, and observe.",
+      "jp": "人の言うことと、することは違います。意見も役に立ちますが、行動のほうが強い証拠です。何かをしてもらい、観察します。"
+     },
+     {
+      "sp": 0,
+      "en": "What is an A/B test?",
+      "jp": "A/Bテストとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "You show version A to some users and version B to others, then compare a measure, like sign-ups. Random assignment makes the comparison fair, and you need enough traffic before you trust the result.",
+      "jp": "一部のユーザーにはA案を、ほかにはB案を見せ、登録数などの指標を比べます。無作為に割り当てると、比較が公平になり、結果を信じるには、十分な数の訪問者が必要です。"
+     },
+     {
+      "sp": 0,
+      "en": "What are the limits?",
+      "jp": "限界は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "It tells you which version did better, but not why. It can chase short-term clicks while hurting long-term trust, and it only compares ideas you thought of. So combine it with research and judgment.",
+      "jp": "どちらが良かったかは分かりますが、なぜかは分かりません。短期のクリックを追って、長期の信頼を傷つけることもあり、思いついた案しか比べられません。だから、調査や判断と組み合わせます。"
+     },
+     {
+      "sp": 0,
+      "en": "What are dark patterns?",
+      "jp": "ダークパターンとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "They are designs that trick people against their own interests: hidden cancel buttons, fake countdown timers, or pre-checked boxes that sign you up. They may lift a number briefly, but they damage trust and may break laws. Ethical design respects the user's goals and makes the honest choice easy.",
+      "jp": "人を、本人の利益に反するように騙すデザインです。隠された解約ボタン、偽のカウントダウン、最初から選択済みで登録させる欄などです。数字を一時的に上げても、信頼を壊し、法律に反することもあります。倫理的なデザインは、ユーザーの目的を尊重し、誠実な選択を簡単にします。"
+     },
+     {
+      "sp": 0,
+      "en": "How does designing for AI-powered features change this?",
+      "jp": "AI機能のデザインでは、何が変わりますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Users need to understand what the AI can and cannot do. Show that content is machine-generated, and let people edit, undo, or reject it. As in the LLM lecture, models can be confidently wrong, so make checking easy. Ask permission before an agent acts for the user, as in the agent lecture.",
+      "jp": "ユーザーは、AIにできることとできないことを理解する必要があります。内容が機械生成だと示し、編集、取り消し、拒否をできるようにします。LLMの講義のように、モデルは自信満々に間違えるので、確認しやすくします。エージェントの講義のように、代わりに行動する前には、許可を求めます。"
+     }
+    ]
+   }
+  ]
+ }
+]

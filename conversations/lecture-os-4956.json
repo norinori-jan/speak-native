@@ -1,0 +1,406 @@
+[
+ {
+  "id": "lecture-os",
+  "ic": "🖥️",
+  "n": "OSと仮想化の仕組み講義：コンピューターの中（やさしい→難しい）",
+  "hint": "Lecture style on operating systems and virtualization: Ken teaches Mia what an OS does, processes and scheduling, virtual memory and crashes, file systems and caching, virtual machines versus containers, and OS security boundaries including mobile app isolation, linking to the Linux, chip, Active Directory, crypto, Docker, Kubernetes, safe design and security operations lectures",
+  "level": 4,
+  "keywords": [
+   "script",
+   "lecture",
+   "coding"
+  ],
+  "d": [
+   {
+    "t": "第1講：OSは何をするのか",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, what does an operating system actually do?",
+      "jp": "ケン、オペレーティングシステムは実際には何をしているのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "It sits between your programs and the hardware. It shares the processor, memory, disk and network among many programs, and it keeps them from getting in each other's way.",
+      "jp": "プログラムとハードウェアの間に立つ存在です。プロセッサ、メモリ、ディスク、ネットワークを多くのプログラムで分け合い、互いの邪魔にならないようにします。"
+     },
+     {
+      "sp": 0,
+      "en": "Why can't programs just use the hardware directly?",
+      "jp": "なぜプログラムがハードウェアを直接使ってはいけないのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "It would be chaos. Every program would need to know every device, and one bad program could break everything. The OS gives them a common, safe way to ask for things.",
+      "jp": "大混乱になるからです。どのプログラムも全部の機器を知っていなければならず、一つの悪いプログラムが全体を壊せてしまいます。OSは、頼み事をするための共通で安全な方法を提供します。"
+     },
+     {
+      "sp": 0,
+      "en": "How does a program ask the OS for something?",
+      "jp": "プログラムはOSにどうやって頼むのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "With a system call. For example, a program says, please open this file or please send this data. The OS checks the request, does the work, and returns the result.",
+      "jp": "システムコールを使います。たとえば、このファイルを開いてください、このデータを送ってください、と頼みます。OSは要求を確認し、作業を行い、結果を返します。"
+     },
+     {
+      "sp": 0,
+      "en": "Is the kernel the same as the OS?",
+      "jp": "カーネルはOSと同じものですか？"
+     },
+     {
+      "sp": 1,
+      "en": "The kernel is the core part of the OS. It always runs and manages the main resources. Around it there are tools, libraries and the user interface. People often say OS for the whole package.",
+      "jp": "カーネルはOSの中心部分で、常に動いて主要な資源を管理します。その周りに、ツール、ライブラリ、ユーザーインターフェースがあります。人々はよく、全体をまとめてOSと呼びます。"
+     },
+     {
+      "sp": 0,
+      "en": "And what are drivers?",
+      "jp": "ドライバーとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A driver is code that knows how to talk to one kind of device, like a keyboard or a network card. It gives the kernel a standard way to use many different devices. The chip lecture showed what is under them.",
+      "jp": "ドライバーは、キーボードやネットワークカードのような特定の機器と話す方法を知っているコードです。カーネルが多様な機器を同じ方法で使えるようにします。その下に何があるかは、チップの講義で見ました。"
+     },
+     {
+      "sp": 0,
+      "en": "So the OS is like a manager of a big shared building?",
+      "jp": "では、OSは大きな共用ビルの管理人のようなものですか？"
+     },
+     {
+      "sp": 1,
+      "en": "That's a good picture. It hands out rooms, keeps the doors locked, and makes sure the electricity works. In the Linux lecture we looked at one real example.",
+      "jp": "良いたとえです。部屋を割り当て、ドアに鍵をかけ、電気が通るようにします。Linuxの講義で、一つの実例を見ました。"
+     }
+    ]
+   },
+   {
+    "t": "第2講：プロセス・スレッド・スケジューリング",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, what is a process?",
+      "jp": "ケン、プロセスとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A process is a running program. It has its own memory, its own open files and its own settings. The program on disk is just a recipe, and the process is the cooking in progress.",
+      "jp": "プロセスは、実行中のプログラムです。自分専用のメモリ、開いているファイル、設定を持ちます。ディスク上のプログラムは単なるレシピで、プロセスは進行中の調理です。"
+     },
+     {
+      "sp": 0,
+      "en": "Then what is a thread?",
+      "jp": "では、スレッドは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A thread is a line of execution inside a process. Threads in the same process share its memory, so they can work together quickly. But that sharing also makes bugs easier, such as two threads changing the same data at once.",
+      "jp": "スレッドは、プロセスの中の実行の流れです。同じプロセスのスレッドはメモリを共有するので、素早く協力できます。ただ、その共有のせいで、二つのスレッドが同時に同じデータを変えるようなバグも起きやすくなります。"
+     },
+     {
+      "sp": 0,
+      "en": "My computer has only a few cores, but runs hundreds of processes. How?",
+      "jp": "私のコンピューターはコアが数個なのに、何百ものプロセスが動いています。どうやってですか？"
+     },
+     {
+      "sp": 1,
+      "en": "The scheduler switches quickly. It gives each process a short time slice on a core, then moves to another. It happens so fast that everything looks like it runs at the same time.",
+      "jp": "スケジューラーが素早く切り替えます。各プロセスにコア上の短い時間枠を与え、次に移ります。とても速いので、全部が同時に動いているように見えます。"
+     },
+     {
+      "sp": 0,
+      "en": "What happens during a switch?",
+      "jp": "切り替えのとき、何が起きますか？"
+     },
+     {
+      "sp": 1,
+      "en": "The OS saves the current state, such as registers and the position in the code, and loads the state of the next one. This is a context switch. It costs a little time, so too many switches slow things down.",
+      "jp": "OSは、レジスタやコードの位置などの現在の状態を保存し、次の状態を読み込みます。これがコンテキストスイッチです。少し時間がかかるので、切り替えが多すぎると遅くなります。"
+     },
+     {
+      "sp": 0,
+      "en": "What is a deadlock?",
+      "jp": "デッドロックとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "It is when two tasks each hold something the other needs, and both wait forever. Imagine two people each holding one chopstick and refusing to let go. Good design uses a fixed order for taking locks to avoid it.",
+      "jp": "二つの作業が、それぞれ相手の必要なものを持ったまま、永遠に待ち続ける状態です。二人がそれぞれ箸を一本ずつ持って、離さないところを想像してください。良い設計では、ロックを取る順番を固定して防ぎます。"
+     },
+     {
+      "sp": 0,
+      "en": "So I should be careful when I use threads?",
+      "jp": "では、スレッドを使うときは注意が必要ですね？"
+     },
+     {
+      "sp": 1,
+      "en": "Yes. Share as little as possible, and protect what you do share. Many modern designs prefer passing messages over sharing memory for exactly that reason.",
+      "jp": "はい。共有はできるだけ少なくし、共有するものは守ってください。まさにその理由で、現代の設計の多くは、メモリ共有よりメッセージのやり取りを好みます。"
+     }
+    ]
+   },
+   {
+    "t": "第3講：メモリ・仮想メモリ・ページング",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, how does a program use memory?",
+      "jp": "ケン、プログラムはメモリをどう使いますか？"
+     },
+     {
+      "sp": 1,
+      "en": "It asks the OS for memory and stores data there: variables, lists, images, and the program's own code. But the program never sees the real hardware addresses.",
+      "jp": "OSにメモリを頼み、そこに変数、リスト、画像、プログラム自身のコードなどのデータを置きます。ただし、プログラムは本物のハードウェアの住所を見ることはありません。"
+     },
+     {
+      "sp": 0,
+      "en": "What does it see, then?",
+      "jp": "では、何を見ているのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "It sees virtual memory: a private, neat address space that looks like it belongs only to that program. The OS and the hardware translate each virtual address into a real location.",
+      "jp": "仮想メモリを見ています。そのプログラムだけのものに見える、専用の整った住所空間です。OSとハードウェアが、仮想アドレスを実際の場所へ変換します。"
+     },
+     {
+      "sp": 0,
+      "en": "How does the translation work?",
+      "jp": "変換はどういう仕組みですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Memory is cut into equal pieces called pages, often a few kilobytes each. A page table records which virtual page maps to which real frame, and a small cache in the processor makes the lookup fast.",
+      "jp": "メモリは、ページと呼ばれる同じ大きさの小片、たいてい数キロバイトに分けられます。ページテーブルが、どの仮想ページがどの実際のフレームに対応するかを記録し、プロセッサ内の小さなキャッシュが検索を速くします。"
+     },
+     {
+      "sp": 0,
+      "en": "What if there is not enough real memory?",
+      "jp": "実際のメモリが足りなければどうなりますか？"
+     },
+     {
+      "sp": 1,
+      "en": "The OS can move rarely used pages to disk, which is called swapping or paging out, and bring them back when needed. It works, but disks are far slower than memory, so heavy swapping makes a computer feel frozen.",
+      "jp": "あまり使わないページをディスクへ移し、必要になったら戻せます。これをスワップやページアウトと呼びます。動きはしますが、ディスクはメモリよりずっと遅いので、スワップが多いとコンピューターが固まったように感じます。"
+     },
+     {
+      "sp": 0,
+      "en": "Why do programs crash, then?",
+      "jp": "では、プログラムはなぜクラッシュするのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "One classic reason is touching memory that you don't own, such as using a pointer that points nowhere. The hardware raises a fault, and the OS stops that process, which is a segmentation fault. The crash protects everyone else.",
+      "jp": "典型的な理由の一つは、自分のものではないメモリに触ることです。どこも指していないポインターを使う場合などです。ハードウェアがフォルトを出し、OSがそのプロセスを止めます。これがセグメンテーション違反です。このクラッシュは、他の全員を守っています。"
+     },
+     {
+      "sp": 0,
+      "en": "And memory bugs can be security problems too?",
+      "jp": "メモリのバグは、セキュリティ上の問題にもなりますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Very often. Writing past the end of a buffer can let an attacker change what the program does. That's why the safe design lecture stresses memory-safe languages and input checks. The OS adds defenses, such as marking data pages as not executable.",
+      "jp": "とてもよくあります。バッファーの終わりを越えて書き込むと、攻撃者がプログラムの動きを変えられることがあります。だから安全な設計の講義では、メモリ安全な言語や入力チェックを重視します。OSも、データのページを実行不可にするなどの防御を加えます。"
+     }
+    ]
+   },
+   {
+    "t": "第4講：ファイルとストレージ",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, what is a file system?",
+      "jp": "ケン、ファイルシステムとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "It is how the OS organizes data on a disk. A disk is just a long row of blocks, and the file system gives names, folders, sizes and locations to it, so you can find things.",
+      "jp": "OSがディスク上のデータを整理する方法です。ディスクは、ただ長く並んだブロックの列で、ファイルシステムが名前、フォルダー、大きさ、場所を与えるので、ものを探せます。"
+     },
+     {
+      "sp": 0,
+      "en": "How do permissions work?",
+      "jp": "権限はどう働きますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Each file says who can read, write or run it: the owner, a group, or everyone else. The OS checks this on every access. Systems like Active Directory build on the same idea for whole organizations, as we saw in that lecture.",
+      "jp": "各ファイルが、所有者、グループ、その他の全員のうち、誰が読み、書き、実行できるかを示します。OSはアクセスのたびに確認します。Active Directoryのようなシステムは、同じ考え方を組織全体に広げたもので、その講義で見ました。"
+     },
+     {
+      "sp": 0,
+      "en": "What happens if the power fails while saving a file?",
+      "jp": "ファイルの保存中に電源が切れたらどうなりますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Without care, the file can be half written and the file system's own records can become inconsistent. That is a corrupted state, which is a serious problem.",
+      "jp": "対策がないと、ファイルが途中まで書かれた状態になり、ファイルシステム自身の記録も食い違うことがあります。それは破損した状態で、深刻な問題です。"
+     },
+     {
+      "sp": 0,
+      "en": "How do modern systems avoid that?",
+      "jp": "現代のシステムはどう避けていますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Many use journaling. Before changing the real structures, the system writes a short note of the planned change in a log, the journal. After a crash, it reads the journal and either finishes or cancels each change, so the structure stays consistent.",
+      "jp": "多くはジャーナリングを使います。実際の構造を変える前に、予定する変更を短いメモとしてログ、つまりジャーナルに書きます。クラッシュの後でジャーナルを読み、各変更を完了するか取り消すので、構造が整合したままになります。"
+     },
+     {
+      "sp": 0,
+      "en": "Why is reading from disk sometimes so fast?",
+      "jp": "ディスクからの読み込みが、とても速いことがあるのはなぜですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Because of caching. The OS keeps recently used data in spare memory. The next read comes from memory, not the disk. Writes are often held briefly and written later in batches, which improves speed.",
+      "jp": "キャッシュのおかげです。OSは最近使ったデータを空いているメモリに置きます。次の読み込みはディスクではなくメモリから行われます。書き込みも少しためておき、後でまとめて書くことが多く、速度が上がります。"
+     },
+     {
+      "sp": 0,
+      "en": "Then data may not be on disk even after I save?",
+      "jp": "では、保存してもデータがディスクにまだない場合があるのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Yes, which is why there is a flush or sync operation that forces data to disk. For important data, apps use it, and backups still matter. Encryption of the disk, from the crypto lecture, protects it if a device is lost.",
+      "jp": "はい。だから、データを強制的にディスクへ書く、フラッシュや同期の操作があります。重要なデータではアプリがそれを使い、それでもバックアップは大切です。暗号の講義で学んだディスク暗号化は、端末をなくしたときに中身を守ります。"
+     }
+    ]
+   },
+   {
+    "t": "第5講：仮想化・コンテナ",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, what is a virtual machine?",
+      "jp": "ケン、仮想マシンとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "It is a software-made computer that runs inside a real one. It has its own virtual processor, memory, disk and network, and it runs its own full operating system, which thinks it has real hardware.",
+      "jp": "本物のコンピューターの中で動く、ソフトウェアで作ったコンピューターです。専用の仮想プロセッサ、メモリ、ディスク、ネットワークを持ち、自分専用の完全なOSを動かしますが、そのOSは本物のハードウェアだと思っています。"
+     },
+     {
+      "sp": 0,
+      "en": "Who makes this possible?",
+      "jp": "それを可能にしているのは誰ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A hypervisor. It creates the virtual machines, shares the real resources among them, and keeps them separated. Modern processors have special features that make this fast, as touched on in the chip lecture.",
+      "jp": "ハイパーバイザーです。仮想マシンを作り、本物の資源を分け合わせ、互いを隔離します。現代のプロセッサには、これを高速にする特別な機能があり、チップの講義で少し触れました。"
+     },
+     {
+      "sp": 0,
+      "en": "And how is a container different?",
+      "jp": "では、コンテナは何が違いますか？"
+     },
+     {
+      "sp": 1,
+      "en": "A container does not run its own OS. Containers share the host's kernel, but each sees only its own view of the system. So they start in seconds and use little memory, but the isolation is thinner than a VM's.",
+      "jp": "コンテナは自分専用のOSを動かしません。コンテナ同士がホストのカーネルを共有しながら、それぞれ自分用の見え方だけを見ます。そのため数秒で起動し、メモリも少なく済みますが、隔離はVMより薄くなります。"
+     },
+     {
+      "sp": 0,
+      "en": "How does the kernel give each container its own view?",
+      "jp": "カーネルは、各コンテナに専用の見え方をどう与えるのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "With namespaces. A namespace gives a process its own version of something, such as the process list, the network, the file tree or host name. Inside, the container thinks it is alone on the machine.",
+      "jp": "名前空間を使います。名前空間は、プロセス一覧、ネットワーク、ファイルの木、ホスト名などについて、プロセスに専用の版を与えます。中から見ると、コンテナは自分がマシンを独り占めしていると思っています。"
+     },
+     {
+      "sp": 0,
+      "en": "And what limits how much a container can use?",
+      "jp": "コンテナが使える量は、何で制限されますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Control groups, or cgroups. They set limits and keep accounts for processor time, memory and other resources, so one noisy container cannot starve the others. Namespaces control what you can see, and cgroups control how much you can use.",
+      "jp": "コントロールグループ、つまりcgroupです。プロセッサ時間やメモリなどに上限を設けて使用量を記録するので、騒がしいコンテナ一つが他を飢えさせることはありません。名前空間は何が見えるかを、cgroupはどれだけ使えるかを制御します。"
+     },
+     {
+      "sp": 0,
+      "en": "So which is safer, a VM or a container?",
+      "jp": "では、VMとコンテナのどちらが安全ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A VM usually has a stronger boundary, because attackers must break through the hypervisor. A container escape means breaking the shared kernel. So for untrusted code, VMs or extra sandboxing are preferred. See the Docker lecture for how images and containers are built, and the Kubernetes lecture for how many containers are managed across machines.",
+      "jp": "VMのほうが、通常は境界が強いです。攻撃者はハイパーバイザーを突破しなければならないからです。コンテナの脱出は、共有カーネルを破ることになります。だから信頼できないコードには、VMや追加のサンドボックスが好まれます。イメージとコンテナの作り方は、Dockerの講義を、多くのマシンでコンテナを管理する方法はKubernetesの講義を見てください。"
+     }
+    ]
+   },
+   {
+    "t": "第6講：OSのセキュリティ境界",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, how does the OS protect itself from programs?",
+      "jp": "ケン、OSはプログラムから自分をどう守るのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "With privilege levels built into the processor. The kernel runs in a privileged mode that can use every instruction and all memory. Normal programs run in a restricted mode, called user mode, and cannot touch hardware directly.",
+      "jp": "プロセッサに組み込まれた特権レベルで守ります。カーネルは、全ての命令と全てのメモリを使える特権モードで動きます。通常のプログラムは、ユーザーモードという制限されたモードで動き、ハードウェアに直接触れません。"
+     },
+     {
+      "sp": 0,
+      "en": "So how does a user program get anything done?",
+      "jp": "では、ユーザープログラムはどうやって仕事をするのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Through system calls. They are the controlled doors into the kernel. The processor switches to privileged mode, the kernel checks who is asking and what they are allowed to do, and then it acts or refuses.",
+      "jp": "システムコールを通します。それはカーネルへの管理された扉です。プロセッサが特権モードに切り替わり、カーネルが、誰が頼んでいて何を許されているかを確認してから、実行するか断ります。"
+     },
+     {
+      "sp": 0,
+      "en": "Why not run everything as the administrator, then?",
+      "jp": "それなら、全部を管理者で動かしてはどうですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Because of least privilege. If a program with full power is attacked, the attacker gets full power too. A program with a small set of rights can do only a small amount of harm. This is a core idea of the safe design lecture.",
+      "jp": "最小権限の原則があるからです。全権限を持つプログラムが攻撃されると、攻撃者も全権限を得ます。権限が少ないプログラムなら、被害も小さく済みます。これは安全な設計の講義の中心的な考え方です。"
+     },
+     {
+      "sp": 0,
+      "en": "What is a sandbox?",
+      "jp": "サンドボックスとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A sandbox is a tightly limited environment for running code you don't fully trust. The OS removes access to most files, devices and system calls, and allows only what the task needs. Web browsers use sandboxes for each tab.",
+      "jp": "完全には信頼できないコードを動かすための、厳しく制限された環境です。OSは、ほとんどのファイル、機器、システムコールへのアクセスを外し、その作業に必要なものだけを許します。ブラウザーはタブごとにサンドボックスを使います。"
+     },
+     {
+      "sp": 0,
+      "en": "How do mobile operating systems isolate apps?",
+      "jp": "モバイルOSは、アプリをどう隔離しますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Each app gets its own identity and its own private storage area, and runs in a sandbox. To use the camera, location or contacts, it must declare the need and the user must allow it. Apps are also usually signed, so the system can check who made them and whether they were changed.",
+      "jp": "各アプリは、専用の識別子と専用の保存領域を持ち、サンドボックスの中で動きます。カメラ、位置情報、連絡先を使うには、必要性を申告し、ユーザーが許可しなければなりません。アプリは通常、署名もされていて、誰が作り、改変されていないかをシステムが確認できます。"
+     },
+     {
+      "sp": 0,
+      "en": "Can an attacker still break out of these boundaries?",
+      "jp": "それでも、攻撃者はこうした境界を破れますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Sometimes, when there is a bug in the kernel or a driver, because that code runs with full power. That's why defenders use layers: sandboxes, least privilege and prompt updates, plus monitoring, as in the security operations lecture.",
+      "jp": "カーネルやドライバーにバグがあると、破られることがあります。そのコードは全権限で動くからです。だから防御側は、サンドボックス、最小権限、素早い更新に加え、セキュリティ運用の講義のような監視も含めた、何層もの守りを使います。"
+     }
+    ]
+   }
+  ]
+ }
+]

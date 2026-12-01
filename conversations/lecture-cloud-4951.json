@@ -1,0 +1,406 @@
+[
+ {
+  "id": "lecture-cloud",
+  "ic": "☁️",
+  "n": "クラウド設計とコスト講義：責任共有・可用性・FinOps（やさしい→難しい）",
+  "hint": "Lecture style on cloud architecture and cost: Ken teaches Mia the shared responsibility model, regions and availability zones, building blocks, identity and landing zones, FinOps, and disaster recovery and lock-in trade-offs, linking to the networking, Kubernetes, authentication, security operations, DevOps, observability, crypto and SQL lectures",
+  "level": 4,
+  "keywords": [
+   "script",
+   "lecture",
+   "coding"
+  ],
+  "d": [
+   {
+    "t": "第1講：クラウドとは何か、責任共有モデル",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, what is the cloud? Is it just someone else's computer?",
+      "jp": "ケン、クラウドとは何ですか？ただの、他人のコンピューターですか？"
+     },
+     {
+      "sp": 1,
+      "en": "In a way, yes. A cloud provider owns huge data centers, and you rent computing power, storage, and networks over the internet. You pay only for what you use, and you can get them in minutes through software.",
+      "jp": "ある意味では、そうです。クラウド事業者が巨大なデータセンターを持ち、あなたは計算能力、保管場所、ネットワークをインターネット経由で借ります。使った分だけ払い、数分でソフトウェアから手に入れられます。"
+     },
+     {
+      "sp": 0,
+      "en": "Why do companies like that?",
+      "jp": "なぜ企業は、それを好むのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Buying servers takes weeks and a lot of money upfront. In the cloud you can start small, grow when users arrive, and shrink when they leave. That flexibility is the main value.",
+      "jp": "サーバーを買うには、数週間と多額の先行投資が必要です。クラウドなら、小さく始め、利用者が増えたら広げ、減ったら縮められます。この柔軟さが、一番の価値です。"
+     },
+     {
+      "sp": 0,
+      "en": "So the provider handles everything?",
+      "jp": "では、事業者がすべてを面倒見てくれるのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "No, and this is the key idea. It is called the shared responsibility model. The provider secures the building, the hardware, and the base software. You secure what you put on top, like your data, your settings, and who can get in.",
+      "jp": "いいえ。そしてここが重要です。これは責任共有モデルと呼ばれます。事業者は、建物、ハードウェア、基盤のソフトウェアを守ります。あなたは、その上に置くもの、つまりデータ、設定、誰が入れるかを守ります。"
+     },
+     {
+      "sp": 0,
+      "en": "Can you give an example?",
+      "jp": "例を挙げてもらえますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Think of renting an apartment. The landlord maintains the building and the front door lock. But if you leave your own door open, that is your problem. Many cloud leaks happen because someone left a storage bucket open to everyone.",
+      "jp": "賃貸マンションを考えてください。大家さんは、建物と玄関の鍵を管理します。でも自分の部屋のドアを開けっぱなしにしたら、それはあなたの問題です。クラウドの情報漏えいの多くは、誰かが保管場所を、全員に公開したままにしたことが原因です。"
+     },
+     {
+      "sp": 0,
+      "en": "Does the split always stay the same?",
+      "jp": "その分担は、いつも同じですか？"
+     },
+     {
+      "sp": 1,
+      "en": "It moves with the service type. With a virtual machine, you manage the operating system and its updates. With a managed database, the provider patches it, but you still control access and the data. The more managed the service, the less you carry.",
+      "jp": "サービスの種類で変わります。仮想マシンなら、オペレーティングシステムとその更新は、あなたの担当です。マネージドのデータベースなら、更新は事業者が行いますが、アクセス管理とデータは、あなたの責任です。管理を任せるほど、あなたの負担は減ります。"
+     },
+     {
+      "sp": 0,
+      "en": "How do I know what is mine?",
+      "jp": "何が自分の担当か、どうすれば分かりますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Read the provider's documentation for each service, because it states the split. A good habit is to ask three questions: who patches it, who controls access, and who backs up the data? The networking lecture covers the network side of this in more detail.",
+      "jp": "サービスごとに事業者の文書を読んでください。分担が書かれています。良い習慣は、三つの質問をすることです。誰が更新するのか、誰がアクセスを管理するのか、誰がデータをバックアップするのか。ネットワーク側については、ネットワークの講義で、さらに詳しく扱っています。"
+     }
+    ]
+   },
+   {
+    "t": "第2講：リージョン、アベイラビリティゾーン、障害前提の設計",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, where does the cloud actually live? You said data centers.",
+      "jp": "ケン、クラウドは実際にはどこにあるのですか？データセンターとおっしゃいましたね。"
+     },
+     {
+      "sp": 1,
+      "en": "Providers group them by geography. A region is a part of the world, like a city area, with several separate data centers. Inside a region, each isolated group of data centers is called an availability zone.",
+      "jp": "事業者は、地理的に分けています。リージョンは、都市圏のような地域で、複数の独立したデータセンターがあります。リージョンの中で、隔離されたデータセンターの集まりを、アベイラビリティゾーンと呼びます。"
+     },
+     {
+      "sp": 0,
+      "en": "Why are zones separate?",
+      "jp": "なぜゾーンは、分かれているのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "So one problem, like a power cut or a flood, does not hit them all. Zones have their own power and cooling, but they are connected by fast links. If you run your app in two zones, losing one does not stop you.",
+      "jp": "停電や洪水のような一つの問題が、すべてに及ばないようにするためです。ゾーンは、それぞれ電源と冷却を持ちますが、高速な回線でつながっています。アプリを二つのゾーンで動かせば、一つが落ちても、止まりません。"
+     },
+     {
+      "sp": 0,
+      "en": "Do things really break that often?",
+      "jp": "本当に、そんなに頻繁に壊れるのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "At large scale, yes, something is always failing: a disk, a server, a network cable. So the cloud mindset is to design for failure. You assume parts will break, and you build so the whole keeps working.",
+      "jp": "大規模になると、はい、常にどこかが壊れています。ディスク、サーバー、ネットワークケーブルなどです。ですから、クラウドの考え方は、障害を前提に設計することです。部品は壊れるものと考え、全体が動き続けるように作ります。"
+     },
+     {
+      "sp": 0,
+      "en": "What does that look like in practice?",
+      "jp": "実際には、どういう形になりますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Run at least two copies of each part in different zones, and put a load balancer in front. A load balancer is a traffic director that sends users only to healthy copies. Also avoid keeping important data only on one server's local disk.",
+      "jp": "各部品を、少なくとも二つ、別々のゾーンで動かし、その前にロードバランサーを置きます。ロードバランサーは、利用者を正常なコピーにだけ送る、交通整理役です。また、重要なデータを、一台のサーバーのローカルディスクだけに置くのは避けます。"
+     },
+     {
+      "sp": 0,
+      "en": "Should I use several regions too?",
+      "jp": "複数のリージョンも使うべきですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Only if you need it. A second region protects against a whole-region outage and keeps data closer to far-away users, but it adds cost and complexity, especially for data copies. Many systems are fine with several zones in one region.",
+      "jp": "必要な場合だけです。二つ目のリージョンは、リージョン全体の障害に備え、遠い利用者にデータを近づけますが、費用と複雑さが増します。特にデータの複製が大変です。多くのシステムは、一つのリージョンの複数ゾーンで十分です。"
+     },
+     {
+      "sp": 0,
+      "en": "How do I know my design survives a failure?",
+      "jp": "設計が障害に耐えられると、どう確かめますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Test it on purpose. Turn off one copy, or one zone, in a safe test and watch what happens. The observability lecture shows how to see the effect, and surprises found in a test are much cheaper than surprises at midnight.",
+      "jp": "わざと試します。安全な試験環境で、コピーを一つ、またはゾーンを一つ止めて、何が起きるか見ます。その影響の見方は、オブザーバビリティの講義で扱いました。試験で見つかる驚きは、真夜中の驚きよりずっと安く済みます。"
+     }
+    ]
+   },
+   {
+    "t": "第3講：基本部品とサーバーレス・コンテナ・仮想マシン",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, what are the basic building blocks in the cloud?",
+      "jp": "ケン、クラウドの基本部品には、何がありますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Three groups cover most things: compute, storage, and network. Compute runs your code, storage keeps your data, and the network connects everything and controls who can talk to whom.",
+      "jp": "大半は、三つの分類でまとまります。計算、保管、ネットワークです。計算はコードを動かし、保管はデータを保ち、ネットワークはすべてをつなぎ、誰が誰と話せるかを制御します。"
+     },
+     {
+      "sp": 0,
+      "en": "Storage has types, right?",
+      "jp": "保管には、種類がありますよね？"
+     },
+     {
+      "sp": 1,
+      "en": "Yes, three main kinds. Object storage keeps files as objects, cheap and huge, good for images and backups. Block storage is like a disk attached to a server. File storage is a shared folder many servers can use together.",
+      "jp": "はい、主に三種類です。オブジェクトストレージは、ファイルをオブジェクトとして保管し、安くて巨大で、画像やバックアップに向きます。ブロックストレージは、サーバーにつなぐディスクのようなものです。ファイルストレージは、多くのサーバーが一緒に使える共有フォルダです。"
+     },
+     {
+      "sp": 0,
+      "en": "And for running code, there are many options.",
+      "jp": "コードを動かすには、選択肢がたくさんありますね。"
+     },
+     {
+      "sp": 1,
+      "en": "Right. A virtual machine is a software-made computer with its own operating system. You get the most control, but you also patch and manage it. It is a good fit for old software that expects a whole machine.",
+      "jp": "そうです。仮想マシンは、ソフトウェアで作った、独自のオペレーティングシステムを持つコンピューターです。最も自由に操作できますが、更新や管理も自分で行います。丸ごと一台のマシンを前提にした古いソフトに向いています。"
+     },
+     {
+      "sp": 0,
+      "en": "Then what is a container?",
+      "jp": "では、コンテナとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A container packages your app with the libraries it needs, and shares the host's operating system. It starts fast and runs the same on any machine. When you have many containers, an orchestrator like Kubernetes keeps them running, as explained in the Kubernetes lecture.",
+      "jp": "コンテナは、アプリと必要なライブラリを一つにまとめ、ホストのオペレーティングシステムを共有します。起動が速く、どの機械でも同じように動きます。コンテナが多くなったら、Kubernetesのような管理役が動かし続けます。これはKubernetesの講義で説明しました。"
+     },
+     {
+      "sp": 0,
+      "en": "And serverless?",
+      "jp": "サーバーレスは、どうですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Serverless means you give the provider a small function or app, and it runs it only when needed. You do not manage servers, and you pay per use, which can be zero when idle. The trade-off is limits on run time and less control over the environment.",
+      "jp": "サーバーレスは、小さな関数やアプリを事業者に渡すと、必要なときだけ動かしてくれる方式です。サーバーは管理せず、使った分だけ払い、使わないときは、ゼロにもなります。引き換えに、実行時間などに制限があり、環境の自由度は下がります。"
+     },
+     {
+      "sp": 0,
+      "en": "So how do I choose?",
+      "jp": "では、どう選べばよいですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Start from the least management that fits. Use serverless for event-driven or spiky work, containers for most regular services, and virtual machines when you need full control. Also remember the network: put private parts in private subnets, as the networking lecture explained.",
+      "jp": "合う範囲で、管理が最も少ないものから考えます。イベントで動く処理や波のある負荷にはサーバーレス、普通のサービスの多くにはコンテナ、完全な制御が必要なら仮想マシンです。ネットワークも忘れずに。非公開の部品は、ネットワークの講義で説明したとおり、プライベートなサブネットに置きます。"
+     }
+    ]
+   },
+   {
+    "t": "第4講：ID、最小権限、ランディングゾーンとアカウント構成",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, in the cloud, everything is controlled by software. Who decides who can do what?",
+      "jp": "ケン、クラウドでは、すべてがソフトウェアで操作されますよね。誰が何をできるかは、誰が決めるのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "That is identity and access management. Every person, and every program, is an identity. You attach permissions to them, such as who can read this storage or who can start that server.",
+      "jp": "それが、IDとアクセスの管理です。人も、プログラムも、すべてがIDです。そこに権限を付けます。たとえば、この保管場所を誰が読めるか、あのサーバーを誰が起動できるか、といったものです。"
+     },
+     {
+      "sp": 0,
+      "en": "What is the main rule?",
+      "jp": "一番の原則は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Least privilege. Give each identity only the permissions it needs for its job, and nothing more. If an account is stolen, the damage stays small. Broad all-access permissions are convenient today and dangerous later.",
+      "jp": "最小権限です。各IDには、その仕事に必要な権限だけを与え、それ以上は与えません。アカウントが盗まれても、被害が小さく済みます。何でもできる広い権限は、今日は便利でも、後で危険になります。"
+     },
+     {
+      "sp": 0,
+      "en": "What about the special top account?",
+      "jp": "特別な最上位のアカウントは、どうですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Every cloud account starts with a root account that can do everything, including closing the account. Protect it with strong multi-factor sign-in, lock the credentials away, and do not use it for daily work. The authentication lecture explains multi-factor sign-in in detail.",
+      "jp": "クラウドのアカウントには、最初に、あらゆることができるルートアカウントがあります。アカウントの解約もできます。強力な多要素のサインインで守り、認証情報はしまい込み、日常の作業には使いません。多要素サインインは、認証の講義で詳しく説明しました。"
+     },
+     {
+      "sp": 0,
+      "en": "How do programs sign in?",
+      "jp": "プログラムは、どうやってサインインしますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Prefer short-lived temporary credentials given to a role over long-lived passwords or keys written in code. A role is a set of permissions that a program or person takes on for a short time. Keys in code often leak through shared repositories.",
+      "jp": "コードに書いた長期のパスワードや鍵より、役割に渡される短命の一時的な認証情報を選びます。役割とは、プログラムや人が、短時間だけ引き受ける権限のまとまりです。コードの中の鍵は、共有リポジトリから漏れることがよくあります。"
+     },
+     {
+      "sp": 0,
+      "en": "You mentioned account structure earlier. What is that?",
+      "jp": "先ほど、アカウント構成とおっしゃいましたね。それは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A landing zone is a prepared, safe starting layout for your cloud. Instead of one big account for everything, you use many accounts, such as one for production, one for testing, and one for shared security tools. Accounts are strong walls, so a mistake in testing cannot touch production.",
+      "jp": "ランディングゾーンは、クラウドを使い始めるための、準備された安全な土台です。すべてを一つの大きなアカウントに入れず、本番用、試験用、共通のセキュリティ道具用などに、アカウントを分けます。アカウントは強い壁なので、試験での失敗が、本番に届きません。"
+     },
+     {
+      "sp": 0,
+      "en": "How do you keep all those accounts consistent?",
+      "jp": "たくさんのアカウントを、どう一貫させるのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Set guardrails at the top, such as rules that forbid public storage or unapproved regions, and send all activity records to one central, protected place. Build it as code so it is repeatable, as in the DevOps lecture. Then the security operations lecture's monitoring can watch every account from one view.",
+      "jp": "上位に、ガードレールを設けます。たとえば、公開の保管場所や、承認されていない地域を禁止するルールです。そして、すべての操作の記録を、守られた一か所に集めます。DevOpsの講義のように、コードで作って繰り返せるようにします。そうすれば、セキュリティ運用の講義で扱った監視が、すべてのアカウントを一つの画面から見られます。"
+     }
+    ]
+   },
+   {
+    "t": "第5講：コスト：料金モデル、コミットメント、タグ、FinOps",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, why do cloud bills surprise people so often?",
+      "jp": "ケン、なぜクラウドの請求は、こんなに人を驚かせるのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Because spending is no longer one purchase approved once. Every engineer can create resources with a click, and each one keeps costing money until it is removed. Small forgotten things add up quietly.",
+      "jp": "支出が、一度承認すれば終わる購入ではなくなったからです。技術者は誰でも、クリック一つで資源を作れて、消すまで費用がかかり続けます。忘れられた小さなものが、静かに積み上がります。"
+     },
+     {
+      "sp": 0,
+      "en": "How is cloud usually priced?",
+      "jp": "クラウドは、普通どのように課金されますか？"
+     },
+     {
+      "sp": 1,
+      "en": "The basic model is on demand: pay by the second or hour for what you run, plus for storage kept and data sent out of the cloud. It is flexible but has the highest unit price. Data leaving the provider is often a surprise cost, so check it early.",
+      "jp": "基本は、オンデマンドです。動かした分を、秒や時間単位で払い、さらに、保管量と、クラウドの外へ出すデータにも払います。柔軟ですが、単価は最も高めです。事業者の外へ出るデータは、思わぬ費用になりやすいので、早めに確認してください。"
+     },
+     {
+      "sp": 0,
+      "en": "How can I pay less?",
+      "jp": "どうすれば、安くできますか？"
+     },
+     {
+      "sp": 1,
+      "en": "If you know you will use a steady amount, you can make a commitment: promise to use a certain level for one or three years in exchange for a discount. For work that can be interrupted, like batch jobs, spare capacity is sold at a big discount, but it can be taken back at short notice.",
+      "jp": "一定量を使い続けると分かっているなら、コミットメントができます。一年や三年、ある水準を使うと約束する代わりに、割引を受けます。中断してよい作業、たとえばバッチ処理には、余っている計算能力が大幅な割引で売られますが、短い予告で取り上げられることがあります。"
+     },
+     {
+      "sp": 0,
+      "en": "Is committing risky?",
+      "jp": "約束するのは、危険ではないですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Yes, if you over-commit you pay for what you do not use. So commit only to your stable baseline, not your peak, and review it regularly. First remove waste: stop idle machines, delete unused disks, and choose a size that matches real use.",
+      "jp": "危険です。約束しすぎると、使わない分まで払います。ですから、ピークではなく、安定した基礎の量だけを約束し、定期的に見直します。まず、無駄を消してください。遊んでいる機械を止め、使わないディスクを消し、実際の使用に合う大きさを選びます。"
+     },
+     {
+      "sp": 0,
+      "en": "But how do I know who spends what?",
+      "jp": "でも、誰がいくら使っているか、どう分かりますか？"
+     },
+     {
+      "sp": 1,
+      "en": "With tags. A tag is a label like team, project, or environment, attached to every resource. Then the bill can be split by owner. Tags only work if they are required and checked automatically, which fits well with the DevOps lecture's idea of policy as code.",
+      "jp": "タグを使います。タグは、チーム、プロジェクト、環境といった、すべての資源に付けるラベルです。これで請求を、持ち主ごとに分けられます。タグは、必須にして自動で検査しないと、機能しません。DevOpsの講義の、方針をコードにするという考えと、よく合います。"
+     },
+     {
+      "sp": 0,
+      "en": "So is cost control a one-time cleanup?",
+      "jp": "では、費用管理は、一度の掃除で済むのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "No, it is a habit called FinOps, short for financial operations. Engineers, finance, and business people look at the same cost data regularly, set budgets and alerts, and talk about cost per customer or per request. The observability lecture's metrics help, because cost belongs next to performance.",
+      "jp": "いいえ、習慣です。これをFinOps、つまり財務運用と呼びます。技術者、財務、事業の担当者が、同じ費用データを定期的に見て、予算とアラートを決め、顧客一人あたりや、一回の要求あたりの費用を話し合います。オブザーバビリティの講義の指標が役立ちます。費用は、性能の隣に置くべきものだからです。"
+     }
+    ]
+   },
+   {
+    "t": "第6講：回復力と出口戦略：バックアップ、災害復旧、マルチクラウド",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, if I already run in several zones, do I still need backups?",
+      "jp": "ケン、すでに複数のゾーンで動かしているなら、バックアップはまだ必要ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Yes. Several zones protect against hardware failure, but not against human mistakes, bad software, or attacks. If someone deletes data, or ransomware encrypts it, every zone's copy changes too. A backup is an older, separate copy you can go back to.",
+      "jp": "必要です。複数ゾーンは、ハードウェアの故障には強いですが、人為的な間違い、不具合のあるソフト、攻撃には効きません。誰かがデータを消したり、身代金型の攻撃で暗号化されたりすると、すべてのゾーンの複製も同じように変わります。バックアップは、戻れる、古くて独立した複製です。"
+     },
+     {
+      "sp": 0,
+      "en": "How do I decide how good the backup must be?",
+      "jp": "バックアップの水準は、どう決めますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Use two numbers. The recovery point objective, or RPO, is how much recent data you can afford to lose, measured in time. The recovery time objective, or RTO, is how long you can afford to be down. Business owners should choose them, because tighter numbers cost much more.",
+      "jp": "二つの数字を使います。復旧時点目標、RPOは、直近のデータを、どれだけ失ってよいかを、時間で表したものです。復旧時間目標、RTOは、どれだけの時間、止まってよいかです。厳しい数字ほど費用が大きく増えるので、事業の責任者が決めるべきです。"
+     },
+     {
+      "sp": 0,
+      "en": "What options exist for disaster recovery?",
+      "jp": "災害復旧には、どんな選択肢がありますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Think of four tiers. Backup and restore is the cheapest, but recovery takes hours or days. Pilot light keeps a tiny core, like the database copy, always running. Warm standby keeps a smaller full copy running. Active-active runs full copies in two places at once, with the fastest recovery and the highest cost.",
+      "jp": "四つの段階で考えてください。バックアップと復元は最も安いですが、復旧に数時間から数日かかります。パイロットライトは、データベースの複製のような小さな核だけを、常に動かしておきます。ウォームスタンバイは、小さめの完全な複製を動かしておきます。アクティブ・アクティブは、二か所で完全な複製を同時に動かし、復旧は最速ですが、費用も最大です。"
+     },
+     {
+      "sp": 0,
+      "en": "What is the most common mistake?",
+      "jp": "最もよくある間違いは、何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Never testing the restore. A backup you have not restored is only a hope. Run restore drills regularly, keep one copy in a separate account that normal admins cannot delete, and protect the encryption keys, as the crypto lecture warns. Lost keys mean lost backups.",
+      "jp": "復元を、一度も試さないことです。復元したことのないバックアップは、ただの願いです。復元訓練を定期的に行い、通常の管理者が消せない、別のアカウントにも一つ保管し、暗号化の鍵も守ってください。これは暗号の講義でも注意したとおりです。鍵を失えば、バックアップも失います。"
+     },
+     {
+      "sp": 0,
+      "en": "Is using two providers, multi-cloud, safer?",
+      "jp": "二つの事業者を使うマルチクラウドは、より安全ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Not automatically. It can protect against one provider's outage, and it gives you bargaining power. But you pay in complexity: two sets of tools, two security models, and more skills to hire. Many outages come from your own configuration, which multi-cloud does not fix.",
+      "jp": "自動的にそうなるわけではありません。一つの事業者の障害には備えられ、交渉力も持てます。しかし、複雑さで代償を払います。道具が二組、セキュリティの仕組みが二つ、必要な技能も増えます。障害の多くは、自分たちの設定から起きますが、マルチクラウドはそれを解決しません。"
+     },
+     {
+      "sp": 0,
+      "en": "Then what about lock-in, and planning an exit?",
+      "jp": "では、ロックインと、出口の計画については、どうですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Lock-in means it becomes costly to leave, and it is a trade-off, not a sin. Special managed services save time now but make leaving harder, so use open standards where cheap, like containers and ordinary SQL databases, as the Kubernetes and SQL lectures showed. Also write down, for each critical service, how you would move and what data you must export. Good cloud design means choosing your risks on purpose, not by accident.",
+      "jp": "ロックインは、離れるのに費用がかかる状態で、罪ではなく取捨選択です。特別なマネージドサービスは、今は時間を節約しますが、離れにくくなります。安くできるところでは、コンテナや普通のSQLデータベースのような開かれた標準を使います。KubernetesとSQLの講義で見たとおりです。また、重要なサービスごとに、どう移すか、どのデータを書き出すかを、書いておきます。良いクラウド設計とは、リスクを偶然ではなく、意図して選ぶことです。"
+     }
+    ]
+   }
+  ]
+ }
+]

@@ -1,0 +1,406 @@
+[
+ {
+  "id": "lecture-dataeng",
+  "ic": "🏗️",
+  "n": "データ基盤講義：取り込みから分析まで（やさしい→難しい）",
+  "hint": "Lecture style on data engineering: Ken teaches Mia pipelines, batch and streaming, lakes and warehouses, file formats, modeling, orchestration, data quality, privacy, and feeding BI and machine learning, linking to the SQL, NoSQL, logging, API, DevOps, crypto, security operations, observability, cloud and LLM lectures",
+  "level": 4,
+  "keywords": [
+   "script",
+   "lecture",
+   "coding"
+  ],
+  "d": [
+   {
+    "t": "第1講：なぜデータ基盤が必要か",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, why do companies build a data platform? Can't they just look at the database?",
+      "jp": "ケン、なぜ企業はデータ基盤を作るのですか？データベースを見れば、いいのではないですか？"
+     },
+     {
+      "sp": 1,
+      "en": "For small questions, yes. But data usually lives in many places: the app's database, payment systems, website clicks, and spreadsheets. A data platform brings it together in one trusted place, so people can ask questions across all of it.",
+      "jp": "小さな問いなら、そうです。でもデータは普通、たくさんの場所にあります。アプリのデータベース、決済の仕組み、ウェブサイトのクリック、表計算などです。データ基盤は、それらを一つの信頼できる場所に集め、全体をまたいで問いかけられるようにします。"
+     },
+     {
+      "sp": 0,
+      "en": "Why not query the app's database directly?",
+      "jp": "なぜ、アプリのデータベースに、直接問い合わせないのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Two reasons. Heavy analysis queries can slow down the app that customers use. And that database is shaped for running the app, not for answering questions like sales by region over three years.",
+      "jp": "理由は二つあります。重い分析の問い合わせが、顧客が使うアプリを遅くすることがあります。そして、そのデータベースは、アプリを動かすための形で、三年分の地域別売上のような問いには、向いていません。"
+     },
+     {
+      "sp": 0,
+      "en": "So what are the main parts?",
+      "jp": "では、主な部品は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Think of three parts: sources, pipelines, and consumers. Sources are where data is born. A pipeline is an automatic route that moves and cleans data. Consumers are the people and programs that use it, like dashboards and reports.",
+      "jp": "三つの部分で考えてください。データの発生源、パイプライン、利用者です。発生源は、データが生まれる場所です。パイプラインは、データを運んで整える、自動の道筋です。利用者は、ダッシュボードやレポートのように、データを使う人やプログラムです。"
+     },
+     {
+      "sp": 0,
+      "en": "What can go wrong?",
+      "jp": "何が問題になりやすいですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Many things. A source changes a column name, a pipeline stops silently, or two reports show different totals for the same thing. Trust is the real product. If people stop believing the numbers, the platform has failed, however fast it is.",
+      "jp": "たくさんあります。発生源が列の名前を変えたり、パイプラインが気づかれずに止まったり、同じものの合計が、二つのレポートで違ったりします。本当の成果物は、信頼です。数字が信じられなくなったら、どんなに速くても、基盤は失敗です。"
+     },
+     {
+      "sp": 0,
+      "en": "Where do the SQL, NoSQL, and logging lectures fit in?",
+      "jp": "SQL、NoSQL、ログの講義は、どこに関係しますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Everywhere. Sources are often SQL or NoSQL databases, and logs are a big source too, as those lectures described. SQL is also the main language people use to ask questions of the platform's data, so the platform should put data in a form where simple SQL gives correct answers.",
+      "jp": "あらゆる所です。発生源は、SQLやNoSQLのデータベースであることが多く、ログも大きな発生源です。それらの講義で説明しました。SQLは、基盤のデータに問いかける主な言語でもあるので、基盤は、簡単なSQLで正しい答えが出る形に、データを整えるべきです。"
+     },
+     {
+      "sp": 0,
+      "en": "Do I need a big platform to start?",
+      "jp": "始めるのに、大きな基盤が必要ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "No. Start with one important question and one or two sources. Build a small, reliable pipeline, and grow when real needs appear. A tiny platform people trust beats a huge one nobody trusts.",
+      "jp": "いいえ。大事な問い一つと、発生源一つか二つから始めます。小さく確かなパイプラインを作り、本当の必要が出てきたら広げます。誰もが信頼する小さな基盤は、誰も信頼しない巨大な基盤に勝ります。"
+     }
+    ]
+   },
+   {
+    "t": "第2講：バッチとストリーミング、ETLとELT",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, how does data actually move through a pipeline?",
+      "jp": "ケン、データは実際にパイプラインの中を、どう流れるのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "There are two main styles. Batch moves data in chunks on a schedule, like once an hour or once a night. Streaming moves each event continuously, within seconds of it happening.",
+      "jp": "主な方式は二つです。バッチは、データを塊にして、一時間ごとや毎晩のように、決まった時刻に運びます。ストリーミングは、起きた出来事を、数秒以内に、一件ずつ絶え間なく運びます。"
+     },
+     {
+      "sp": 0,
+      "en": "Isn't streaming just better?",
+      "jp": "ストリーミングのほうが、単純に良いのではないですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Not always. Streaming gives fresh data, but it is harder to build, test, and fix. Ask how fresh the answer must be. A monthly report does not need seconds, but fraud detection does. Many teams use batch for most things and streaming only where freshness pays.",
+      "jp": "いつもそうとは限りません。ストリーミングは新鮮ですが、作るのも、試すのも、直すのも難しいです。答えがどれくらい新鮮であるべきか、考えてください。月次の報告に秒単位は要りませんが、不正の検知には要ります。多くのチームは、大半をバッチにし、新鮮さに価値がある所だけ、ストリーミングにします。"
+     },
+     {
+      "sp": 0,
+      "en": "What do ETL and ELT mean?",
+      "jp": "ETLとELTとは、何の略ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "ETL is extract, transform, load: clean and reshape data on the way, then load the result. In ELT you load the raw data first, then transform it inside the powerful destination using SQL. Cloud storage is cheap and warehouses are fast, so ELT is common, and it keeps raw data so you can redo a transformation. ETL is still useful when data must be cleaned before storing, for example to remove personal details.",
+      "jp": "ETLは、抽出、変換、書き込みの略で、途中でデータを整えて形を変え、結果を書き込みます。ELTでは、先に生のデータを書き込み、その後、強力な保管先の中で、SQLを使って変換します。クラウドの保管は安く、ウェアハウスは速いので、ELTが一般的です。生のデータも残るので、変換をやり直せます。保管する前に整える必要があるとき、たとえば個人の情報を取り除くときは、ETLが今も役立ちます。"
+     },
+     {
+      "sp": 0,
+      "en": "Data sources can be an API, right?",
+      "jp": "発生源は、APIのこともありますよね？"
+     },
+     {
+      "sp": 1,
+      "en": "Yes, often. As the API lecture explained, you must respect rate limits and handle pages of results. Pull only what changed since last time, called an incremental load, instead of copying everything again.",
+      "jp": "はい、よくあります。APIの講義で説明したとおり、利用回数の制限を守り、結果のページ分けを扱う必要があります。前回から変わった分だけを取り込む、差分の取り込みをして、毎回すべてをコピーし直すのは避けます。"
+     },
+     {
+      "sp": 0,
+      "en": "What if a pipeline runs twice by mistake?",
+      "jp": "パイプラインが、間違って二回動いたら、どうなりますか？"
+     },
+     {
+      "sp": 1,
+      "en": "That will happen, so design for it. A pipeline is idempotent when running it twice gives the same result as running it once. Overwrite a clean slice by key, rather than blindly appending, and duplicates won't appear.",
+      "jp": "それは必ず起きるので、備えて設計します。二回動かしても、一回動かしたのと同じ結果になるパイプラインを、冪等といいます。ただ追加するのではなく、キーで決まる一区画をきれいに上書きすれば、重複は出ません。"
+     },
+     {
+      "sp": 0,
+      "en": "What if data arrives late?",
+      "jp": "データが遅れて届いたら、どうしますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Late data is normal, especially in streams. Keep both the time an event happened and the time it arrived. Then you can wait a short while before closing a time window, and fix later results if something still comes in afterward.",
+      "jp": "遅れて届くのは、特にストリームでは普通です。出来事が起きた時刻と、届いた時刻の、両方を持っておきます。すると、時間の区切りを閉じる前に、少し待てますし、その後に届いたものがあれば、後から結果を直せます。"
+     }
+    ]
+   },
+   {
+    "t": "第3講：データレイク、ウェアハウス、レイクハウスとファイル形式",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, I hear data lake, data warehouse, and lakehouse. What are they?",
+      "jp": "ケン、データレイク、データウェアハウス、レイクハウスという言葉を聞きます。それらは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A data lake is a big, cheap store that holds raw files of any shape, usually on object storage. A data warehouse holds structured, cleaned tables tuned for fast SQL analysis. A lakehouse tries to give warehouse-like tables and reliability on top of lake files.",
+      "jp": "データレイクは、どんな形の生のファイルも置ける、大きくて安い保管場所で、普通はオブジェクトストレージ上にあります。データウェアハウスは、整えられた構造化された表を持ち、速いSQL分析のために調整されています。レイクハウスは、レイクのファイルの上に、ウェアハウスのような表と信頼性を載せようとするものです。"
+     },
+     {
+      "sp": 0,
+      "en": "Why not keep only one?",
+      "jp": "なぜ、一つだけにしないのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Each has strengths. Lakes are flexible and cheap but can become a messy swamp without rules. Warehouses are tidy and fast but stricter and costlier for raw data. Lakehouses aim to combine both, though you still need good habits.",
+      "jp": "それぞれ強みがあります。レイクは柔軟で安いですが、決まりがないと、散らかった沼になります。ウェアハウスは整っていて速いですが、生のデータには、厳しく費用も高めです。レイクハウスは両方の良さを狙いますが、良い習慣は、やはり必要です。"
+     },
+     {
+      "sp": 0,
+      "en": "Does the file format matter?",
+      "jp": "ファイルの形式は、重要ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Very much. A text format like comma-separated values stores data row by row. A columnar format, such as Parquet, stores each column together. Analysis usually reads a few columns out of many, so a columnar file lets the engine skip the rest. Similar values also compress very well, which saves space and reading time.",
+      "jp": "とても重要です。カンマ区切りのような文字形式は、データを一行ずつ保存します。Parquetのような列指向の形式は、各列をまとめて保存します。分析は、多くの列のうち、少しの列を読むことが普通なので、列指向のファイルなら、残りを読み飛ばせます。似た値は、よく圧縮できるので、容量と読む時間も節約できます。"
+     },
+     {
+      "sp": 0,
+      "en": "What is partitioning?",
+      "jp": "パーティショニングとは、何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "It means splitting a big table into folders by a column, most often the date. A query for last week then reads only those folders instead of years of data. Choose a column you often filter by, since too many tiny partitions create a flood of small files, which is slow.",
+      "jp": "大きな表を、ある列、多くは日付で、フォルダに分けることです。先週についての問い合わせは、何年分ではなく、そのフォルダだけを読みます。よく絞り込みに使う列を選びます。小さな区画が多すぎると、小さなファイルが大量にでき、遅くなるからです。"
+     },
+     {
+      "sp": 0,
+      "en": "What do lakehouse tables add to plain files?",
+      "jp": "レイクハウスの表は、ただのファイルに、何を加えますか？"
+     },
+     {
+      "sp": 1,
+      "en": "A transaction log that records every change, so readers see a consistent snapshot and writers do not corrupt each other. You also get row updates, and the ability to look at the table as it was yesterday. Underneath, they are still ordinary columnar files.",
+      "jp": "すべての変更を記録する、トランザクションのログです。これで読む側は、一貫した断面を見られ、書く側同士が、互いを壊しません。行の更新や、昨日の状態の表を見ることもできます。中身は、あくまで普通の列指向のファイルです。"
+     },
+     {
+      "sp": 0,
+      "en": "So how do I choose?",
+      "jp": "では、どう選べばよいですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Start from your users and skills. If most people use SQL and dashboards, a warehouse is simple. If you have lots of raw and varied data, add a lake. Keep storage separate from compute so you can change tools later, and do not chase fashion.",
+      "jp": "利用者と、持っている技能から考えます。多くの人がSQLとダッシュボードを使うなら、ウェアハウスが簡単です。生の多様なデータが多いなら、レイクを足します。保管と計算を分けておけば、道具を後で変えられます。流行は追わないでください。"
+     }
+    ]
+   },
+   {
+    "t": "第4講：分析のためのモデリングとオーケストレーション",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, once data is in the platform, how should I shape the tables?",
+      "jp": "ケン、データが基盤に入ったら、表は、どんな形にすべきですか？"
+     },
+     {
+      "sp": 1,
+      "en": "For analysis, a classic answer is the star schema. In the middle is a fact table, with one row per event, like a sale, holding numbers such as amount and quantity. Around it are dimension tables, which describe things, like customer, product, and date.",
+      "jp": "分析には、定番の答えとして、スタースキーマがあります。中心に、ファクトテーブルがあり、売上のような出来事一つにつき一行で、金額や数量のような数値を持ちます。その周りに、ディメンションテーブルがあり、顧客、商品、日付のような、ものごとを説明します。"
+     },
+     {
+      "sp": 0,
+      "en": "Why split it that way?",
+      "jp": "なぜ、そのように分けるのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Because questions share a pattern: add up numbers, grouped by descriptions. Sales by region by month is a sum over facts, grouped by dimensions, and joins stay simple, as the SQL lecture showed. First decide the grain, the exact meaning of one row, such as one line of one order. Mixing grains is a classic way to get wrong totals.",
+      "jp": "問いには、同じ型があるからです。数値を、説明ごとに分けて合計します。地域別、月別の売上は、ファクトの合計を、ディメンションで分けたもので、結合も簡単なままです。SQLの講義で見たとおりです。最初に、グレインを決めます。一行の正確な意味で、たとえば一つの注文の一つの明細です。グレインの混在は、合計を間違える典型的な原因です。"
+     },
+     {
+      "sp": 0,
+      "en": "What if a customer changes address?",
+      "jp": "顧客が住所を変えたら、どうなりますか？"
+     },
+     {
+      "sp": 1,
+      "en": "That is the slowly changing dimension problem. Type one overwrites the old value: simple, but history is lost. Type two adds a new row with start and end dates, so old sales stay linked to the address at that time. Choose by whether history matters for your questions.",
+      "jp": "それが、ゆっくり変化するディメンションの問題です。タイプ1は、古い値を上書きします。簡単ですが、履歴が失われます。タイプ2は、開始日と終了日を持つ新しい行を足し、古い売上は、当時の住所に結びついたままです。問いにとって履歴が大事かどうかで選びます。"
+     },
+     {
+      "sp": 0,
+      "en": "How do the transformations get run in order?",
+      "jp": "変換は、どうやって順番に動かされますか？"
+     },
+     {
+      "sp": 1,
+      "en": "With orchestration. An orchestrator is a scheduler that knows the dependencies: load orders first, then build the fact table, then refresh the dashboard. It starts tasks in the right order, retries failures, and alerts people when something stays broken.",
+      "jp": "オーケストレーションです。オーケストレーターは、依存関係を知っているスケジューラーで、まず注文を取り込み、次にファクトテーブルを作り、最後にダッシュボードを更新する、といった流れを扱います。正しい順番で処理を始め、失敗を再試行し、壊れたままのときは、人に知らせます。"
+     },
+     {
+      "sp": 0,
+      "en": "How are those tasks described?",
+      "jp": "それらの処理は、どう記述されますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Usually as a graph of tasks with no loops, where each task says which ones must finish first. It is stored as code in version control, and changes are reviewed and tested, which connects to the DevOps lecture. That makes pipelines repeatable instead of a pile of hand-run scripts.",
+      "jp": "普通は、輪のない処理の図として、各処理が、先に終わるべき処理を示します。コードとして版管理に置き、変更は確認され、試験されます。これはDevOpsの講義につながります。手で動かす、スクリプトの山ではなく、繰り返せるパイプラインになります。"
+     },
+     {
+      "sp": 0,
+      "en": "What about reprocessing old data?",
+      "jp": "古いデータの、やり直し処理は、どうですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Make each run work on a time window, like one day, and allow backfills, which means rerunning past windows. Combined with idempotent writes, you can safely fix a bug and rebuild history. Without that, every mistake becomes a manual repair.",
+      "jp": "各実行を、一日のような時間の範囲に対して動かし、過去の範囲を再実行する、バックフィルを可能にします。冪等な書き込みと組み合わせれば、不具合を直して、履歴を安全に作り直せます。それがないと、間違いのたびに、手作業の修復になります。"
+     }
+    ]
+   },
+   {
+    "t": "第5講：データ品質、系譜、カタログ、プライバシー",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, how do I know the data in the platform is correct?",
+      "jp": "ケン、基盤の中のデータが正しいと、どう分かりますか？"
+     },
+     {
+      "sp": 1,
+      "en": "You test it, like software. Data quality checks look at missing values, duplicates, values outside a sensible range, and whether today's row count is close to normal. Run them inside the pipeline, and stop or quarantine bad data before it reaches reports.",
+      "jp": "ソフトウェアのように、試験します。データ品質の検査では、欠損、重複、妥当な範囲外の値、今日の行数が普通に近いかどうかなどを見ます。パイプラインの中で実行し、悪いデータは、レポートに届く前に、止めるか隔離します。"
+     },
+     {
+      "sp": 0,
+      "en": "Who should own that?",
+      "jp": "それは、誰の責任にすべきですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Each dataset needs a named owner and a clear promise, sometimes called a data contract. It states the columns, meanings, and freshness the producer will keep stable. When a source team plans a change, the contract lets them warn consumers before it breaks anything.",
+      "jp": "各データセットに、名前のある責任者と、明確な約束が必要です。これを、データコントラクトと呼ぶことがあります。生成する側が、安定させる列、意味、新鮮さを定めます。発生源のチームが変更を予定したとき、壊れる前に、利用者へ知らせられます。"
+     },
+     {
+      "sp": 0,
+      "en": "What are lineage and a data catalog?",
+      "jp": "リネージとデータカタログとは、何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Lineage is the map of where data came from and what it feeds, so a wrong dashboard number can be traced back to its source. A catalog is a searchable directory of datasets, with descriptions, owners, quality status, and sensitivity labels. Without them, people ask around, build their own copies, and numbers drift apart.",
+      "jp": "リネージは、データがどこから来て、何に使われているかの地図で、ダッシュボードの間違った数字を、発生源までたどれます。カタログは、検索できるデータセットの一覧で、説明、責任者、品質の状態、機密のラベルを持ちます。ないと、人に聞いて回り、自分の複製を作り、数字がずれていきます。"
+     },
+     {
+      "sp": 0,
+      "en": "Now privacy. What data needs special care?",
+      "jp": "では、プライバシーです。どんなデータに、特別な注意が必要ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Anything that identifies a person, like names, emails, phone numbers, and sometimes device IDs, plus sensitive facts like health or finances. First, collect only what you need. Then label such fields in the catalog so rules can follow them automatically.",
+      "jp": "個人を特定するもの、たとえば名前、メール、電話番号、ときには機器のID、そして健康や金融のような機密の事実です。まず、必要なものだけを集めます。次に、そうした項目をカタログでラベル付けし、規則が自動で適用されるようにします。"
+     },
+     {
+      "sp": 0,
+      "en": "How do you protect it in analytics?",
+      "jp": "分析では、どう守りますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Use masking, which hides part of a value, and pseudonymization, which swaps an identifier for a stable random token so tables can still be joined. Combine that with access control by role, and encryption at rest and in transit, as the crypto lecture explained. Remember that tokens plus other fields can still re-identify someone, so share the least detail possible.",
+      "jp": "マスキングは、値の一部を隠す方法です。仮名化は、識別子を、変わらない無作為のトークンに置き換え、表の結合を可能にする方法です。これに、役割ごとのアクセス制御と、保管時と通信時の暗号化を組み合わせます。暗号の講義で説明したとおりです。トークンと他の項目を合わせると、人を特定し直せることもあるので、共有する詳細は最小にします。"
+     },
+     {
+      "sp": 0,
+      "en": "What about keeping data forever?",
+      "jp": "データを、永遠に保管するのは、どうですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Do not. Set a retention rule for each kind of data: how long you need it, then delete it automatically. Old personal data is risk without value. Rules may also require deleting one person's data on request, so design tables to make that possible, and log who accessed what, as in the security operations lecture.",
+      "jp": "やめてください。データの種類ごとに、保存期間の規則を決めます。どれだけ必要か、そしてその後は自動で消します。古い個人データは、価値のない危険です。規則により、本人の求めで、その人のデータを消す必要もあるので、それができるように表を設計し、セキュリティ運用の講義のように、誰が何にアクセスしたかも記録します。"
+     }
+    ]
+   },
+   {
+    "t": "第6講：パイプラインの信頼性とコスト、BIと機械学習への提供",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, how do I keep pipelines reliable when sources and systems keep changing?",
+      "jp": "ケン、発生源やシステムが変わり続けるなかで、パイプラインの信頼性を、どう保ちますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Assume failure, as in any distributed system. Make tasks idempotent, retry on temporary errors with waiting time between tries, and keep failed records in a separate place so one bad row does not block a million good ones. Also watch for schema drift, where a source quietly adds or renames fields.",
+      "jp": "どの分散システムでもそうですが、失敗を前提にします。処理を冪等にし、一時的な誤りは、間隔を空けて再試行し、失敗した記録は別の場所に残して、一行の悪いデータが、百万行の良いデータを止めないようにします。また、発生源が静かに項目を足したり、名前を変えたりする、スキーマのずれにも注意します。"
+     },
+     {
+      "sp": 0,
+      "en": "How do I know when something is wrong?",
+      "jp": "何かがおかしいと、どう気づきますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Apply the observability lecture to data. Watch freshness, meaning how old the latest data is, plus volume, run time, and failure counts. Alert on what users feel, such as the morning dashboard being stale, rather than on every small task error.",
+      "jp": "オブザーバビリティの講義を、データに当てはめます。新鮮さ、つまり最新のデータがどれほど古いか、そして量、実行時間、失敗の数を見ます。小さな処理の誤りのたびではなく、朝のダッシュボードが古いままといった、利用者が感じることで警告します。"
+     },
+     {
+      "sp": 0,
+      "en": "What makes data costs grow?",
+      "jp": "データの費用は、何で増えますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Mostly three things: storing everything forever, scanning more data than needed, and running big jobs too often. Fixes are partitions and columnar files, retention rules, and incremental loads. Match freshness to need, and tag jobs by team, because as the cloud lecture says, visibility is the first step of cost control.",
+      "jp": "主に三つです。すべてを永遠に保管すること、必要以上のデータを読むこと、大きな処理を頻繁に動かしすぎることです。対策は、パーティションと列指向のファイル、保存期間の規則、差分の取り込みです。新鮮さを必要に合わせ、処理にはチームごとのタグを付けます。クラウドの講義で述べたとおり、見えることが、費用管理の第一歩だからです。"
+     },
+     {
+      "sp": 0,
+      "en": "How is BI served to business users?",
+      "jp": "ビジネス利用者には、BIをどう提供しますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Business intelligence tools read curated tables, usually the star schema from before. Define each business metric once, in a shared layer, so revenue means the same thing in every dashboard. If every chart builds its own definition, people argue about whose number is right.",
+      "jp": "ビジネスインテリジェンスの道具は、整えられた表、普通は先ほどのスタースキーマを読みます。各指標は、共通の層で一度だけ定義し、売上が、どのダッシュボードでも同じ意味になるようにします。各グラフが独自に定義すると、誰の数字が正しいかで、争いになります。"
+     },
+     {
+      "sp": 0,
+      "en": "And for machine learning?",
+      "jp": "機械学習には、どうですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Models need the same careful data, plus consistency between training and live use. A feature store keeps the computed inputs, called features, in one place so training and prediction use identical definitions. Record which data version trained each model, and avoid leaking future information into training, which makes tests look great and reality fail. The LLM lecture covers the extra data risks of language models.",
+      "jp": "モデルにも、同じ丁寧なデータが必要で、さらに、学習時と実運用での一貫性が必要です。フィーチャーストアは、計算された入力、つまり特徴量を一か所に置き、学習と予測で同じ定義を使えるようにします。どのデータの版で各モデルを学習したかを記録し、将来の情報が学習に漏れないようにします。漏れると、試験では素晴らしく見えて、現実では失敗します。言語モデル特有のデータの危険は、LLMの講義で扱っています。"
+     },
+     {
+      "sp": 0,
+      "en": "So what is the big picture?",
+      "jp": "では、全体像は、何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A data platform is a product, not a one-time project. Pick clear questions, move data reliably, model it for understanding, protect privacy, and measure trust and cost. When users believe the numbers and the bill is under control, the platform is doing its job.",
+      "jp": "データ基盤は、一度きりの事業ではなく、製品です。明確な問いを選び、データを確実に運び、理解しやすく形づくり、プライバシーを守り、信頼と費用を測ります。利用者が数字を信じ、請求が管理下にあるなら、基盤は役目を果たしています。"
+     }
+    ]
+   }
+  ]
+ }
+]

@@ -1,0 +1,406 @@
+[
+ {
+  "id": "lecture-test",
+  "ic": "🧪",
+  "n": "テストと品質講義：壊れないものを作る（やさしい→難しい）",
+  "hint": "Lecture style on testing and quality: Ken teaches Mia why we test, unit, integration and end-to-end tests, writing good tests, continuous integration and coverage, non-functional tests, testing AI features and quality culture, linking to the DevOps, Git, Python, API, authentication, security operations, observability, LLM and agent lectures",
+  "level": 4,
+  "keywords": [
+   "script",
+   "lecture",
+   "coding"
+  ],
+  "d": [
+   {
+    "t": "第1講：なぜテストするのか",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, why do we need to test software? Can't we just be careful?",
+      "jp": "ケン、なぜソフトウェアをテストする必要があるのですか？注意深く作れば、よいのでは？"
+     },
+     {
+      "sp": 1,
+      "en": "Being careful helps, but people make mistakes, and software has too many paths to check by hand. A test is a small program that checks that your code does what you expect.",
+      "jp": "注意深さは役に立ちますが、人は間違えますし、ソフトウェアには手で確認しきれないほど多くの経路があります。テストとは、コードが期待どおりに動くかを確認する、小さなプログラムです。"
+     },
+     {
+      "sp": 0,
+      "en": "What is a bug, exactly?",
+      "jp": "バグとは、正確には何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A bug is a mismatch between what the software does and what people need it to do. It can be a crash, a wrong number, or a confusing screen.",
+      "jp": "バグとは、ソフトウェアの動きと、人々が必要とする動きとの食い違いです。クラッシュ、間違った数字、分かりにくい画面なども、バグになります。"
+     },
+     {
+      "sp": 0,
+      "en": "Why does it matter so much?",
+      "jp": "それは、なぜそんなに重要なのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "The later you find a bug, the more it costs. A mistake caught while writing takes minutes to fix. The same mistake found by customers can cost money, trust, and many hours of work.",
+      "jp": "バグは、見つかるのが遅いほど、コストが高くなります。書いている最中に見つけた間違いは、数分で直せます。同じ間違いを顧客が見つけると、お金、信頼、そして多くの作業時間を失うことがあります。"
+     },
+     {
+      "sp": 0,
+      "en": "Can you give an example?",
+      "jp": "例を挙げてもらえますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Imagine a shopping site that rounds a discount the wrong way. One tiny error repeats on every order, and then someone has to find and correct all of them.",
+      "jp": "割引の端数を間違った方向に丸める、買い物サイトを想像してください。小さな間違いがすべての注文で繰り返され、誰かがそのすべてを探して、直さなければなりません。"
+     },
+     {
+      "sp": 0,
+      "en": "So tests are like insurance?",
+      "jp": "では、テストは保険のようなものですか？"
+     },
+     {
+      "sp": 1,
+      "en": "More like a safety net. They let you change code with confidence, because if you break something, a test tells you quickly.",
+      "jp": "むしろ、安全網のようなものです。何かを壊しても、テストがすぐに教えてくれるので、自信を持ってコードを変更できます。"
+     },
+     {
+      "sp": 0,
+      "en": "Do tests prove there are no bugs?",
+      "jp": "テストは、バグがないことを証明しますか？"
+     },
+     {
+      "sp": 1,
+      "en": "No. Tests can show that bugs exist, but they cannot prove that none exist. They reduce risk; they don't remove it.",
+      "jp": "いいえ。テストはバグがあることを示せますが、ないことは証明できません。リスクを減らすもので、なくすものではありません。"
+     }
+    ]
+   },
+   {
+    "t": "第2講：単体・結合・E2Eテストとテストピラミッド",
+    "l": [
+     {
+      "sp": 0,
+      "en": "What is a unit test?",
+      "jp": "単体テストとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A unit test checks one small piece of code, like a single function, alone. It runs in milliseconds and points straight at the problem when it fails.",
+      "jp": "単体テストは、一つの関数のような小さなコードを、単独で確認します。数ミリ秒で動き、失敗したときは、問題の場所をまっすぐ示してくれます。"
+     },
+     {
+      "sp": 0,
+      "en": "And an integration test?",
+      "jp": "では、結合テストは？"
+     },
+     {
+      "sp": 1,
+      "en": "It checks that several parts work together, for example your code and a real database. Many bugs hide in the connections between parts, not inside the parts.",
+      "jp": "複数の部品が一緒に動くかを確認します。たとえば、自分のコードと本物のデータベースです。多くのバグは、部品の中ではなく、部品のつなぎ目に隠れています。"
+     },
+     {
+      "sp": 0,
+      "en": "What about end-to-end tests?",
+      "jp": "エンドツーエンドテストは？"
+     },
+     {
+      "sp": 1,
+      "en": "An end-to-end test acts like a user. It opens the app, clicks through a whole flow such as signing in and paying, and checks the result. It is realistic, but slow.",
+      "jp": "エンドツーエンドテストは、ユーザーのように動きます。アプリを開き、ログインから支払いまでの流れを操作し、結果を確認します。現実に近いのですが、遅いです。"
+     },
+     {
+      "sp": 0,
+      "en": "So which type should I write?",
+      "jp": "では、どの種類を書けばよいですか？"
+     },
+     {
+      "sp": 1,
+      "en": "All three, in different amounts. The test pyramid says to write many unit tests at the bottom, fewer integration tests in the middle, and just a few end-to-end tests at the top.",
+      "jp": "三つとも、量を変えて書きます。テストピラミッドは、下に単体テストを多く、中ほどに結合テストを少なめに、上にエンドツーエンドテストをほんの少し置く、という考え方です。"
+     },
+     {
+      "sp": 0,
+      "en": "Why not many end-to-end tests?",
+      "jp": "エンドツーエンドテストを、たくさん書かないのはなぜですか？"
+     },
+     {
+      "sp": 1,
+      "en": "They are slow, expensive to maintain, and fragile, because a small screen change can break them. When one fails, it also doesn't tell you which part is wrong.",
+      "jp": "遅く、保守に手間がかかり、壊れやすいからです。画面の小さな変更でも壊れます。また、失敗しても、どの部分が悪いかは教えてくれません。"
+     },
+     {
+      "sp": 0,
+      "en": "Is the pyramid always the right shape?",
+      "jp": "ピラミッドは、いつも正しい形ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "It's a guide, not a law. Some teams with simple logic and many connections prefer more integration tests. The point is to balance speed, cost, and confidence.",
+      "jp": "目安であって、法則ではありません。ロジックが単純で、つながりが多いチームは、結合テストを増やすこともあります。大切なのは、速さ、コスト、安心感のバランスです。"
+     }
+    ]
+   },
+   {
+    "t": "第3講：よいテストの書き方",
+    "l": [
+     {
+      "sp": 0,
+      "en": "What makes a good test?",
+      "jp": "よいテストとは、どんなものですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A good test is small, clear, and checks one behavior. A common pattern is arrange, act, assert. First you set up the data, then you run the code, then you check the result.",
+      "jp": "よいテストは、小さく、分かりやすく、一つの振る舞いだけを確認します。よくある型は、準備、実行、確認です。まずデータを用意し、次にコードを動かし、最後に結果を確かめます。"
+     },
+     {
+      "sp": 0,
+      "en": "Can you show me with an example?",
+      "jp": "例で見せてもらえますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Say you test a function that adds tax. Arrange: a price of one hundred and a rate of ten percent. Act: call the function. Assert: the answer is one hundred ten, like the small functions in the Python lecture.",
+      "jp": "税金を足す関数をテストするとします。準備は、価格百と税率十パーセントです。実行は、関数を呼ぶことです。確認は、答えが百十になることです。Pythonの講義に出てきた、小さな関数のようなものです。"
+     },
+     {
+      "sp": 0,
+      "en": "What if the code talks to something outside, like an email service?",
+      "jp": "コードが、メールサービスのような外部と通信する場合は？"
+     },
+     {
+      "sp": 1,
+      "en": "Then you use a test double, a stand-in for the real thing. A stub returns fixed answers. A mock also records how it was called, so you can check that an email would have been sent.",
+      "jp": "その場合は、テストダブルという、本物の代わりになるものを使います。スタブは、決まった答えを返します。モックは、どう呼ばれたかも記録するので、メールが送られたはずだと確認できます。"
+     },
+     {
+      "sp": 0,
+      "en": "Are doubles always good?",
+      "jp": "テストダブルは、いつもよいものですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Use them with care. If you fake too much, the test passes while the real system fails. Fake the slow or risky edges, and keep your own logic real.",
+      "jp": "慎重に使ってください。偽物にしすぎると、本物のシステムが失敗しているのにテストが通ります。遅いものや危険なものだけを偽物にして、自分のロジックは本物のままにします。"
+     },
+     {
+      "sp": 0,
+      "en": "I heard about flaky tests. What are they?",
+      "jp": "不安定なテストというものを聞きました。それは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A flaky test sometimes passes and sometimes fails with no code change. Common causes are timing, shared data between tests, random values, and depending on the clock or the network.",
+      "jp": "不安定なテストは、コードを変えていないのに、成功したり失敗したりします。よくある原因は、タイミング、テスト間で共有されるデータ、乱数、時計やネットワークへの依存です。"
+     },
+     {
+      "sp": 0,
+      "en": "How do we fix them?",
+      "jp": "どうやって直しますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Make each test independent, control time and randomness, and wait for conditions rather than sleeping a fixed time. Never ignore flakiness, because the team stops trusting every red result.",
+      "jp": "各テストを独立させ、時間と乱数を制御し、決まった時間だけ待つのではなく、条件が満たされるのを待ちます。不安定さは、放置してはいけません。チームが、失敗の知らせをすべて信じなくなるからです。"
+     }
+    ]
+   },
+   {
+    "t": "第4講：継続的インテグレーション、カバレッジ、リグレッション",
+    "l": [
+     {
+      "sp": 0,
+      "en": "When do the tests actually run?",
+      "jp": "テストは、実際にはいつ動くのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Ideally on every change. Continuous integration, or CI, is a server that automatically builds your code and runs the tests whenever someone pushes a change. We covered the pipeline idea in the DevOps lecture.",
+      "jp": "理想は、変更のたびに動くことです。継続的インテグレーション、つまりCIは、誰かが変更を送るたびに、自動でコードをビルドし、テストを動かすサーバーです。パイプラインの考え方は、DevOpsの講義で扱いました。"
+     },
+     {
+      "sp": 0,
+      "en": "What's the benefit?",
+      "jp": "何がよいのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Problems appear within minutes, while the author still remembers the change. A failing build can also block a bad change from being merged, like the pull requests in the Git lecture.",
+      "jp": "作った本人がまだ変更を覚えているうちに、数分で問題が見つかります。また、失敗したビルドは、悪い変更が取り込まれるのを止められます。Gitの講義のプルリクエストと同じです。"
+     },
+     {
+      "sp": 0,
+      "en": "What is code coverage?",
+      "jp": "コードカバレッジとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Coverage is the percentage of your code lines that ran during the tests. It helps you find parts that nobody tests at all.",
+      "jp": "カバレッジは、テスト中に実行されたコード行の割合です。誰もテストしていない部分を見つけるのに役立ちます。"
+     },
+     {
+      "sp": 0,
+      "en": "So high coverage means good tests?",
+      "jp": "では、カバレッジが高ければ、よいテストということですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Not necessarily. A test can run a line without checking anything useful. Coverage tells you what was not tested, but it can't tell you if the tests are strong. Chasing a number often produces empty tests.",
+      "jp": "必ずしもそうではありません。テストは、有用なことを何も確認せずに、その行を実行するだけのこともあります。カバレッジは、テストされていない部分を教えてくれますが、テストが強いかは教えてくれません。数字を追うと、中身のないテストが増えがちです。"
+     },
+     {
+      "sp": 0,
+      "en": "What is a regression?",
+      "jp": "リグレッションとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A regression is when something that used to work breaks after a change. A good habit is this: when you fix a bug, first write a test that fails because of it, then fix it. That bug can never return silently.",
+      "jp": "以前は動いていたものが、変更の後で壊れることです。よい習慣は、バグを直すとき、まずそのバグで失敗するテストを書き、それから直すことです。そのバグは、黙って戻ってくることがなくなります。"
+     },
+     {
+      "sp": 0,
+      "en": "How fast should the pipeline be?",
+      "jp": "パイプラインは、どれくらい速くあるべきですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Fast enough that people wait for it. Run quick tests first, and slow ones later or in parallel. If it takes an hour, people skip it. Tests cannot catch everything, which is why the observability lecture also stressed watching production.",
+      "jp": "人が待てるほど速くです。速いテストを先に、遅いテストは後で、または並列で動かします。一時間かかると、人は飛ばしてしまいます。テストはすべてを捕まえられないので、オブザーバビリティの講義でも、本番の監視が強調されました。"
+     }
+    ]
+   },
+   {
+    "t": "第5講：非機能テスト：性能・セキュリティ・アクセシビリティ・契約",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Are there tests besides checking that it works?",
+      "jp": "動くかどうか以外にも、テストはありますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Yes. Non-functional tests ask how well it works: how fast, how safe, how usable, and how reliable. A feature can be correct and still be useless if it takes thirty seconds.",
+      "jp": "はい。非機能テストは、どれだけうまく動くかを確認します。速さ、安全性、使いやすさ、信頼性などです。機能が正しくても、三十秒かかるなら、役に立たないことがあります。"
+     },
+     {
+      "sp": 0,
+      "en": "How do we test performance?",
+      "jp": "性能は、どうやってテストしますか？"
+     },
+     {
+      "sp": 1,
+      "en": "A load test sends many simulated users to the system and watches response time and errors. A stress test pushes beyond the normal limit to see how it fails. Test in an environment similar to production, or the results can mislead you.",
+      "jp": "負荷テストは、多くの模擬ユーザーをシステムに送り、応答時間とエラーを観察します。ストレステストは、通常の限界を超えて負荷をかけ、どう壊れるかを見ます。本番に近い環境で行わないと、結果が誤解を招くことがあります。"
+     },
+     {
+      "sp": 0,
+      "en": "What about security?",
+      "jp": "セキュリティは、どうですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Adopt a defender's mindset: ask how input could be abused, and test that. Check that empty, huge, or strange input is rejected, and that users cannot see other users' data. The security operations lecture shows how this connects to daily defense.",
+      "jp": "守る側の考え方を持ちます。入力がどう悪用されうるかを考え、それをテストします。空の入力、巨大な入力、変な入力が拒否されること、そして他のユーザーのデータが見えないことを確認します。日々の防御とのつながりは、セキュリティ運用の講義で説明しました。"
+     },
+     {
+      "sp": 0,
+      "en": "Can tests also check login?",
+      "jp": "ログインも、テストで確認できますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Yes. You can test that a wrong password fails, that expired sessions are refused, and that permissions are enforced. The authentication lecture explains why those rules matter.",
+      "jp": "はい。間違ったパスワードが失敗すること、期限切れのセッションが拒否されること、権限が守られていることをテストできます。それらのルールが大切な理由は、認証の講義で説明しています。"
+     },
+     {
+      "sp": 0,
+      "en": "And accessibility?",
+      "jp": "アクセシビリティは？"
+     },
+     {
+      "sp": 1,
+      "en": "Automated tools can catch some problems, such as missing text labels on images or low contrast. But they find only part of the issues, so also try the keyboard and a screen reader by hand.",
+      "jp": "自動ツールは、画像の文字ラベルがないことや、コントラストが低いことなど、一部の問題を見つけられます。ただし、見つかるのは問題の一部なので、キーボードやスクリーンリーダーも、手で試してください。"
+     },
+     {
+      "sp": 0,
+      "en": "What is a contract test for an API?",
+      "jp": "APIのコントラクトテストとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "When two services talk, they agree on a contract: what requests and responses look like. A contract test checks that each side keeps that promise, without running everything together. As in the API lecture, a small change in a field name can break every client.",
+      "jp": "二つのサービスが通信するとき、リクエストとレスポンスの形について、契約を交わします。コントラクトテストは、全体を一緒に動かさずに、各側がその約束を守っているかを確認します。APIの講義にあったように、項目名の小さな変更が、すべてのクライアントを壊すことがあります。"
+     }
+    ]
+   },
+   {
+    "t": "第6講：AI・LLM機能のテストと品質文化",
+    "l": [
+     {
+      "sp": 0,
+      "en": "How do you test an AI feature that uses an LLM?",
+      "jp": "LLMを使うAI機能は、どうやってテストしますか？"
+     },
+     {
+      "sp": 1,
+      "en": "It's harder, because the output isn't one exact answer. As in the LLM lecture, the same question can give different wording each time, so a simple equals check usually fails.",
+      "jp": "難しくなります。出力が一つの正確な答えではないからです。LLMの講義で話したように、同じ質問でも毎回言い回しが変わるので、単純な一致の確認は、たいてい失敗します。"
+     },
+     {
+      "sp": 0,
+      "en": "So what do we do instead?",
+      "jp": "では、代わりに何をしますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Build an evaluation set: a collection of realistic questions with notes on what a good answer must include. Run it after each change and track the scores over time, the way you would track any quality measure.",
+      "jp": "評価セットを作ります。現実的な質問を集め、よい答えに含まれるべきことをメモしたものです。変更のたびに実行し、ほかの品質指標と同じように、点数の推移を追います。"
+     },
+     {
+      "sp": 0,
+      "en": "How do you score the answers?",
+      "jp": "答えは、どうやって採点しますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Use layers. Simple code checks catch format problems, like broken structure or banned content. Another model can act as a judge for style and accuracy, but its judgments need checking. Humans review a sample to keep the scores honest.",
+      "jp": "層で考えます。単純なコードの確認で、構造の崩れや禁止内容などの形式の問題を捕まえます。別のモデルを審査役にして、文体や正確さを見ることもできますが、その判断も確認が必要です。人間が一部を見直して、点数の信頼性を保ちます。"
+     },
+     {
+      "sp": 0,
+      "en": "What about the nondeterminism?",
+      "jp": "毎回結果が変わる性質は、どうしますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Lower randomness settings help, but don't guarantee the same output. So test properties rather than exact text, and run important cases several times. Look at the failure rate, not one lucky run.",
+      "jp": "ランダムさの設定を下げると役に立ちますが、同じ出力は保証されません。そこで、正確な文章ではなく、満たすべき性質をテストし、重要なケースは何度も実行します。たまたまうまくいった一回ではなく、失敗率を見ます。"
+     },
+     {
+      "sp": 0,
+      "en": "What about AI agents that take actions?",
+      "jp": "行動を起こすAIエージェントは、どうですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Test them in a safe sandbox with limited permissions. As in the agent lecture, check each tool call and the final result, and confirm that risky actions need human approval. Include hostile inputs, such as hidden instructions inside a document.",
+      "jp": "権限を絞った、安全な隔離環境でテストします。エージェントの講義のように、各ツールの呼び出しと最終結果を確認し、危険な操作には人間の承認が必要なことを確かめます。文書に隠された指示のような、悪意ある入力も含めます。"
+     },
+     {
+      "sp": 0,
+      "en": "Finally, how do teams build a quality culture?",
+      "jp": "最後に、チームは品質の文化を、どう作りますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Quality is everyone's job, not a separate team's job. Make tests part of every change, review failures without blame, and learn from incidents by adding new tests. Tests are not a gate at the end; they are a habit that keeps you honest.",
+      "jp": "品質は、別のチームの仕事ではなく、全員の仕事です。テストをすべての変更の一部にし、失敗は責めずに振り返り、障害から学んで新しいテストを足します。テストは最後の関門ではなく、自分に正直でいるための習慣です。"
+     }
+    ]
+   }
+  ]
+ }
+]
