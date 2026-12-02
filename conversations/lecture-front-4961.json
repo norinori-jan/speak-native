@@ -1,0 +1,406 @@
+[
+ {
+  "id": "lecture-front",
+  "ic": "🧩",
+  "n": "フロントエンド深掘り講義：フレームワークと状態管理（やさしい→難しい）",
+  "hint": "Lecture style on front-end frameworks and state: Ken teaches Mia declarative UI, components, rendering and reactivity, state management, data fetching and caching, routing, server-side rendering and bundles, and front-end security, linking to the JavaScript, Web, API, UX, testing, mobile, safe design and authentication lectures",
+  "level": 4,
+  "keywords": [
+   "script",
+   "lecture",
+   "coding"
+  ],
+  "d": [
+   {
+    "t": "第1講：フレームワークは何を解決するのか",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, why do people use front-end frameworks? Can't we just write plain code?",
+      "jp": "ケン、なぜ人はフロントエンドのフレームワークを使うのですか？ 普通のコードだけでは、だめですか？"
+     },
+     {
+      "sp": 1,
+      "en": "You can, and for a small page it is often the best choice. But when a screen has many changing parts, updating it by hand gets messy. A framework gives you a structured way to handle that.",
+      "jp": "できますし、小さなページなら、それが最善であることも多いです。ただ、画面に変化する部分が多いと、手作業での更新は、複雑になります。フレームワークは、それを扱う、構造的な方法を与えてくれます。"
+     },
+     {
+      "sp": 0,
+      "en": "What does updating by hand look like?",
+      "jp": "手作業での更新とは、どのようなものですか？"
+     },
+     {
+      "sp": 1,
+      "en": "You find an element in the page, then change its text, color, or children yourself. That page structure is called the DOM, the Document Object Model, a tree of elements the browser keeps in memory. If the data changes in five places, you must remember to fix all five.",
+      "jp": "ページの中の要素を探し、その文字や色や子要素を、自分で変えます。そのページの構造はDOM、つまりドキュメント・オブジェクト・モデルと呼ばれ、ブラウザがメモリに持つ要素の木です。データが五か所で変わるなら、五か所すべてを直すのを、覚えておく必要があります。"
+     },
+     {
+      "sp": 0,
+      "en": "That sounds easy to forget.",
+      "jp": "それは、忘れやすそうですね。"
+     },
+     {
+      "sp": 1,
+      "en": "Exactly. Forgetting one place leaves the screen showing old data, and that is a very common bug. The more features you add, the more of these hidden connections you have to track in your head.",
+      "jp": "その通りです。一か所忘れると、画面に古いデータが残り、これはとてもよくあるバグです。機能が増えるほど、頭の中で追うべき、隠れたつながりも増えていきます。"
+     },
+     {
+      "sp": 0,
+      "en": "So what is the declarative idea?",
+      "jp": "では、宣言的という考え方は、何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Declarative means you describe what the screen should look like for the current data, not the steps to change it. You say, here is the list, show one row per item. The framework works out the steps and updates the DOM for you.",
+      "jp": "宣言的とは、画面を変える手順ではなく、今のデータに対して画面がどう見えるべきかを、記述することです。この一覧があるので、項目ごとに一行を表示して、と書きます。手順は、フレームワークが考え、DOMを更新してくれます。"
+     },
+     {
+      "sp": 0,
+      "en": "And components?",
+      "jp": "では、コンポーネントは？"
+     },
+     {
+      "sp": 1,
+      "en": "A component is a small reusable piece of interface, like a button, a card, or a whole form, that bundles its look and its behavior. You build big screens by combining small ones, like blocks. It is the same habit as splitting code into functions, which we covered in the JavaScript lecture.",
+      "jp": "コンポーネントは、ボタンやカードやフォーム全体のような、見た目と動きをまとめた、再利用できる小さな部品です。小さな部品をブロックのように組み合わせて、大きな画面を作ります。コードを関数に分ける習慣と同じで、これはJavaScript講義で扱いました。"
+     },
+     {
+      "sp": 0,
+      "en": "So what is the main takeaway?",
+      "jp": "では、一番の要点は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A framework trades some extra concepts for less manual bookkeeping. You describe the screen from the data, and it keeps the page in sync. For tiny pages the trade is not worth it, but for busy screens it saves a lot of pain.",
+      "jp": "フレームワークは、少し多めの概念と引き換えに、手作業の帳尻合わせを減らします。データから画面を記述すれば、ページとの同期は任せられます。小さなページでは割に合いませんが、動きの多い画面では、多くの苦労を省けます。"
+     }
+    ]
+   },
+   {
+    "t": "第2講：コンポーネント、描画、リアクティブ性",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, how do components get data from their parent?",
+      "jp": "ケン、コンポーネントは、親からどうやってデータを受け取るのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Through props, short for properties. A parent passes values down, like a title or a user name, and the child just displays them. Props flow one way, from parent to child, which keeps things predictable.",
+      "jp": "プロップス、つまりプロパティを通してです。親がタイトルやユーザー名のような値を渡し、子はそれを表示するだけです。プロップスは親から子への一方向に流れるので、動きを予測しやすくなります。"
+     },
+     {
+      "sp": 0,
+      "en": "What happens when the data changes? Does everything redraw?",
+      "jp": "データが変わると、どうなりますか？ 全部が描き直されるのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Conceptually, yes, the component runs again and produces a new description of the screen. That is called rendering. But the framework does not rebuild the whole page, because touching the real DOM is slow compared with plain computation.",
+      "jp": "考え方としては、そうです。コンポーネントがもう一度実行され、画面の新しい記述を作ります。これをレンダリングと呼びます。ただ、ページ全体を作り直すわけではありません。本物のDOMに触るのは、普通の計算に比べて遅いからです。"
+     },
+     {
+      "sp": 0,
+      "en": "Then how does it update only what changed?",
+      "jp": "では、変わった部分だけを、どう更新するのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "One popular method is the virtual DOM. The framework keeps a lightweight copy of the screen description in memory, compares the old and new copies, and applies only the differences to the real DOM. That comparison step is often called diffing.",
+      "jp": "よくある方法の一つが、仮想DOMです。フレームワークは、画面の記述の軽いコピーをメモリに持ち、古いものと新しいものを比べて、違いだけを本物のDOMに反映します。この比較の段階は、差分検出と呼ばれることが多いです。"
+     },
+     {
+      "sp": 0,
+      "en": "Is the virtual DOM the only way?",
+      "jp": "仮想DOMだけが、方法ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "No. Another approach is fine-grained reactivity, often built on signals. A signal is a value that remembers who reads it, so when it changes, only those exact spots on the screen update, without re-running a whole component.",
+      "jp": "いいえ。もう一つは、細かい粒度のリアクティブ性で、多くはシグナルを土台にします。シグナルは、誰が自分を読んでいるかを覚えている値で、変わると、画面のその箇所だけが更新され、コンポーネント全体を再実行しません。"
+     },
+     {
+      "sp": 0,
+      "en": "So which one is better?",
+      "jp": "では、どちらが優れていますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Neither wins everywhere. Re-rendering is simple to reason about, but can do extra work. Signals are precise and fast, but dependency tracking can feel like magic when something does not update. Both aim at the same promise: the screen follows the data.",
+      "jp": "どこでも勝つ方はありません。再レンダリングは理解しやすい反面、余計な処理をすることがあります。シグナルは正確で速い反面、更新されないとき、依存の追跡が魔法のように感じられます。どちらも、画面がデータに従う、という同じ約束を目指しています。"
+     },
+     {
+      "sp": 0,
+      "en": "Can you sum it up?",
+      "jp": "まとめてもらえますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Props bring data down, rendering turns data into a screen description, and the framework updates the real DOM efficiently. It does this either by comparing copies or by tracking exactly who depends on what. Also, the Web lecture explains the browser side of that DOM.",
+      "jp": "プロップスがデータを下へ運び、レンダリングがデータを画面の記述に変え、フレームワークが本物のDOMを効率よく更新します。それは、コピーを比べるか、誰が何に依存しているかを正確に追うか、のどちらかです。そのDOMのブラウザ側は、Web講義で説明しています。"
+     }
+    ]
+   },
+   {
+    "t": "第3講：状態管理",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, what exactly is state?",
+      "jp": "ケン、状態とは、正確には何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "State is data that changes over time and affects what the user sees. Examples are the text in an input box, whether a menu is open, or the items in a cart. If something never changes, it is not state, it is just a constant.",
+      "jp": "状態とは、時間とともに変わり、ユーザーに見えるものに影響するデータです。入力欄の文字、メニューが開いているか、カートの中身などが例です。変わらないものは状態ではなく、ただの定数です。"
+     },
+     {
+      "sp": 0,
+      "en": "Where should state live?",
+      "jp": "状態は、どこに置くべきですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A good rule is to keep it as close as possible to where it is used. If only one component needs it, keep it local. If two siblings need it, move it up to their nearest common parent and pass it down. This is often called lifting state up.",
+      "jp": "良い原則は、使う場所のできるだけ近くに置くことです。一つのコンポーネントだけが必要なら、ローカルに置きます。兄弟の二つが必要なら、最も近い共通の親に移して、下へ渡します。これは、状態の持ち上げと呼ばれます。"
+     },
+     {
+      "sp": 0,
+      "en": "What if many distant parts need the same data?",
+      "jp": "離れた多くの部分が、同じデータを必要とするときは？"
+     },
+     {
+      "sp": 1,
+      "en": "Then people use a shared store, a single place that holds that state and lets any component read or update it in a controlled way. It avoids passing props through many layers. But it also creates a global thing that anything can touch, so use it only for truly shared data.",
+      "jp": "そのときは、共有ストアを使います。その状態を一か所で持ち、どのコンポーネントも、決められた方法で読み書きできるものです。多くの階層をプロップスで渡さずに済みます。一方、何からでも触れる、グローバルなものも生まれるので、本当に共有するデータだけに使います。"
+     },
+     {
+      "sp": 0,
+      "en": "I heard about derived state. What is that?",
+      "jp": "派生状態という言葉を聞きました。それは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Derived state is a value you can calculate from other state, like a total price from a list of items. Do not store it separately. If you store both, they can drift apart, and you get a screen that disagrees with itself.",
+      "jp": "派生状態は、商品の一覧から合計金額を出すように、他の状態から計算できる値です。別々に保存してはいけません。両方を保存すると、ずれていき、画面が自己矛盾を起こします。"
+     },
+     {
+      "sp": 0,
+      "en": "What are the common state bugs?",
+      "jp": "状態でよくあるバグは、何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Three classic ones. Copying the same data into two places, mutating an object in place so the framework does not notice the change, and stale values captured by an old callback. A good habit is to treat state as read-only and always make a new copy when you update it.",
+      "jp": "代表的なのは三つです。同じデータを二か所にコピーすること、オブジェクトをその場で書き換えて、変更にフレームワークが気づかないこと、古いコールバックが捕まえた、古い値です。良い習慣は、状態を読み取り専用として扱い、更新するたびに新しいコピーを作ることです。"
+     },
+     {
+      "sp": 0,
+      "en": "What should I remember?",
+      "jp": "何を覚えておけばいいですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Keep the smallest amount of state, in the lowest place that works, and derive everything else. Share only when you must. Most state bugs come from having two sources of truth instead of one.",
+      "jp": "状態は最小限にして、うまくいく中で一番低い場所に置き、それ以外は計算で出します。共有は、必要なときだけです。状態のバグの多くは、真実の情報源が一つではなく、二つあることから生まれます。"
+     }
+    ]
+   },
+   {
+    "t": "第4講：データ取得とキャッシュ",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, how does a front-end app get data from a server?",
+      "jp": "ケン、フロントエンドのアプリは、サーバーからどうやってデータを取るのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "It sends a request to an endpoint, usually over HTTP, and gets back data, often in JSON. Also, the API lecture covers how those endpoints are designed. The tricky part on the front end is that this takes time and can fail.",
+      "jp": "エンドポイントに、たいていHTTPでリクエストを送り、多くはJSONでデータを受け取ります。そのエンドポイントの設計は、API講義で扱いました。フロントエンドで難しいのは、これに時間がかかり、失敗もあり得ることです。"
+     },
+     {
+      "sp": 0,
+      "en": "So what should the screen show while waiting?",
+      "jp": "では、待っている間、画面には何を出すべきですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Every request has at least three states: loading, success, and error. Show a loading hint, then the data, or a clear message with a way to retry. Many bugs come from only designing the success case, which the UX lecture warns about too.",
+      "jp": "どのリクエストにも、少なくとも、読み込み中、成功、エラーの三つの状態があります。読み込み中の表示を出し、次にデータか、やり直せる方法を添えた分かりやすいメッセージを出します。多くのバグは、成功の場合だけを設計することから生まれ、UX講義も、それを戒めています。"
+     },
+     {
+      "sp": 0,
+      "en": "Is server data the same as the state we discussed before?",
+      "jp": "サーバーのデータは、前に話した状態と同じですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Not quite. Server state is a copy of data owned by someone else, so it can become out of date at any moment. Client state, like whether a menu is open, belongs only to the browser. Treating them differently helps a lot.",
+      "jp": "少し違います。サーバー状態は、他者が所有するデータのコピーなので、いつでも古くなる可能性があります。メニューが開いているかのようなクライアント状態は、ブラウザだけのものです。両者を分けて扱うと、とても楽になります。"
+     },
+     {
+      "sp": 0,
+      "en": "Why do people cache server data?",
+      "jp": "なぜサーバーのデータをキャッシュするのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Caching means keeping a recent copy so the screen can appear instantly and you avoid repeated requests. The cost is staleness, so the cache needs rules: when to reuse it, when to refetch in the background, and when to throw it away. Cache invalidation is famously one of the hard problems.",
+      "jp": "キャッシュは、最近のコピーを持っておくことで、画面をすぐに出し、同じリクエストの繰り返しを避けます。代償は古さなので、いつ再利用し、いつ裏で取り直し、いつ捨てるか、のルールが必要です。キャッシュの無効化は、難しい問題の一つとして有名です。"
+     },
+     {
+      "sp": 0,
+      "en": "What is an optimistic update?",
+      "jp": "楽観的更新とは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "When the user presses like, you show the new result right away, before the server confirms. If the server later says no, you roll back and tell the user. It feels fast, but only works when failures are rare and rollback is easy to do correctly.",
+      "jp": "ユーザーがいいねを押したら、サーバーの確認を待たず、すぐ新しい結果を表示します。あとでサーバーが拒否したら、元に戻して、ユーザーに伝えます。速く感じられますが、失敗が少なく、正しく元に戻せる場合に限ります。"
+     },
+     {
+      "sp": 0,
+      "en": "And forms and validation?",
+      "jp": "では、フォームと検証は？"
+     },
+     {
+      "sp": 1,
+      "en": "Validate on the front end to give quick, friendly feedback, but never trust it for safety. Anyone can bypass your page and send requests directly, so the server must check everything again. In short, front-end checks are for the user, server checks are for protection.",
+      "jp": "フロントエンドでの検証は、素早く親切なフィードバックのために行いますが、安全のためには信用してはいけません。誰でもページを回避して、直接リクエストを送れるので、サーバーがもう一度すべてを確認しなければなりません。要するに、フロントの確認は利用者のため、サーバーの確認は守るためです。"
+     }
+    ]
+   },
+   {
+    "t": "第5講：ルーティング、サーバー描画、ビルド",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, what is routing in a front-end app?",
+      "jp": "ケン、フロントエンドのアプリでのルーティングとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Routing connects the address in the browser to a screen. In a single-page app, clicking a link does not load a new page from the server. The app changes the address using the browser history, and swaps the components on screen itself.",
+      "jp": "ルーティングは、ブラウザのアドレスと画面を結びつけます。シングルページアプリでは、リンクを押しても、サーバーから新しいページを読み込みません。ブラウザの履歴を使ってアドレスを変え、画面のコンポーネントを自分で入れ替えます。"
+     },
+     {
+      "sp": 0,
+      "en": "What is the downside of that?",
+      "jp": "それの欠点は、何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "The first load sends mostly empty HTML, then JavaScript builds the screen in the browser. That can be slow on weak phones and hard for search engines or link previews to read. This is where server-side rendering comes in.",
+      "jp": "最初の読み込みでは、ほぼ空のHTMLが届き、そのあとJavaScriptがブラウザで画面を作ります。弱い端末では遅くなり、検索エンジンやリンクのプレビューにも読み取りにくくなります。ここでサーバー側の描画が登場します。"
+     },
+     {
+      "sp": 0,
+      "en": "How does server-side rendering work?",
+      "jp": "サーバー側の描画は、どう動くのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "The server runs your components and sends ready-made HTML, so the user sees content quickly. Then the browser downloads the JavaScript and attaches event handlers to that existing HTML. That attaching step is called hydration.",
+      "jp": "サーバーがコンポーネントを実行し、出来上がったHTMLを送るので、ユーザーはすぐ内容を見られます。そのあと、ブラウザがJavaScriptを取得し、そのHTMLにイベントの処理をつなげます。このつなげる段階が、ハイドレーションです。"
+     },
+     {
+      "sp": 0,
+      "en": "Is there a catch?",
+      "jp": "落とし穴は、ありますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Yes. Until hydration finishes, the page looks ready but may not respond to taps. Also the HTML from the server and the first render in the browser must match, or you get errors. You gain speed to first content, but you add server work and complexity.",
+      "jp": "あります。ハイドレーションが終わるまで、ページは準備できて見えても、タップに反応しないことがあります。また、サーバーのHTMLと、ブラウザでの最初の描画が一致しないと、エラーになります。最初の表示は速くなりますが、サーバーの作業と複雑さが増えます。"
+     },
+     {
+      "sp": 0,
+      "en": "What do build tools do?",
+      "jp": "ビルドツールは、何をするのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "They take your many source files and prepare them for the browser. They combine files into bundles, remove unused code, shrink the text, and translate newer syntax. This bundling is also why we can write code in many small files during development.",
+      "jp": "たくさんのソースファイルを受け取り、ブラウザ向けに整えます。ファイルを束ねてバンドルにし、使われないコードを除き、文字を小さくし、新しい書き方を変換します。この束ねる処理のおかげで、開発中は小さなファイルに分けて書けます。"
+     },
+     {
+      "sp": 0,
+      "en": "Why does bundle size matter?",
+      "jp": "なぜバンドルの大きさが重要なのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Every byte must be downloaded, parsed, and run, and phones with slow networks feel this the most. Big bundles delay the moment a page becomes usable. So teams split code by route and load heavy parts only when needed, as the mobile lecture also advises.",
+      "jp": "すべてのバイトは、ダウンロードされ、解析され、実行されなければならず、遅い回線の携帯で、最も強く影響します。大きなバンドルは、ページが使えるようになる時間を遅らせます。そのため、ルートごとにコードを分け、重い部分は必要なときだけ読み込みます。これはモバイル講義の助言とも同じです。"
+     }
+    ]
+   },
+   {
+    "t": "第6講：安全性、保守性、そして選ぶこと",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, what is XSS, and why should front-end developers care?",
+      "jp": "ケン、XSSとは何ですか？ フロントエンドの開発者は、なぜ気にするべきですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Cross-site scripting means an attacker gets their own script to run inside your page. It usually happens when untrusted text is inserted as HTML instead of plain text. The script then runs with your page's powers, so it can read data or act as the user.",
+      "jp": "クロスサイト・スクリプティングは、攻撃者が自分のスクリプトを、あなたのページの中で動かすことです。多くは、信用できない文字列を、ただの文字ではなくHTMLとして挿入したときに起きます。スクリプトはページの権限で動くため、データを読んだり、ユーザーとして操作したりできます。"
+     },
+     {
+      "sp": 0,
+      "en": "How do frameworks help?",
+      "jp": "フレームワークは、どう役立ちますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Most escape text by default, which means special characters like angle brackets are shown as plain characters, not run as code. The danger returns when you use the escape hatches that insert raw HTML, or put user input into links or styles. Treat those as high-risk and clean the input carefully. Also, the safe design lecture calls this making the safe path the default.",
+      "jp": "多くは、文字を標準でエスケープします。つまり山括弧のような特殊文字は、コードとして実行されず、ただの文字として表示されます。生のHTMLを挿入する抜け道を使ったり、ユーザー入力をリンクやスタイルに入れたりすると、危険が戻ります。それらは高リスクとして扱い、入力を慎重に無害化します。安全設計講義は、これを、安全な道を標準にすること、と呼んでいます。"
+     },
+     {
+      "sp": 0,
+      "en": "What about dependency risk?",
+      "jp": "依存ライブラリのリスクは、どうですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A typical front-end project pulls in hundreds of packages written by strangers, and each one runs with full power in your build and in your users' browsers. A single hijacked package can harm many sites. So keep dependencies few, pin and review updates, and watch for known vulnerabilities.",
+      "jp": "典型的なフロントエンドのプロジェクトは、見知らぬ人が書いた何百ものパッケージを取り込み、その一つ一つが、ビルドでもユーザーのブラウザでも、全権限で動きます。乗っ取られたパッケージが一つあれば、多くのサイトに被害が出ます。依存は少なくし、更新は固定して確認し、既知の脆弱性にも目を配ります。"
+     },
+     {
+      "sp": 0,
+      "en": "How do you test components?",
+      "jp": "コンポーネントは、どうテストしますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Test behavior the way a user sees it: render the component, click a button, and check the visible result. Avoid testing internal details like private variables, because those tests break whenever you refactor. Also, the testing lecture explains why a few end-to-end tests plus many small ones works best.",
+      "jp": "ユーザーから見える形で、振る舞いをテストします。コンポーネントを描画し、ボタンを押して、見える結果を確認します。内部の変数のような細部をテストするのは避けます。リファクタリングのたびに、そのテストが壊れるからです。少数のエンドツーエンドのテストと、多数の小さなテストの組み合わせが最適な理由は、テスト講義で説明しています。"
+     },
+     {
+      "sp": 0,
+      "en": "Should I always pick a framework, then?",
+      "jp": "では、いつもフレームワークを選ぶべきですか？"
+     },
+     {
+      "sp": 1,
+      "en": "No. Choose by the problem: team size, how interactive the screen is, how long the project will live, and what people already know. A popular tool is easier to hire for and find help with, but it also brings upgrades and churn. Sometimes plain HTML and a little JavaScript is the more durable answer.",
+      "jp": "いいえ。問題に合わせて選びます。チームの大きさ、画面の対話性の高さ、プロジェクトの寿命、そして人がすでに知っていることです。人気の道具は、人を探しやすく助けも見つけやすい反面、アップグレードや変化の波も連れてきます。普通のHTMLと少しのJavaScriptが、より長持ちする答えのこともあります。"
+     },
+     {
+      "sp": 0,
+      "en": "How does this relate to a small single-file app with no build step?",
+      "jp": "それは、ビルドなしの小さな単一ファイルのアプリと、どう関係しますか？"
+     },
+     {
+      "sp": 1,
+      "en": "For a small personal app, one file with no build has real strengths: nothing to install, no dependency to hijack, and it still opens in ten years. You manage state and updates by hand, so keep the code tidy and escape every piece of user text. Also, the authentication lecture is a good reminder to keep secrets out of such files. The takeaway is to match the tool to the size of the problem.",
+      "jp": "小さな個人用アプリでは、ビルドなしの単一ファイルには、本当の強みがあります。インストールするものがなく、乗っ取られる依存もなく、十年後でも開けます。状態と更新は手作業になるので、コードを整え、ユーザーの文字はすべてエスケープします。秘密情報をそうしたファイルに入れないことは、認証講義の良い教訓です。要点は、道具を問題の大きさに合わせることです。"
+     }
+    ]
+   }
+  ]
+ }
+]

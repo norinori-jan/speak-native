@@ -1,0 +1,114 @@
+[
+ {
+  "id": "lecture-embed",
+  "ic": "🔌",
+  "n": "組み込みとリアルタイム講義：小さな機械を確実に動かす（やさしい→難しい）",
+  "hint": "Lecture style on embedded and real-time systems: Ken teaches Mia microcontrollers, firmware, interrupts, real-time scheduling, buses, power and watchdogs, secure updates, testing and edge AI, linking to the chip, IoT, OS, Linux, crypto, testing, safe design, observability, security operations and machine learning lectures",
+  "level": 4,
+  "keywords": ["script", "lecture", "coding"],
+  "d": [
+   {
+    "t": "第1講：組み込みシステムとは何か",
+    "l": [
+     {"sp": 0, "en": "Ken, what is an embedded system?", "jp": "ケン、組み込みシステムとは何ですか？"},
+     {"sp": 1, "en": "It is a small computer hidden inside a device to do one job. Think of a washing machine, a car engine controller, or a smart thermostat. You never see a keyboard or a screen, you just see the device working.", "jp": "機器の中に隠れていて、一つの仕事をする小さなコンピュータです。洗濯機、車のエンジン制御装置、スマートサーモスタットなどを思い浮かべてください。キーボードも画面も見えず、機器が動いているのが見えるだけです。"},
+     {"sp": 0, "en": "Is it the same as my laptop?", "jp": "私のノートパソコンと同じですか？"},
+     {"sp": 1, "en": "Not really. A laptop is general purpose, so it runs many different programs. An embedded system usually runs one fixed program made for one task, which lets the hardware be small, cheap, and low in power use.", "jp": "いいえ、あまり同じではありません。ノートパソコンは汎用で、いろいろなプログラムを動かします。組み込みは、たいてい一つの作業のための固定されたプログラムを動かすので、ハードウェアを小さく、安く、省電力にできます。"},
+     {"sp": 0, "en": "What is a microcontroller?", "jp": "マイクロコントローラとは何ですか？"},
+     {"sp": 1, "en": "It is a tiny chip that puts a processor, a little memory, and input and output pins on one piece of silicon. It starts running your program the moment power comes on. See the chip lecture, which explains how processors work inside.", "jp": "プロセッサ、少しのメモリ、入出力のピンを、一つのシリコンにまとめた小さなチップです。電源が入った瞬間に、あなたのプログラムを動かし始めます。プロセッサの内部の仕組みは、the chip lecture で説明しています。"},
+     {"sp": 0, "en": "How much memory does it have?", "jp": "メモリはどれくらいありますか？"},
+     {"sp": 1, "en": "Very little compared with a phone or a laptop. Because of that, every byte of memory and every bit of battery power counts, and the program must be written with care.", "jp": "スマートフォンやノートパソコンと比べると、とても少ないです。そのため、メモリの一バイト一バイトと、電池の電力の一滴一滴が大切で、プログラムは注意して書く必要があります。"},
+     {"sp": 0, "en": "Do these devices connect to the internet?", "jp": "こうした機器は、インターネットにつながりますか？"},
+     {"sp": 1, "en": "Many do. Once they are connected, we call them Internet of Things devices, and the IoT lecture covers that side. In this lecture, we look inside a single device.", "jp": "多くはつながります。つながると、モノのインターネットの機器と呼ばれ、その面は the IoT lecture で扱います。この講義では、一つの機器の内側を見ていきます。"},
+     {"sp": 0, "en": "So what is the key idea?", "jp": "では、重要な考え方は何ですか？"},
+     {"sp": 1, "en": "Embedded systems are small, dedicated computers with tight limits. And they must run reliably for years, often without anyone touching them.", "jp": "組み込みシステムは、厳しい制限のある、専用の小さなコンピュータです。そして、誰も触れないまま、何年も確実に動き続ける必要があります。"}
+    ]
+   },
+   {
+    "t": "第2講：ファームウェア、割り込み、メモリの制限",
+    "l": [
+     {"sp": 0, "en": "What is firmware?", "jp": "ファームウェアとは何ですか？"},
+     {"sp": 1, "en": "It is the software stored in the device's permanent memory, called flash. It is the program the microcontroller runs. The name comes from being between hardware and software, and users rarely change it.", "jp": "機器の永続的なメモリ、フラッシュに保存されたソフトウェアです。マイクロコントローラが動かすプログラムです。名前は、ハードウェアとソフトウェアの中間にあることに由来し、利用者はめったに変更しません。"},
+     {"sp": 0, "en": "How does it notice a button press?", "jp": "ボタンが押されたことを、どうやって知るのですか？"},
+     {"sp": 1, "en": "There are two ways. Polling means the program keeps asking, is the button pressed, again and again. An interrupt means the hardware taps the processor on the shoulder and says, something happened, deal with it now.", "jp": "二つの方法があります。ポーリングは、プログラムが、ボタンは押されたか、と何度も聞き続けることです。割り込みは、ハードウェアがプロセッサの肩をたたいて、何か起きたので今すぐ対応して、と伝えることです。"},
+     {"sp": 0, "en": "Which one is better?", "jp": "どちらがよいのですか？"},
+     {"sp": 1, "en": "Polling is simple, but it wastes time and power. Interrupts react quickly and let the chip sleep, but they are harder. The handler must be very short, and data shared with the main program can change in the middle of your work.", "jp": "ポーリングは単純ですが、時間と電力を無駄にします。割り込みは素早く反応でき、チップを眠らせられますが、難しいです。処理は非常に短くする必要があり、メインのプログラムと共有するデータが、作業の途中で変わることがあります。"},
+     {"sp": 0, "en": "What about the memory limits?", "jp": "メモリの制限はどうですか？"},
+     {"sp": 1, "en": "There is flash for the code and a small RAM for working data. So designers often avoid dynamic allocation, which means asking for memory while running, because it can become fragmented and run out after months. They prefer fixed-size buffers decided in advance.", "jp": "コード用のフラッシュと、作業データ用の小さなRAMがあります。そのため設計者は、動的確保、つまり実行中にメモリを要求することを避けることが多いです。何か月も経つと、断片化して足りなくなることがあるからです。事前に決めた固定サイズのバッファを好みます。"},
+     {"sp": 0, "en": "Do these devices run an operating system?", "jp": "こうした機器は、オペレーティングシステムを動かしますか？"},
+     {"sp": 1, "en": "Often not. A simple loop is enough for small jobs, and we call that bare metal. When tasks multiply, a small real-time operating system can run several tasks in turn. Bigger devices run Linux, as in the Linux lecture, and the OS lecture explains the general ideas.", "jp": "動かさないことも多いです。小さな仕事なら単純なループで足り、それをベアメタルと呼びます。仕事が増えたら、小さなリアルタイムOSが複数のタスクを順番に動かせます。大きな機器はLinuxを動かし、それは the Linux lecture にあります。一般的な考え方は the OS lecture で説明しています。"},
+     {"sp": 0, "en": "Can you sum it up?", "jp": "まとめてもらえますか？"},
+     {"sp": 1, "en": "Firmware is the one program on the device. Interrupts and polling are two ways to notice events, and tight memory means you must plan ahead. Choose the simplest structure that works.", "jp": "ファームウェアは、機器の上の一つのプログラムです。割り込みとポーリングは、出来事に気づく二つの方法で、メモリが厳しいので、先に計画する必要があります。動く中で、いちばん単純な構造を選びましょう。"}
+    ]
+   },
+   {
+    "t": "第3講：リアルタイムと締め切り",
+    "l": [
+     {"sp": 0, "en": "What does real-time mean?", "jp": "リアルタイムとは、どういう意味ですか？"},
+     {"sp": 1, "en": "It does not mean fast. It means on time. A real-time system must give the right answer before a deadline, and a late answer can be as bad as a wrong one.", "jp": "速いという意味ではありません。間に合うという意味です。リアルタイムシステムは、締め切りの前に正しい答えを出す必要があり、遅い答えは、間違った答えと同じくらい悪いことがあります。"},
+     {"sp": 0, "en": "Can you give an example?", "jp": "例を挙げてもらえますか？"},
+     {"sp": 1, "en": "An airbag controller is one. If it fires too late, it is useless. That is a hard deadline, where missing even once is a failure. A soft deadline is like video playback, where a dropped frame is annoying but not a disaster.", "jp": "エアバッグの制御装置がそうです。作動が遅すぎたら、役に立ちません。これがハードな締め切りで、一度でも間に合わなければ失敗です。ソフトな締め切りは動画の再生のようなもので、コマが落ちると不快ですが、災難ではありません。"},
+     {"sp": 0, "en": "How do tasks share the processor?", "jp": "タスクは、プロセッサをどう分け合いますか？"},
+     {"sp": 1, "en": "A scheduler decides which task runs next. In many real-time systems, each task has a priority, and the highest priority task that is ready always runs first, even if it has to interrupt a lower one.", "jp": "スケジューラが、次にどのタスクを動かすか決めます。多くのリアルタイムシステムでは、各タスクに優先度があり、準備ができた中で最も優先度の高いタスクが、たとえ低いタスクを中断してでも、必ず先に動きます。"},
+     {"sp": 0, "en": "What is priority inversion?", "jp": "優先度の逆転とは何ですか？"},
+     {"sp": 1, "en": "Say a low priority task holds a lock on a shared resource. A high priority task needs that lock, so it waits. Then a medium priority task runs and keeps the low one from finishing, so the high one is stuck behind a medium one. A known fix is to raise the low task's priority while it holds the lock.", "jp": "優先度の低いタスクが、共有の資源のロックを持っているとします。優先度の高いタスクがそのロックを必要とし、待ちます。そこへ中くらいのタスクが動き、低いタスクの終了を妨げるので、高いタスクが中くらいのタスクの後ろで止まります。これが優先度の逆転です。よく知られた対策は、ロックを持っている間、低いタスクの優先度を上げることです。"},
+     {"sp": 0, "en": "So timing is part of being correct?", "jp": "では、時間も、正しさの一部なのですか？"},
+     {"sp": 1, "en": "Yes. In ordinary software, a correct result is enough. Here the result and the time both count. So we measure the worst-case time, not the average, and we avoid things with unbounded delay, like waiting forever for a network reply.", "jp": "はい。普通のソフトウェアでは、正しい結果があれば十分です。ここでは、結果と時間の両方が大切です。そのため、平均ではなく最悪の場合の時間を測り、ネットワークの返事を延々と待つような、遅れに上限のないものを避けます。"},
+     {"sp": 0, "en": "What should I remember?", "jp": "何を覚えておけばよいですか？"},
+     {"sp": 1, "en": "Real-time means predictable, not just fast. Know your deadlines, design for the worst case, and treat a missed deadline as a bug.", "jp": "リアルタイムは、速いだけでなく、予測できることを意味します。締め切りを把握し、最悪の場合に備えて設計し、間に合わないことをバグとして扱いましょう。"}
+    ]
+   },
+   {
+    "t": "第4講：ハードウェアとの接続、電力、ウォッチドッグ",
+    "l": [
+     {"sp": 0, "en": "How does a chip talk to the outside world?", "jp": "チップは、外の世界とどう話すのですか？"},
+     {"sp": 1, "en": "Through its pins. The simplest kind is GPIO, which means general purpose input and output. A pin can be set high or low to turn on an LED, or it can be read to see whether a switch is closed.", "jp": "ピンを通して話します。いちばん単純なのがGPIOで、汎用の入出力という意味です。ピンを高か低に設定してLEDをつけたり、読み取ってスイッチが閉じているか調べたりできます。"},
+     {"sp": 0, "en": "What about sensors that give smooth values?", "jp": "滑らかな値を出すセンサーは、どうですか？"},
+     {"sp": 1, "en": "The real world is continuous, like temperature. An ADC, or analog-to-digital converter, measures a voltage and turns it into a number. Noise and limited resolution mean that number is only an approximation, so software often averages several readings.", "jp": "現実の世界は、温度のように連続的です。ADC、つまりアナログデジタル変換器は、電圧を測って数に変えます。ノイズと限られた分解能のため、その数は近似にすぎず、ソフトウェアは複数の読み取りを平均することがよくあります。"},
+     {"sp": 0, "en": "What is a bus?", "jp": "バスとは何ですか？"},
+     {"sp": 1, "en": "A bus is a set of shared wires that many chips use to talk. A serial link sends bits one after another over few wires. An I2C-style bus lets one controller talk to many sensors over just two wires, because each device has its own address.", "jp": "バスは、多くのチップが話すために使う、共有の配線です。シリアル通信は、少ない線でビットを一つずつ送ります。I2Cのようなバスは、各機器が自分のアドレスを持つので、一つの制御役が、たった二本の線で多くのセンサーと話せます。"},
+     {"sp": 0, "en": "Many devices run on batteries. How do they last?", "jp": "多くの機器は電池で動きます。どうやって長持ちさせるのですか？"},
+     {"sp": 1, "en": "By sleeping. The chip spends most of its time in deep sleep, wakes up on a timer or an interrupt, does a quick job, and sleeps again. Turning on a radio costs a lot of energy, so devices send data rarely. Average power matters more than peak power.", "jp": "眠ることでです。チップは、ほとんどの時間を深い眠りで過ごし、タイマーや割り込みで目覚め、短い仕事をして、また眠ります。無線を入れると多くのエネルギーを使うので、データはまれにしか送りません。ピークの電力より、平均の電力が大切です。"},
+     {"sp": 0, "en": "What if the program freezes?", "jp": "プログラムが固まったら、どうなりますか？"},
+     {"sp": 1, "en": "That is what a watchdog timer is for. It is a hardware countdown, and a healthy program must reset it regularly. If the program hangs, the countdown reaches zero and the hardware restarts the chip. It should be reset only when the whole system is healthy, and the reason for each restart should be logged.", "jp": "そのためにウォッチドッグタイマーがあります。ハードウェアのカウントダウンで、正常なプログラムは、定期的にそれをリセットしなければなりません。プログラムが止まると、カウントがゼロになり、ハードウェアがチップを再起動します。システム全体が正常なときだけリセットするべきで、再起動の理由は記録するべきです。"},
+     {"sp": 0, "en": "Can you summarize?", "jp": "要約してもらえますか？"},
+     {"sp": 1, "en": "Pins, converters, and buses connect software to the world. Sleep saves power, and a watchdog is a safety net that brings a frozen device back to life.", "jp": "ピン、変換器、バスが、ソフトウェアを現実の世界につなぎます。睡眠は電力を節約し、ウォッチドッグは、固まった機器を復活させる安全網です。"}
+    ]
+   },
+   {
+    "t": "第5講：更新と防御：セキュアブートと署名つきアップデート",
+    "l": [
+     {"sp": 0, "en": "Why update a device at all?", "jp": "そもそも、なぜ機器を更新するのですか？"},
+     {"sp": 1, "en": "Bugs and security holes are found after the device ships. A device that can never be fixed becomes a permanent risk, so update support must be planned from the first day of design.", "jp": "バグやセキュリティの穴は、出荷した後に見つかります。決して直せない機器は、永続的な危険になるので、更新の仕組みは、設計の初日から計画する必要があります。"},
+     {"sp": 0, "en": "How does an over-the-air update work?", "jp": "無線での更新は、どう動くのですか？"},
+     {"sp": 1, "en": "New firmware arrives through the network or a radio link. It needs care, because if power fails halfway, the device must not become a brick. A common design keeps two firmware slots and switches to the new one only after it has been verified.", "jp": "新しいファームウェアが、ネットワークや無線で届きます。注意が必要で、途中で電源が切れても、機器が使えなくなってはいけません。よくある設計は、ファームウェアの置き場を二つ持ち、検証が済んでから新しい方に切り替えます。"},
+     {"sp": 0, "en": "What is secure boot?", "jp": "セキュアブートとは何ですか？"},
+     {"sp": 1, "en": "At startup, the device checks the digital signature of the firmware using a public key built into it. Only code signed by the maker's private key can run. The same check applies to updates, and old versions can be blocked, so an attacker cannot push fake or outdated firmware. See the crypto lecture, which explains signatures.", "jp": "起動のとき、機器は、中に組み込まれた公開鍵を使って、ファームウェアのデジタル署名を確認します。作り手の秘密鍵で署名されたコードだけが動けます。同じ確認が更新にも使われ、古い版も拒否できるので、攻撃者は偽物や古いファームウェアを入れられません。署名は the crypto lecture で説明しています。"},
+     {"sp": 0, "en": "Where are the keys kept?", "jp": "鍵は、どこに置くのですか？"},
+     {"sp": 1, "en": "The private signing key stays in a well-guarded place at the maker, never in the device. Secrets that a device needs, like its identity key, should sit in a protected hardware area, often called a secure element, so reading the flash does not reveal them. And never use the same secret in every device, or one leak breaks them all.", "jp": "秘密の署名鍵は、作り手のよく守られた場所に置き、機器には決して入れません。機器が必要とする秘密、たとえば身元の鍵は、保護されたハードウェア領域、よくセキュアエレメントと呼ばれるものに置き、フラッシュを読んでも見えないようにします。そして、全機器に同じ秘密を使ってはいけません。一つ漏れると全部が破られます。"},
+     {"sp": 0, "en": "Why are default passwords so dangerous?", "jp": "初期パスワードは、なぜそんなに危険なのですか？"},
+     {"sp": 1, "en": "If every device ships with the same admin password, one leaked list opens thousands of devices. Automated scans find exposed devices very quickly. So each device needs a unique credential, or must force a new password at first use. Unpatched devices also stay exposed for years, and the security operations lecture shows how defenders watch for that.", "jp": "全機器が同じ管理者パスワードで出荷されると、一つの漏れたリストが何千もの機器を開けてしまいます。自動のスキャンは、露出した機器をとても素早く見つけます。だから、各機器に固有の認証情報を持たせるか、最初の使用時に新しいパスワードを強制する必要があります。また、パッチのない機器は何年も露出したままで、守る側がそれをどう監視するかは、the security operations lecture にあります。"},
+     {"sp": 0, "en": "What is the takeaway?", "jp": "要点は何ですか？"},
+     {"sp": 1, "en": "Make every device updatable, verify every update with a signature, protect the keys, and never ship shared default passwords.", "jp": "すべての機器を更新できるようにし、すべての更新を署名で検証し、鍵を守り、共通の初期パスワードで出荷しないことです。"}
+    ]
+   },
+   {
+    "t": "第6講：テスト、安全設計、エッジAI",
+    "l": [
+     {"sp": 0, "en": "How do you test code that controls hardware?", "jp": "ハードウェアを制御するコードは、どうテストしますか？"},
+     {"sp": 1, "en": "In layers. Pure logic can be tested on a normal computer. Simulation runs the firmware on a virtual chip. Hardware-in-the-loop, or HIL, connects the real controller to a box that pretends to be the machine and its sensors. See the testing lecture, which covers the general ideas.", "jp": "層に分けて行います。純粋な論理は、普通のコンピュータでテストできます。シミュレーションは、仮想のチップの上でファームウェアを動かします。ハードウェアインザループ、HILは、本物の制御装置を、機械とそのセンサーのふりをする箱につなぎます。一般的な考え方は the testing lecture にあります。"},
+     {"sp": 0, "en": "Why is HIL so useful?", "jp": "HILは、なぜそんなに役に立つのですか？"},
+     {"sp": 1, "en": "You can inject faults safely, like a cut sensor wire, a power dip, or noisy signals. Doing that on a real machine could be dangerous or expensive. You can also repeat thousands of tests overnight, automatically.", "jp": "切れたセンサー線、電源の低下、ノイズの多い信号といった故障を、安全に与えられます。本物の機械でそれをすると、危険だったり高くついたりします。また、何千ものテストを、夜のうちに自動で繰り返せます。"},
+     {"sp": 0, "en": "What is fail-safe design?", "jp": "フェイルセーフ設計とは何ですか？"},
+     {"sp": 1, "en": "Fail-safe means that when something goes wrong, the system falls into a safe state. A train brake, for example, applies when air pressure is lost. So you assume every sensor can fail, check values for plausibility, use redundancy for critical parts, and define the safe state in advance. See the safe design lecture for more.", "jp": "何かが起きたとき、システムが安全な状態に落ち着くことです。たとえば列車のブレーキは、空気の圧力が失われると作動します。だから、すべてのセンサーは故障しうると考え、値がありえるか確認し、重要な部分には冗長性を持たせ、安全な状態を先に決めます。the safe design lecture でさらに深く扱います。"},
+     {"sp": 0, "en": "What happens after the device ships?", "jp": "出荷した後は、どうなりますか？"},
+     {"sp": 1, "en": "You cannot attach a debugger to a device in a customer's home. So devices keep small logs, error counters, and the reason for the last reset, and can report them in a way that respects privacy. It is a small cousin of the observability lecture. Keep logs short and never put secrets in them.", "jp": "お客様の家にある機器に、デバッガをつなぐことはできません。そのため機器は、小さなログ、エラーの回数、直前のリセットの理由を保持し、プライバシーを尊重する形で報告できるようにします。the observability lecture の小さな親戚です。ログは短くし、秘密は決して入れません。"},
+     {"sp": 0, "en": "What about AI on small devices?", "jp": "小さな機器でのAIは、どうですか？"},
+     {"sp": 1, "en": "Edge AI runs a trained model on the device itself, for jobs like hearing a wake word or spotting an unusual vibration. The model is trained elsewhere and then shrunk to fit. It gives low delay, works offline, and keeps data local. See the machine learning lecture, which explains training. But a model can be wrong, so wrap it in simple safety checks.", "jp": "エッジAIは、学習済みのモデルを機器そのものの上で動かし、呼びかけの言葉を聞き取ったり、普通でない振動を見つけたりします。モデルは別の場所で学習し、収まるように小さくします。遅れが少なく、オフラインで動き、データを手元に残せます。学習は the machine learning lecture で説明しています。ただし、モデルは間違うことがあるので、単純な安全確認で包みましょう。"},
+     {"sp": 0, "en": "Is safety only about technology?", "jp": "安全は、技術だけの話ですか？"},
+     {"sp": 1, "en": "No, it is also about people. Review each other's code, write down the hazards, investigate near misses without blame, and treat every field failure as a lesson. To sum up, test in layers, design for a safe failure, learn from the field, and keep a human-friendly safety culture.", "jp": "いいえ、人の話でもあります。互いのコードを見直し、危険を書き出し、ヒヤリとした出来事を責めずに調べ、現場での故障をすべて教訓にします。まとめると、層でテストし、安全に失敗するよう設計し、現場から学び、人にやさしい安全の文化を保つことです。"}
+    ]
+   }
+  ]
+ }
+]

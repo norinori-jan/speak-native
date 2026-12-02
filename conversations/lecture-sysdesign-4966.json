@@ -1,0 +1,406 @@
+[
+ {
+  "id": "lecture-sysdesign",
+  "ic": "🏛️",
+  "n": "システム設計講義：考え方と面接の型（やさしい→難しい）",
+  "hint": "Lecture style on system design: Ken teaches Mia a repeatable design framework, estimation, building blocks, scaling data, reliability and a worked URL shortener example, linking to the API, NoSQL, SQL, networking, cloud, authentication, observability, DevOps, Kubernetes and Rust and Go lectures",
+  "level": 4,
+  "keywords": [
+   "script",
+   "lecture",
+   "coding"
+  ],
+  "d": [
+   {
+    "t": "第1講：システム設計とは何か・基本の型",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, what is system design?",
+      "jp": "ケン、システム設計とは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "It's deciding how the parts of a software system fit together to meet goals like speed, reliability, and cost. It's less about writing code and more about choosing building blocks and trade-offs. There is rarely one right answer.",
+      "jp": "ソフトウェアシステムの部品を、速さ、信頼性、コストなどの目標を満たすように、どう組み合わせるかを決めることです。コードを書くことより、構成要素とトレードオフを選ぶことが中心です。正解が一つだけ、ということは、あまりありません。"
+     },
+     {
+      "sp": 0,
+      "en": "How do I start with a vague request like design a chat app?",
+      "jp": "チャットアプリを設計せよ、のような曖昧な依頼は、どう始めますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Use a repeatable framework with five steps. First, clarify requirements. Second, estimate scale. Third, sketch a high-level design. Fourth, dive deep into the hard parts. Fifth, discuss trade-offs and failures.",
+      "jp": "五つの手順の、繰り返せる型を使います。一つ目は要件を明確にすること。二つ目は規模を見積もること。三つ目は全体設計を描くこと。四つ目は難しい部分を深掘りすること。五つ目はトレードオフと障害を議論することです。"
+     },
+     {
+      "sp": 0,
+      "en": "What do I ask when clarifying?",
+      "jp": "明確化では、何を尋ねますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Ask what the system must do, which are the functional requirements, and how well it must do it, which are non-functional requirements like latency, availability, and consistency. Also ask who the users are and what is out of scope. A few minutes of questions can save hours of building the wrong thing.",
+      "jp": "システムが何をすべきか、つまり機能要件と、どの程度うまくやるべきか、つまり遅延、可用性、一貫性などの非機能要件を尋ねます。利用者は誰か、何が対象外かも尋ねます。数分の質問が、間違ったものを作る何時間もを救います。"
+     },
+     {
+      "sp": 0,
+      "en": "Why estimate scale so early?",
+      "jp": "なぜ、そんなに早く規模を見積もるのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Because the design depends on size. A system for a thousand users can live on one server and one database. A system for a hundred million users needs splitting and copying. Rough numbers tell you which world you're in.",
+      "jp": "設計が大きさに左右されるからです。千人のためのシステムは、一台のサーバーと一つのデータベースで足ります。一億人のシステムは、分割と複製が必要です。おおまかな数字が、どちらの世界にいるかを教えてくれます。"
+     },
+     {
+      "sp": 0,
+      "en": "And what about the sketch?",
+      "jp": "では、設計の図はどうですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Draw boxes and arrows: clients, an entry point, services, and data stores. Get something simple that works end to end first, then improve the weakest part. Define the interfaces between boxes clearly, as in the API lecture.",
+      "jp": "箱と矢印を描きます。クライアント、入口、サービス、データストアです。まず、端から端まで動く単純なものを作り、次に最も弱い部分を改善します。箱の間のインターフェースは、API講義のように、はっきり定めます。"
+     },
+     {
+      "sp": 0,
+      "en": "Can you sum it up?",
+      "jp": "まとめてもらえますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Clarify, estimate, sketch, deep dive, and discuss trade-offs. Start simple, and grow the design only where the numbers or requirements demand it.",
+      "jp": "明確化、見積もり、図、深掘り、トレードオフの議論です。単純に始め、数字や要件が求める所でだけ、設計を大きくします。"
+     }
+    ]
+   },
+   {
+    "t": "第2講：概算・読み書きの比率・遅延とスループット",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Do I really need math for system design?",
+      "jp": "システム設計に、本当に計算は必要ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Only rough math, called back-of-the-envelope estimation. You round numbers and check the order of magnitude: thousands, millions, or billions. The goal is to know whether a design is plausible, not to be exact.",
+      "jp": "おおまかな計算だけで、封筒の裏の概算と呼ばれます。数字を丸めて、桁を確かめます。千か、百万か、十億かです。目的は、設計が現実的かどうかを知ることで、正確さではありません。"
+     },
+     {
+      "sp": 0,
+      "en": "How would I do that?",
+      "jp": "どうやりますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Start with users, say ten million a day, and actions per user, say ten. That gives a hundred million actions a day. A day has roughly a hundred thousand seconds, so that's about a thousand per second on average. Peaks are higher, often several times the average.",
+      "jp": "利用者、たとえば一日一千万人と、利用者ごとの操作、たとえば十回から始めます。すると一日一億回の操作です。一日はおよそ十万秒なので、平均で毎秒約千回です。ピークはもっと高く、平均の数倍になることがよくあります。"
+     },
+     {
+      "sp": 0,
+      "en": "What about storage?",
+      "jp": "保存容量はどうですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Multiply the number of items by their size. If each item is one kilobyte and you get a hundred million a day, that's about a hundred gigabytes a day, so tens of terabytes a year. Remember to count extra copies for safety, and growth.",
+      "jp": "項目数に大きさを掛けます。各項目が一キロバイトで、一日一億件なら、一日約百ギガバイト、一年で数十テラバイトです。安全のための追加の複製と、成長も数えるのを忘れないでください。"
+     },
+     {
+      "sp": 0,
+      "en": "What is read-heavy versus write-heavy?",
+      "jp": "読み取り中心と書き込み中心とは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "It's the ratio of reads to writes. A news site or a photo viewer is read-heavy, so caching and copies help a lot. A logging or sensor system is write-heavy, so you worry about write capacity, batching, and append-friendly storage, like the stores in the NoSQL lecture.",
+      "jp": "読み取りと書き込みの比率です。ニュースサイトや写真の閲覧は読み取り中心なので、キャッシュと複製がとても効きます。ログやセンサーのシステムは書き込み中心なので、書き込み容量、まとめ書き、追記に向く保存方式が心配になります。NoSQL講義のストアのようなものです。"
+     },
+     {
+      "sp": 0,
+      "en": "What about latency versus throughput?",
+      "jp": "遅延とスループットはどうですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Latency is how long one request takes. Throughput is how many requests you handle per second. They interact: a busy system queues requests, and latency grows. Adding machines usually raises throughput, but lowering latency needs less work per request, closer data, or caching.",
+      "jp": "遅延は、一つの要求にかかる時間です。スループットは、毎秒さばける要求の数です。両者は影響し合い、混んだシステムは要求を待たせ、遅延が伸びます。機械を足せば普通はスループットが上がりますが、遅延を下げるには、要求ごとの作業を減らすか、データを近づけるか、キャッシュが必要です。"
+     },
+     {
+      "sp": 0,
+      "en": "What's the takeaway?",
+      "jp": "要点は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Use round numbers to find the traffic, the peak, and the storage. Know whether you are read-heavy or write-heavy, and keep latency and throughput apart. The estimates tell you where you need caching and splitting.",
+      "jp": "丸めた数字で、トラフィック、ピーク、保存量を求めます。読み取り中心か書き込み中心かを知り、遅延とスループットを区別します。見積もりが、どこにキャッシュと分割が必要かを教えてくれます。"
+     }
+    ]
+   },
+   {
+    "t": "第3講：構成要素：ロードバランサー・キャッシュ・キュー・DB・CDN",
+    "l": [
+     {
+      "sp": 0,
+      "en": "What are the basic building blocks?",
+      "jp": "基本の構成要素は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Load balancers, caches, queues, databases, and content delivery networks. Most designs are combinations of these. Let's go through them one by one.",
+      "jp": "ロードバランサー、キャッシュ、キュー、データベース、コンテンツ配信ネットワークです。ほとんどの設計は、これらの組み合わせです。一つずつ見ていきましょう。"
+     },
+     {
+      "sp": 0,
+      "en": "What does a load balancer do?",
+      "jp": "ロードバランサーは何をしますか？"
+     },
+     {
+      "sp": 1,
+      "en": "It spreads incoming requests across many identical servers, and it stops sending traffic to broken ones using health checks. That gives you more capacity and removes a single point of failure. It works best when servers are stateless, meaning any server can handle any request. The networking lecture covers the layers it works at.",
+      "jp": "届く要求を、多数の同じサーバーに分散し、ヘルスチェックで壊れたサーバーへの送信を止めます。容量が増え、単一障害点がなくなります。サーバーがステートレス、つまりどのサーバーがどの要求も処理できると、最もうまく働きます。動作する層は、ネットワーク講義で扱いました。"
+     },
+     {
+      "sp": 0,
+      "en": "And a cache?",
+      "jp": "では、キャッシュは？"
+     },
+     {
+      "sp": 1,
+      "en": "A cache keeps a copy of frequently used data in fast memory, so you skip the slow source. The hard part is invalidation: when the original changes, the copy may be stale. Common fixes are expiry times, or updating the cache whenever you write.",
+      "jp": "よく使うデータの複製を、速いメモリに置いて、遅い元を飛ばします。難しいのは無効化で、元が変わると、複製が古くなることがあります。よくある対策は、有効期限を付けるか、書き込むたびにキャッシュを更新することです。"
+     },
+     {
+      "sp": 0,
+      "en": "What about queues?",
+      "jp": "キューはどうですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A queue sits between a producer and a worker. The producer drops a message and moves on, and workers process it at their own pace. This smooths bursts and isolates failures, but the work finishes later. It's used for things like emails and video processing.",
+      "jp": "キューは、生産者と作業者の間に入ります。生産者はメッセージを置いて先へ進み、作業者は自分のペースで処理します。急な増加をならし、障害を隔離しますが、仕事が終わるのは後になります。メールや動画処理などに使われます。"
+     },
+     {
+      "sp": 0,
+      "en": "What about databases and CDNs?",
+      "jp": "データベースとCDNはどうですか？"
+     },
+     {
+      "sp": 1,
+      "en": "The database is the source of truth. Choose relational for structured data and transactions, as in the SQL lecture, or NoSQL for flexible, huge scale, as in the NoSQL lecture. A CDN keeps copies of static files, like images, near users around the world, which cuts latency and load on your servers. You can rent all of these from a provider, as in the cloud lecture.",
+      "jp": "データベースは、真実の源です。構造化データとトランザクションにはSQL講義の関係データベースを、柔軟で巨大な規模にはNoSQL講義のNoSQLを選びます。CDNは、画像などの静的ファイルの複製を、世界中の利用者の近くに置き、遅延とサーバーの負荷を減らします。これらはすべて、クラウド講義のように、事業者から借りられます。"
+     },
+     {
+      "sp": 0,
+      "en": "How do they combine?",
+      "jp": "それらは、どう組み合わさりますか？"
+     },
+     {
+      "sp": 1,
+      "en": "A typical request goes like this. Static files come from the CDN. Dynamic requests go through the load balancer to stateless servers, which check the cache first and then the database. Slow work goes onto a queue for workers.",
+      "jp": "典型的な要求は、こう流れます。静的ファイルはCDNから届きます。動的な要求は、ロードバランサーを通ってステートレスなサーバーへ行き、まずキャッシュ、次にデータベースを調べます。時間のかかる仕事は、作業者のためにキューへ送ります。"
+     }
+    ]
+   },
+   {
+    "t": "第4講：データのスケール：複製・分割・一貫性・冪等性",
+    "l": [
+     {
+      "sp": 0,
+      "en": "What happens when one database isn't enough?",
+      "jp": "データベース一台で足りなくなったら、どうなりますか？"
+     },
+     {
+      "sp": 1,
+      "en": "There are two main tools: replication and sharding. Replication copies the same data to several machines. Sharding splits the data so each machine holds a part. Replication helps with reads and availability, and sharding helps with size and writes.",
+      "jp": "主な道具は二つ、複製とシャーディングです。複製は同じデータを複数の機械にコピーします。シャーディングは、データを分けて、各機械が一部を持ちます。複製は読み取りと可用性を助け、シャーディングは大きさと書き込みを助けます。"
+     },
+     {
+      "sp": 0,
+      "en": "How does replication work?",
+      "jp": "複製はどう動きますか？"
+     },
+     {
+      "sp": 1,
+      "en": "One primary takes the writes and sends the changes to replicas, which serve reads. If the primary fails, a replica is promoted to take over. The catch is replication lag: a replica may be slightly behind, so a user might not see their own write right away.",
+      "jp": "一台の主が書き込みを受け、変更を複製へ送り、複製が読み取りを担当します。主が壊れたら、複製が昇格して引き継ぎます。落とし穴は複製の遅れで、複製が少し遅れていると、利用者が自分の書き込みをすぐには見られないことがあります。"
+     },
+     {
+      "sp": 0,
+      "en": "And how does sharding work?",
+      "jp": "では、シャーディングはどう動きますか？"
+     },
+     {
+      "sp": 1,
+      "en": "You pick a shard key, like the user ID, and a rule maps each key to a shard, by hash or by range. A good key spreads the load evenly, and a bad key creates a hot shard. Queries and transactions across shards get harder, and adding shards means moving data carefully.",
+      "jp": "利用者IDのようなシャードキーを選び、ハッシュか範囲の規則で、各キーをシャードへ対応づけます。良いキーは負荷を均等に散らし、悪いキーは過熱したシャードを作ります。シャードをまたぐ問い合わせやトランザクションは難しくなり、シャードを増やすときは、データを慎重に移します。"
+     },
+     {
+      "sp": 0,
+      "en": "How do I choose a consistency level?",
+      "jp": "一貫性は、どう選びますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Strong consistency means every read sees the latest write, but it costs latency and availability when the network fails. Eventual consistency lets replicas catch up later, so it's faster and more available, but readers may see old data. During a network partition you must pick one, which is the idea behind the CAP theorem. Choose per feature: a bank balance needs strong, a like count can be eventual.",
+      "jp": "強い一貫性は、すべての読み取りが最新の書き込みを見ますが、ネットワークが壊れると、遅延と可用性を犠牲にします。結果整合性は、複製が後から追いつくので、速く可用性も高いですが、古いデータが見えることがあります。ネットワーク分断の間は、どちらかを選ぶ必要があり、これがCAP定理の考え方です。機能ごとに選びます。銀行の残高は強く、いいねの数は結果整合で構いません。"
+     },
+     {
+      "sp": 0,
+      "en": "What about retries and idempotency?",
+      "jp": "再試行と冪等性はどうですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Networks fail, so clients retry. If a retry charges a payment twice, that's a disaster. An idempotent operation gives the same result no matter how many times it runs, so you attach a unique request key and the server spots duplicates. Also retry with backoff and random jitter, so you don't cause a stampede, as the API lecture also warns.",
+      "jp": "ネットワークは失敗するので、クライアントは再試行します。再試行で支払いが二回行われたら大惨事です。冪等な操作は、何回実行しても同じ結果になるので、一意の要求キーを付け、サーバーが重複を見抜きます。待ち時間を伸ばし、ランダムなばらつきを入れて再試行し、殺到を起こさないようにします。API講義も警告しています。"
+     },
+     {
+      "sp": 0,
+      "en": "Can you sum it up?",
+      "jp": "まとめてもらえますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Replicate for reads and safety, and shard for size. Pick the consistency level per feature, and make writes idempotent so retries are safe.",
+      "jp": "読み取りと安全のために複製し、大きさのためにシャーディングします。一貫性は機能ごとに選び、再試行が安全になるよう、書き込みを冪等にします。"
+     }
+    ]
+   },
+   {
+    "t": "第5講：信頼性と運用：障害・制限・監視・デプロイ・コスト",
+    "l": [
+     {
+      "sp": 0,
+      "en": "How do systems fail?",
+      "jp": "システムは、どう壊れますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Everything fails eventually: disks, servers, networks, bad releases, and the services you depend on. Failures are often partial and slow rather than clean crashes. So design as if failure is normal: remove single points of failure, spread copies across zones, and put timeouts on every call.",
+      "jp": "いつかは何もかも壊れます。ディスク、サーバー、ネットワーク、悪いリリース、依存するサービスです。障害は、きれいな停止よりも、部分的で遅いことが多いです。そこで、障害が普通だと考えて設計します。単一障害点をなくし、複製をゾーンに分け、すべての呼び出しにタイムアウトを付けます。"
+     },
+     {
+      "sp": 0,
+      "en": "What is rate limiting?",
+      "jp": "レート制限とは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "It caps how many requests a client can make in a period of time. It protects you from abuse, bugs, and traffic spikes, and stops one noisy user from hurting everyone else. It needs to know who is calling, which is where the authentication lecture comes in. A typical answer is an error telling the client to slow down.",
+      "jp": "一定の期間にクライアントができる要求の数に、上限を付けます。悪用、バグ、急な増加から守り、うるさい利用者一人が、他の全員を害するのを防ぎます。誰が呼んでいるかを知る必要があり、ここで認証講義が関わります。典型的な応答は、遅くするようクライアントに伝えるエラーです。"
+     },
+     {
+      "sp": 0,
+      "en": "And what is back-pressure?",
+      "jp": "では、バックプレッシャーとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "When a service is overloaded, it should push the problem back instead of accepting everything and collapsing. Examples are bounded queues, rejecting extra requests early, and shedding low-priority work. A circuit breaker also stops calling a failing dependency for a while. Without these, queues grow, latency explodes, and a small problem cascades.",
+      "jp": "サービスが過負荷のとき、すべてを受け入れて崩れるのではなく、問題を押し返すべきです。上限のあるキュー、余分な要求の早い拒否、優先度の低い仕事の切り捨てが例です。サーキットブレーカーも、壊れた依存先への呼び出しを、しばらく止めます。これがないと、キューが伸び、遅延が爆発し、小さな問題が連鎖します。"
+     },
+     {
+      "sp": 0,
+      "en": "How do I know the system is healthy?",
+      "jp": "システムが健全だと、どう分かりますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Watch what users feel: error rate, latency, and saturation. Define service level objectives and alert on symptoms, as in the observability lecture. Logs, metrics, and traces then help you find the cause.",
+      "jp": "利用者が感じることを見ます。エラー率、遅延、飽和度です。サービスレベル目標を定め、オブザーバビリティ講義のように、症状でアラートを出します。その後、ログ、メトリクス、トレースが、原因探しを助けます。"
+     },
+     {
+      "sp": 0,
+      "en": "How should I deploy safely?",
+      "jp": "安全にデプロイするには、どうしますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Never release to everyone at once. A rolling update replaces servers gradually. Blue-green keeps two environments and switches traffic between them. A canary sends a small share of traffic to the new version first and watches. All of them need a fast rollback, as in the DevOps lecture, and the Kubernetes lecture shows how a cluster automates this.",
+      "jp": "全員に一度にリリースしてはいけません。ローリング更新は、サーバーを少しずつ入れ替えます。ブルーグリーンは二つの環境を持ち、その間で通信を切り替えます。カナリアは、新版へ少量の通信を先に送り、様子を見ます。どれも素早い巻き戻しが必要で、DevOps講義のとおりです。Kubernetes講義では、クラスタがこれを自動化する様子を見ました。"
+     },
+     {
+      "sp": 0,
+      "en": "And what about cost? Can you sum up?",
+      "jp": "コストはどうですか？まとめもお願いします。"
+     },
+     {
+      "sp": 1,
+      "en": "Cost is a requirement too. Over-provisioning wastes money, caches and compression save it, and autoscaling matches capacity to demand. To sum up: design for failure, protect with limits, watch the symptoms, release carefully, and track the bill.",
+      "jp": "コストも要件です。過剰な確保はお金の無駄で、キャッシュと圧縮は節約になり、オートスケールは容量を需要に合わせます。まとめると、障害を前提に設計し、制限で守り、症状を見張り、慎重にリリースし、請求を追うことです。"
+     }
+    ]
+   },
+   {
+    "t": "第6講：実例で通す：URL短縮サービスと伝え方",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Let's practice. How would you design a URL shortener?",
+      "jp": "練習しましょう。URL短縮サービスは、どう設計しますか？"
+     },
+     {
+      "sp": 1,
+      "en": "First, I clarify. Functionally, it creates a short link for a long URL and redirects when someone opens it, maybe with custom aliases and expiry. Non-functionally, redirects must be fast and highly available, and codes must never collide. Analytics I would leave out of scope for now.",
+      "jp": "まず、明確にします。機能としては、長いURLに短いリンクを作り、誰かが開いたらリダイレクトします。独自の別名や有効期限もあるかもしれません。非機能としては、リダイレクトは速く可用性が高く、コードが衝突してはいけません。分析機能は、今は対象外にします。"
+     },
+     {
+      "sp": 0,
+      "en": "What numbers would you estimate?",
+      "jp": "どんな数字を見積もりますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Say a hundred million new links a month, and a hundred times more reads than writes. That's roughly forty writes per second and a few thousand reads per second on average. Each record is a few hundred bytes, so storage is tens of gigabytes a month, small enough to keep for years. It is clearly read-heavy, so caching matters.",
+      "jp": "毎月一億件の新しいリンクと、書き込みの百倍の読み取りとします。すると、書き込みは毎秒およそ四十回、読み取りは平均で毎秒数千回です。各レコードは数百バイトなので、保存量は月に数十ギガバイトで、何年も保てる小ささです。明らかに読み取り中心なので、キャッシュが重要です。"
+     },
+     {
+      "sp": 0,
+      "en": "How do you make the short code?",
+      "jp": "短いコードは、どう作りますか？"
+     },
+     {
+      "sp": 1,
+      "en": "One option is to hash the URL and keep part of it, but then you must handle collisions. Another is a counter or ID generator, then you encode the number using letters and digits. Seven characters in that scheme give trillions of combinations. Counters never collide but are guessable, so add randomness if guessing matters.",
+      "jp": "一つ目は、URLをハッシュして一部を使う方法ですが、衝突の処理が必要です。もう一つは、カウンタやID生成器を使い、その数を文字と数字で符号化する方法です。この方式では、七文字で何兆もの組み合わせになります。カウンタは衝突しませんが、推測できるので、推測が問題ならランダム性を足します。"
+     },
+     {
+      "sp": 0,
+      "en": "What does the architecture look like?",
+      "jp": "構成は、どうなりますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Clients go through a load balancer to stateless app servers. A key-value database stores code to URL, which suits simple lookups and can be sharded by code. A redirect checks the cache first, and on a miss reads the database and fills the cache. The service is small and concurrent, so a language like Go suits it, as in the Rust and Go lecture.",
+      "jp": "クライアントは、ロードバランサーを通って、ステートレスなアプリサーバーへ行きます。キーバリューデータベースが、コードとURLの対応を保存し、単純な検索に合い、コードでシャーディングできます。リダイレクトは、まずキャッシュを調べ、外れたらデータベースを読んで、キャッシュを埋めます。サービスは小さく並行処理が多いので、Goのような言語が合い、RustとGo講義のとおりです。"
+     },
+     {
+      "sp": 0,
+      "en": "Which trade-offs and failure cases would you mention?",
+      "jp": "どんなトレードオフと障害の場合を挙げますか？"
+     },
+     {
+      "sp": 1,
+      "en": "A permanent redirect is cached by browsers, which cuts load but hides later clicks from analytics, while a temporary one does the opposite. Replicas give availability, but a just-created link must still work, so on a miss I read from the primary. I would rate limit creation to stop abuse, and send analytics through a queue so redirects stay fast.",
+      "jp": "恒久的なリダイレクトはブラウザにキャッシュされ、負荷を減らしますが、後のクリックが分析から見えなくなります。一時的なものは、その逆です。複製は可用性を与えますが、作ったばかりのリンクも動く必要があるので、外れた場合は主から読みます。悪用を防ぐため作成にレート制限をかけ、リダイレクトが速いままになるよう、分析はキューを通して送ります。"
+     },
+     {
+      "sp": 0,
+      "en": "How should I communicate this in an interview or design review?",
+      "jp": "これを、面接や設計レビューで、どう伝えるべきですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Think aloud, state your assumptions, and ask before assuming. Start simple, then go deeper where the other person shows interest. Name trade-offs honestly: what you gain, what you give up, and when you would choose differently. Saying I don't know, but here is how I would find out, is perfectly fine. There is no perfect design, only a reasoned one.",
+      "jp": "声に出して考え、仮定を述べ、決めつける前に尋ねます。単純に始め、相手が関心を示した所で、深く進みます。トレードオフは正直に挙げます。得るもの、手放すもの、別の選択をする場面です。分かりません、でも調べ方はこうです、と言うのは、まったく問題ありません。完璧な設計はなく、筋の通った設計があるだけです。"
+     }
+    ]
+   }
+  ]
+ }
+]

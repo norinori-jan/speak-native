@@ -1,0 +1,406 @@
+[
+ {
+  "id": "lecture-privacy",
+  "ic": "🕶️",
+  "n": "プライバシー技術講義：見せずに使う仕組み（やさしい→難しい）",
+  "hint": "Lecture style on privacy technology: Ken teaches Mia privacy versus security, pseudonymization and re-identification risk, data minimization, differential privacy, encryption and zero-knowledge ideas, consent and privacy for AI tools, linking to the law, crypto, safe design, mobile, networking, cloud, data platform, machine learning, LLM, agent and security operations lectures",
+  "level": 4,
+  "keywords": [
+   "script",
+   "lecture",
+   "coding"
+  ],
+  "d": [
+   {
+    "t": "第1講：プライバシーとセキュリティと匿名性",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, what is privacy?",
+      "jp": "ケン、プライバシーとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Privacy is about control over information about you. Who collects it, what for, and who can see it. It is not only secrecy, because you may share something and still expect it to be used only for the purpose you were told.",
+      "jp": "プライバシーは、あなたに関する情報を、自分で管理できることです。誰が集め、何のために使い、誰が見られるかです。秘密にすることだけではありません。何かを共有しても、伝えられた目的にだけ使われると、期待できるからです。"
+     },
+     {
+      "sp": 0,
+      "en": "How is that different from security?",
+      "jp": "それは、セキュリティと、どう違いますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Security protects data from people who should not have access. Privacy asks whether collecting and using the data is appropriate in the first place. A company can keep your data perfectly secure and still use it in ways you never expected. Security is a tool for privacy, but not the same thing.",
+      "jp": "セキュリティは、アクセスすべきでない人からデータを守ります。プライバシーは、そもそもデータを集めて使うことが適切かを問います。会社が、あなたのデータを完全に安全に保ちつつ、期待しなかった使い方をすることもあります。セキュリティはプライバシーの道具ですが、同じものではありません。"
+     },
+     {
+      "sp": 0,
+      "en": "And anonymity?",
+      "jp": "では、匿名性は？"
+     },
+     {
+      "sp": 1,
+      "en": "Anonymity means nobody can tell who a person is. It is another goal again. A system can hide your name but still let others recognize you by a stable label. Hiding who you are and hiding what you say are separate problems.",
+      "jp": "匿名性は、誰もその人が誰か分からないことです。これもまた別の目標です。システムは名前を隠しても、変わらない目印で、あなたを見分けられるようにしてしまうことがあります。誰であるかを隠すことと、何を言ったかを隠すことは、別の問題です。"
+     },
+     {
+      "sp": 0,
+      "en": "I heard about linkage. What is that?",
+      "jp": "リンケージという言葉を聞きました。それは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Linkage means combining datasets. One has no names but has birth date and postcode. Another has names with the same fields. Matching them can point to a person. Each piece looks harmless alone, but together they are not.",
+      "jp": "リンケージは、データセットを組み合わせることです。一つには名前がなく、生年月日と郵便番号があります。別の一つには、同じ項目と名前があります。突き合わせると、特定の人を指せることがあります。一つ一つは単独では無害に見えても、合わせるとそうではありません。"
+     },
+     {
+      "sp": 0,
+      "en": "Why does this matter in daily life?",
+      "jp": "なぜ、日常で重要なのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Because data lasts, and collections keep growing. Information shared for one purpose can later be combined for another, and mistakes are hard to undo. See the law lecture, which covers the rules, and here we focus on the technology.",
+      "jp": "データは長く残り、集まりは増え続けるからです。ある目的で共有した情報が、後で別の目的のために組み合わされることがあり、間違いは取り消しにくいです。ルールは the law lecture が扱い、ここでは技術に注目します。"
+     },
+     {
+      "sp": 0,
+      "en": "What should I remember?",
+      "jp": "何を覚えておけばよいですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Privacy is control over use, security is protection from misuse, and anonymity is about not being identified. Linkage can break the last one even when each dataset looks safe.",
+      "jp": "プライバシーは使われ方の管理、セキュリティは悪用からの保護、匿名性は特定されないことです。個々のデータセットが安全に見えても、リンケージが最後のものを壊すことがあります。"
+     }
+    ]
+   },
+   {
+    "t": "第2講：識別子、仮名化、匿名化の落とし穴",
+    "l": [
+     {
+      "sp": 0,
+      "en": "What is an identifier?",
+      "jp": "識別子とは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "It is a value that points to a person or a device. Direct ones are a name, an email address, or a phone number. Indirect ones include a device ID, an IP address, or a mix of facts like birth date, postcode, and gender.",
+      "jp": "人や機器を指す値です。直接的なものは、名前、メールアドレス、電話番号です。間接的なものには、機器のID、IPアドレス、あるいは生年月日、郵便番号、性別のような事実の組み合わせがあります。"
+     },
+     {
+      "sp": 0,
+      "en": "What is pseudonymization?",
+      "jp": "仮名化とは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "You replace direct identifiers with a code, like user 83 instead of a name. The table that maps codes back to people is kept separately and protected. The data is still about one person over time, so it is still personal data. It lowers the risk of casual exposure, nothing more.",
+      "jp": "直接の識別子を、名前の代わりにユーザー83のようなコードに置き換えます。コードを人に戻す対応表は、別に保管して守ります。データは、時間を通して同じ一人についてのままなので、依然として個人データです。うっかりした露出の危険を下げるだけで、それ以上ではありません。"
+     },
+     {
+      "sp": 0,
+      "en": "Is hashing an email address enough?",
+      "jp": "メールアドレスをハッシュにすれば十分ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Usually not. A hash gives the same output for the same input, so it works as a stable ID that can be matched across datasets. And if the possible inputs are limited, like phone numbers, someone can try them all and compare. Hashing is a transformation, not anonymization. See the crypto lecture, which explains hash functions.",
+      "jp": "たいてい足りません。ハッシュは、同じ入力に同じ出力を返すので、データセットをまたいで突き合わせられる、変わらないIDとして働きます。また、電話番号のように入力の候補が限られると、全部を試して比べることができます。ハッシュは変換であり、匿名化ではありません。ハッシュ関数は the crypto lecture で説明しています。"
+     },
+     {
+      "sp": 0,
+      "en": "Can anonymized data be re-identified?",
+      "jp": "匿名化したデータは、再び個人に結びつけられますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Often yes. Studies have shown that a few ordinary facts, like birth date, postcode, and gender, can single out many people. Unusual patterns, such as location traces or rating histories, can act like fingerprints. So removing names is not enough.",
+      "jp": "しばしば、できます。生年月日、郵便番号、性別のような、いくつかの普通の事実だけで、多くの人を一人に絞れることが、研究で示されています。位置の履歴や評価の履歴のような独特のパターンは、指紋のように働きます。だから、名前を消すだけでは足りません。"
+     },
+     {
+      "sp": 0,
+      "en": "So what should we do?",
+      "jp": "では、どうすればよいですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Think about uniqueness. How many people share these fields? Remove or coarsen what you do not need, like a birth year instead of a full date. Limit who can access the data, and consider what other data a reader might already have. From a protective view, assess the risk before you release anything.",
+      "jp": "一意性を考えます。これらの項目を、何人が共有していますか。不要なものは消すか粗くします。たとえば、完全な日付の代わりに生まれた年にします。データにアクセスできる人を限り、読む人が他にどんなデータを持っているかを考えます。守る立場からは、何かを公開する前に、危険を評価します。"
+     },
+     {
+      "sp": 0,
+      "en": "Can you sum up?",
+      "jp": "まとめてもらえますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Pseudonymized data is still personal data, hashes are not anonymous, and removing names does not stop re-identification. Treat even de-identified data with care.",
+      "jp": "仮名化したデータは、まだ個人データで、ハッシュは匿名ではなく、名前を消しても再識別は防げません。識別情報を除いたデータも、注意して扱いましょう。"
+     }
+    ]
+   },
+   {
+    "t": "第3講：最小化、端末内処理、ローカルファースト",
+    "l": [
+     {
+      "sp": 0,
+      "en": "What is data minimization?",
+      "jp": "データの最小化とは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Collect only what you need for a clear purpose, and keep it only as long as you need it. Data you never collected cannot leak, be stolen, or be misused later. It is the cheapest privacy protection there is.",
+      "jp": "明確な目的に必要なものだけを集め、必要な間だけ保管します。集めなかったデータは、漏れず、盗まれず、後で悪用されることもありません。これは、いちばん安いプライバシーの保護です。"
+     },
+     {
+      "sp": 0,
+      "en": "How do we do it by design?",
+      "jp": "設計の段階では、どうするのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "At the design stage, ask for each field: do we really need it? Would a rough value work, like a city instead of exact location? Could we skip the account altogether? That is far cheaper than adding protection later. See the safe design lecture, which talks about this mindset.",
+      "jp": "設計の段階で、各項目について問います。本当に必要か。正確な位置の代わりに、都市のような大まかな値で足りないか。そもそもアカウントなしにできないか。後から保護を足すより、ずっと安上がりです。この考え方は the safe design lecture でも話しています。"
+     },
+     {
+      "sp": 0,
+      "en": "What is on-device processing?",
+      "jp": "端末内処理とは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "You do the work on the user's own phone or computer instead of sending raw data to a server. For example, photo sorting or speech recognition can run locally, and only the result, if anything, is shared. See the mobile lecture, which covers phone permissions.",
+      "jp": "生のデータをサーバーに送る代わりに、利用者自身のスマートフォンやコンピュータの上で処理します。たとえば、写真の整理や音声認識を手元で動かし、共有するのは、あるとしても結果だけです。スマートフォンの権限は the mobile lecture で扱います。"
+     },
+     {
+      "sp": 0,
+      "en": "And local-first?",
+      "jp": "ローカルファーストとは？"
+     },
+     {
+      "sp": 1,
+      "en": "A local-first app keeps the main copy of the data on the user's device and works offline. It syncs only when needed, ideally in encrypted form. The user holds the data, and the developer's server has less to protect and less to lose.",
+      "jp": "ローカルファーストのアプリは、データの主なコピーを利用者の端末に置き、オフラインで動きます。必要なときだけ、できれば暗号化した形で同期します。データは利用者の手元にあり、開発者のサーバーは、守るものも失うものも少なくなります。"
+     },
+     {
+      "sp": 0,
+      "en": "How does encryption fit in?",
+      "jp": "暗号化は、どう関わりますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Encrypt data at rest on the device and in transit over the network. The hard part is the keys. If the server holds both the data and the key, one server breach exposes everything. A key derived from the user's passphrase, or kept in the device's secure storage, helps. But a forgotten passphrase can mean lost data, so plan recovery carefully. See the crypto lecture, which has the details.",
+      "jp": "端末に置いたデータと、ネットワークを流れるデータを、どちらも暗号化します。難しいのは鍵です。サーバーがデータと鍵の両方を持つと、一度の侵害ですべてが露出します。利用者の合言葉から作った鍵や、端末の安全な保管領域に置いた鍵が助けになります。ただし、合言葉を忘れるとデータを失うことがあるので、回復の方法は慎重に考えましょう。詳細は the crypto lecture にあります。"
+     },
+     {
+      "sp": 0,
+      "en": "What is the takeaway?",
+      "jp": "要点は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Collect less, process on the device when you can, keep data local, and protect the keys. The best protected data is the data you never took.",
+      "jp": "集めるのを減らし、できるときは端末で処理し、データを手元に置き、鍵を守ります。いちばんよく守られるデータは、最初から取らなかったデータです。"
+     }
+    ]
+   },
+   {
+    "t": "第4講：差分プライバシーと集計、k匿名性の限界",
+    "l": [
+     {
+      "sp": 0,
+      "en": "If we publish only totals, is that safe?",
+      "jp": "合計だけを公開すれば、安全ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Safer than raw rows, but not automatically safe. If a group is tiny, a total or an average may reveal one person. And comparing two totals, before and after one person joined, can reveal that person's value.",
+      "jp": "生の行よりは安全ですが、自動的に安全ではありません。グループが小さければ、合計や平均が一人を明かすことがあります。そして、一人が加わる前と後の二つの合計を比べると、その人の値が分かることがあります。"
+     },
+     {
+      "sp": 0,
+      "en": "What is k-anonymity?",
+      "jp": "k匿名性とは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "You make each record look like at least k minus one others on the identifying fields, so a person hides in a group of at least k. You do that by generalizing, for example using age ranges instead of exact ages. The idea is easy to understand.",
+      "jp": "識別に使う項目について、どの記録も、少なくともk引く1件の他の記録と同じに見えるようにして、人が少なくともk人のグループに隠れるようにします。たとえば正確な年齢の代わりに年齢の幅を使うなど、一般化して行います。考え方は分かりやすいです。"
+     },
+     {
+      "sp": 0,
+      "en": "Where does it fall short?",
+      "jp": "どこが足りませんか？"
+     },
+     {
+      "sp": 1,
+      "en": "It assumes you know which fields an outsider might have. If everyone in a group shares the same sensitive value, like the same diagnosis, you still learn it. Data with many fields makes groups hard to build. And it breaks down when several releases are combined.",
+      "jp": "外部の人が持ちうる項目が何か、分かっていると仮定します。グループの全員が、同じ診断のような同じ機微な値を持つと、それでも分かってしまいます。項目の多いデータは、グループを作りにくくします。そして、複数の公開を組み合わせると崩れます。"
+     },
+     {
+      "sp": 0,
+      "en": "What is differential privacy?",
+      "jp": "差分プライバシーとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "It is a mathematical promise. The result of an analysis should be almost the same whether or not any one person's data is included. To achieve that, we add carefully measured random noise to the answers, so looking at the output tells you very little about any single person.",
+      "jp": "数学的な約束です。分析の結果が、特定の一人のデータが含まれていても、いなくても、ほとんど同じになるようにします。そのために、慎重に量を測ったランダムなノイズを答えに加え、出力を見ても、一人についてはほとんど分からないようにします。"
+     },
+     {
+      "sp": 0,
+      "en": "Is there a cost?",
+      "jp": "代償はありますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Yes. Noise reduces accuracy, more for small groups and less for big ones. There is also a privacy budget, a limit on how many questions can be answered, because each answer leaks a little. A local version adds noise on the device before sending, so the server never sees true values. See the data platform lecture, which shows where such analytics live.",
+      "jp": "はい。ノイズは精度を下げ、小さなグループでは大きく、大きなグループでは小さく影響します。また、プライバシー予算、つまり答えられる質問の数の上限もあります。答えるたびに少しずつ漏れるからです。ローカル版では、送る前に端末でノイズを加えるので、サーバーは本当の値を見ません。そうした分析がどこで行われるかは、the data platform lecture で見られます。"
+     },
+     {
+      "sp": 0,
+      "en": "Can you summarize?",
+      "jp": "要約してもらえますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Totals can leak, k-anonymity helps but has clear limits, and differential privacy gives a measurable guarantee at the cost of some accuracy.",
+      "jp": "合計は漏らすことがあり、k匿名性は助けになりますが明確な限界があり、差分プライバシーは、精度を少し犠牲にして、測れる保証を与えます。"
+     }
+    ]
+   },
+   {
+    "t": "第5講：発展的な考え方：暗号と学習の道具",
+    "l": [
+     {
+      "sp": 0,
+      "en": "What does end-to-end encryption do?",
+      "jp": "エンドツーエンド暗号化は、何をしますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Only the sender and the receiver can read the message, not the server in the middle. The keys live on the devices. It protects content from server breaches and from the provider. It cannot hide metadata, like who talks to whom and when, and it cannot protect a compromised phone. See the networking lecture, which covers how data travels.",
+      "jp": "送り手と受け手だけがメッセージを読め、途中のサーバーは読めません。鍵は端末にあります。内容を、サーバーへの侵害や提供者から守ります。誰が誰といつ話したかというメタデータは隠せず、侵害された端末も守れません。データが運ばれる仕組みは the networking lecture が扱います。"
+     },
+     {
+      "sp": 0,
+      "en": "What is a zero-knowledge proof?",
+      "jp": "ゼロ知識証明とは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "It lets you prove a statement is true without revealing why. For example, proving you are over eighteen without showing your birth date. It reveals only the fact itself, nothing more. But someone still has to issue a trustworthy credential, and real implementations are complex and easy to get wrong.",
+      "jp": "ある主張が真だと、理由を明かさずに証明できます。たとえば、生年月日を見せずに、十八歳以上だと証明します。明かすのは、その事実だけです。ただし、信頼できる証明書を発行する誰かが必要で、実際の実装は複雑で、間違えやすいです。"
+     },
+     {
+      "sp": 0,
+      "en": "And secure multi-party computation?",
+      "jp": "では、秘密計算、マルチパーティ計算は？"
+     },
+     {
+      "sp": 1,
+      "en": "Several parties compute a result together while each keeps its own input secret. For example, companies can calculate a combined average without sharing their individual figures. It removes the need for one trusted collector. But it cannot hide what the result itself reveals, and it costs a lot of communication and computing.",
+      "jp": "複数の参加者が、それぞれ自分の入力を秘密にしたまま、一緒に結果を計算します。たとえば、各社の個別の数字を共有せずに、合わせた平均を計算できます。信頼できる一人の集め役が要らなくなります。ただし、結果そのものが明かすことは隠せず、通信と計算が多くかかります。"
+     },
+     {
+      "sp": 0,
+      "en": "What about homomorphic encryption?",
+      "jp": "準同型暗号は、どうですか？"
+     },
+     {
+      "sp": 1,
+      "en": "It allows computing on encrypted data. A server can add numbers without seeing them, and only the key holder can open the encrypted result. So a cloud can process data it cannot read. But it is much slower than normal computing, and the server still sees the shape and size of the work. See the cloud lecture, which explains where this fits.",
+      "jp": "暗号化したまま計算できます。サーバーは、数を見ずに足し算ができ、暗号化された結果を開けるのは、鍵を持つ人だけです。だから、クラウドは読めないデータを処理できます。ただし、普通の計算よりずっと遅く、サーバーは仕事の形と大きさを、まだ見られます。これが当てはまる場面は the cloud lecture で説明しています。"
+     },
+     {
+      "sp": 0,
+      "en": "And federated learning?",
+      "jp": "連合学習は？"
+     },
+     {
+      "sp": 1,
+      "en": "It trains a model across many devices without gathering the raw data. Each device trains locally and sends only an update, and the server combines them. It keeps raw data on the device. But the updates can still leak information, so it is often combined with noise from differential privacy and secure aggregation. See the machine learning lecture, which explains the training side.",
+      "jp": "生のデータを集めずに、多くの端末にまたがってモデルを学習させます。各端末が手元で学習し、更新だけを送り、サーバーがそれらを合わせます。生のデータは端末に残ります。ただし、更新からも情報が漏れうるので、差分プライバシーのノイズや、安全な集約と組み合わせることが多いです。学習の側面は the machine learning lecture で説明しています。"
+     },
+     {
+      "sp": 0,
+      "en": "How do I choose between them?",
+      "jp": "どれを選べばよいのでしょう？"
+     },
+     {
+      "sp": 1,
+      "en": "Each tool answers a narrow question. Start from your threat: who should not see what? Then pick the tool that fits. None of them replaces data minimization, so use them as extra layers, not as a reason to collect more.",
+      "jp": "各道具は、狭い問いに答えます。まず脅威から始めます。誰に、何を見せたくないのか。それから、合う道具を選びます。どれもデータの最小化の代わりにはならないので、追加の層として使い、より多く集める理由にはしないでください。"
+     }
+    ]
+   },
+   {
+    "t": "第6講：追跡、同意、AIとチームの習慣",
+    "l": [
+     {
+      "sp": 0,
+      "en": "How does online tracking work?",
+      "jp": "オンラインの追跡は、どう働くのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Websites and apps often include third-party code that sets identifiers, like cookies or device IDs, and reports activity to advertisers or analytics companies. Combining that across sites builds a profile. Even without cookies, a mix of browser traits can act as a fingerprint. As builders, we should know which outside code we include and what it sends.",
+      "jp": "ウェブサイトやアプリは、クッキーや端末IDのような識別子を設定し、活動を広告会社や分析会社に報告する、外部のコードを含むことがよくあります。それをサイトをまたいで組み合わせると、人物像ができます。クッキーがなくても、ブラウザの特徴の組み合わせが、指紋のように働くことがあります。作る側として、どの外部コードを入れ、何を送るかを、把握しておくべきです。"
+     },
+     {
+      "sp": 0,
+      "en": "What makes consent real?",
+      "jp": "同意が本物になるのは、どんなときですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Real consent is informed, specific, and freely given, and it can be withdrawn as easily as it was given. Bad patterns are pre-ticked boxes, confusing choices, and a hidden refuse button. Good practice is plain language, defaults that collect less, and honoring the choice in code, not just in the banner. See the law lecture, which explains the legal side.",
+      "jp": "本物の同意は、十分な説明を受け、具体的で、自由に与えられ、与えたときと同じくらい簡単に撤回できます。悪い例は、最初からチェックが入った箱、紛らわしい選択、隠された拒否ボタンです。良い実践は、平易な言葉、集めるのが少ない初期設定、そしてバナーだけでなく、コードで選択を守ることです。法律の面は the law lecture で説明しています。"
+     },
+     {
+      "sp": 0,
+      "en": "What about transparency?",
+      "jp": "透明性は、どうですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Tell people what you collect, why, how long you keep it, and who receives it. Write a short, readable notice, and keep an inventory of data flows for your own team. Also give users ways to view, export, and delete their data, and make sure deletion eventually reaches backups and partners.",
+      "jp": "何を集め、なぜ集め、どれだけ保管し、誰が受け取るかを、伝えます。短くて読みやすい説明を書き、チーム内のために、データの流れの一覧を持ちます。また、利用者が自分のデータを見て、書き出し、削除できるようにし、削除が最終的にバックアップや提携先にも届くようにします。"
+     },
+     {
+      "sp": 0,
+      "en": "What about privacy with AI tools?",
+      "jp": "AIツールでのプライバシーは、どうですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Prompts may contain personal or confidential information. Check whether the provider stores them, reviews them, or trains on them, and choose settings and contracts that fit. Do not paste secrets or customer data into tools that are not approved. Models can sometimes memorize and repeat training data. See the LLM lecture, which explains how they work, and agents that can read files and send data out need tight permissions, as the agent lecture shows.",
+      "jp": "入力には、個人情報や機密情報が含まれることがあります。提供者が入力を保存するか、確認するか、学習に使うかを確かめ、合った設定と契約を選びます。承認されていないツールに、秘密や顧客のデータを貼り付けてはいけません。モデルは、学習データを覚えて繰り返すことが、ときにあります。仕組みは the LLM lecture が説明し、ファイルを読んでデータを外に送れるエージェントには、厳しい権限が必要で、それは the agent lecture が示します。"
+     },
+     {
+      "sp": 0,
+      "en": "How can a small team build good habits?",
+      "jp": "小さなチームは、どうすれば良い習慣を作れますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Keep a simple data map. Before adding any new field or tracker, ask a short privacy question in code review. Set retention periods with automatic deletion, limit access by role, and keep personal data out of logs. Also have a plan for a data breach, and the security operations lecture shows how to run that response.",
+      "jp": "簡単なデータの地図を持ちます。新しい項目や追跡の仕組みを加える前に、コードレビューで短いプライバシーの質問をします。自動削除つきの保管期間を決め、役割ごとにアクセスを限り、個人データをログに入れません。また、データ侵害への計画も持ち、その対応の進め方は the security operations lecture が示します。"
+     },
+     {
+      "sp": 0,
+      "en": "What is the final takeaway?",
+      "jp": "最後の要点は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Privacy is a habit, not a feature. Collect little, be honest about what you do, get real consent, and treat AI tools like any other place where data can travel.",
+      "jp": "プライバシーは機能ではなく、習慣です。少なく集め、していることに正直であり、本物の同意を得て、AIツールを、データが流れうる他の場所と同じように扱いましょう。"
+     }
+    ]
+   }
+  ]
+ }
+]

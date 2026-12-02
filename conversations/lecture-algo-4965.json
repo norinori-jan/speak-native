@@ -1,0 +1,406 @@
+[
+ {
+  "id": "lecture-algo",
+  "ic": "🧮",
+  "n": "データ構造とアルゴリズム講義：速く正しく解く（やさしい→難しい）",
+  "hint": "Lecture style on data structures and algorithms: Ken teaches Mia arrays and lists, big O, hash tables, sorting and searching, graphs, problem-solving patterns and practical engineering trade-offs, linking to the Python, chip, OS, SQL, networking, DevOps, observability, testing, crypto and machine learning lectures",
+  "level": 4,
+  "keywords": [
+   "script",
+   "lecture",
+   "coding"
+  ],
+  "d": [
+   {
+    "t": "第1講：なぜアルゴリズムが大切か（配列・リスト・速さ）",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, why should I care about algorithms? My program already works.",
+      "jp": "ケン、なぜアルゴリズムを気にする必要があるのですか？私のプログラムはもう動いています。"
+     },
+     {
+      "sp": 1,
+      "en": "Working with ten items is easy. The real question is what happens with ten million. Algorithms and data structures decide whether your program stays fast as the data grows, or becomes painfully slow.",
+      "jp": "アイテムが十個なら簡単です。本当の問題は、一千万個になったときです。アルゴリズムとデータ構造が、データが増えてもプログラムが速いままか、ひどく遅くなるかを決めます。"
+     },
+     {
+      "sp": 0,
+      "en": "What is a data structure?",
+      "jp": "データ構造とは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "It's a way of organizing data in memory so that some operations become easy. An array stores items side by side, so jumping to the fifth item is instant. A linked list connects items with pointers, so inserting in the middle is cheap, but finding the fifth item means walking along the chain.",
+      "jp": "データを、ある操作が楽になるようにメモリ上で整理する方法です。配列は項目を横に並べて保存するので、五番目へ一瞬で飛べます。連結リストは項目をポインタでつなぐので、途中への挿入は安上がりですが、五番目を探すには鎖をたどる必要があります。"
+     },
+     {
+      "sp": 0,
+      "en": "So which one is better?",
+      "jp": "では、どちらが良いのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Neither, always. It depends on what you do most often. If you read by position a lot, arrays win, and they are also fast in practice because chips like data that sits close together, as we saw in the chip lecture.",
+      "jp": "いつもどちらが良いということはありません。いちばん多く行う操作によります。位置で読むことが多いなら配列が有利で、実際にも速いです。チップは近くに並んだデータを好むからで、チップ講義で見たとおりです。"
+     },
+     {
+      "sp": 0,
+      "en": "What does fast mean, exactly? Seconds?",
+      "jp": "速いとは、正確には何ですか？秒数ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Seconds depend on the computer, so we count how the work grows with the input size instead. If you double the data and the work doubles, that's linear growth. If the work stays the same, it's constant, and if it quadruples, it's quadratic, which is where trouble starts.",
+      "jp": "秒数はコンピュータによって変わるので、代わりに、入力の大きさに対して作業量がどう増えるかを数えます。データが二倍で作業も二倍なら線形の増え方です。作業が変わらなければ一定、四倍になるなら二次で、ここから問題が始まります。"
+     },
+     {
+      "sp": 0,
+      "en": "And what is big O?",
+      "jp": "では、ビッグオーとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Big O is the notation for that growth. We say big O of n for linear, big O of one for constant, big O of n squared for quadratic, and big O of n log n for a little more than linear. It ignores small details and shows only the shape of the curve.",
+      "jp": "その増え方を表す記法です。線形はビッグオー・オブ・エヌ、一定はビッグオー・オブ・ワン、二次はビッグオー・オブ・エヌ二乗、線形より少し多いものはビッグオー・オブ・エヌ・ログ・エヌと言います。細かい点は無視して、曲線の形だけを示します。"
+     },
+     {
+      "sp": 0,
+      "en": "So what's the takeaway?",
+      "jp": "では、要点は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Choose the structure that makes your most common operation cheap. Think about how the cost grows with the data, not just how it feels today. Next, we'll see structures that make lookups almost constant.",
+      "jp": "いちばん多い操作が安くなる構造を選ぶことです。今の体感だけでなく、データに対してコストがどう増えるかを考えます。次は、検索をほぼ一定にする構造を見ます。"
+     }
+    ]
+   },
+   {
+    "t": "第2講：ハッシュテーブル・集合・スタック・キュー",
+    "l": [
+     {
+      "sp": 0,
+      "en": "How can I find an item fast without scanning everything?",
+      "jp": "全部を調べずに、項目を速く見つけるにはどうすればよいですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Use a hash table. It runs the key through a hash function, which turns it into a number, and that number tells you which slot to look in. On average, a lookup takes constant time. The dictionary in the Python lecture is a hash table.",
+      "jp": "ハッシュテーブルを使います。キーをハッシュ関数に通して数値に変え、その数値が、どのスロットを見るかを教えてくれます。平均すると、検索は一定時間です。Python講義の辞書がハッシュテーブルです。"
+     },
+     {
+      "sp": 0,
+      "en": "What if two keys land in the same slot?",
+      "jp": "二つのキーが同じスロットに入ったらどうなりますか？"
+     },
+     {
+      "sp": 1,
+      "en": "That's called a collision. The table handles it, for example by keeping a small list in each slot, or by trying the next free slot. With a good hash function and enough space, collisions stay rare, so the average stays fast.",
+      "jp": "それは衝突と呼ばれます。テーブルは、たとえば各スロットに小さなリストを持つか、次の空きスロットを試すことで対処します。良いハッシュ関数と十分な空きがあれば、衝突は稀なので、平均は速いままです。"
+     },
+     {
+      "sp": 0,
+      "en": "And what is a set?",
+      "jp": "では、集合とは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A set is basically a hash table that keeps only keys. It answers one question very quickly: is this item in the collection? It also removes duplicates for you. Checking membership in a set is much faster than scanning a long list.",
+      "jp": "集合は、基本的にキーだけを持つハッシュテーブルです。この項目は集まりの中にあるか、という一つの問いに、とても速く答えます。重複も自動で取り除きます。集合での所属確認は、長いリストを走査するよりずっと速いです。"
+     },
+     {
+      "sp": 0,
+      "en": "What are stacks and queues?",
+      "jp": "スタックとキューとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A stack is last in, first out, like a pile of plates. You add and remove at the top. A queue is first in, first out, like a line at a shop. Both are simple, but they decide the order in which work gets done.",
+      "jp": "スタックは後入れ先出しで、積んだお皿のようなものです。上で追加し、上で取り除きます。キューは先入れ先出しで、店の行列のようなものです。どちらも単純ですが、仕事を行う順序を決めます。"
+     },
+     {
+      "sp": 0,
+      "en": "Where do I see them in real life?",
+      "jp": "現実では、どこで見ますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Stacks power the undo button, and function calls too, as we touched on in the OS lecture. Queues power job processing, printing, and message systems. A close relative, the priority queue, always gives you the most urgent item first.",
+      "jp": "スタックは元に戻すボタンや関数呼び出しを支えます。OS講義で少し触れました。キューは、ジョブ処理、印刷、メッセージシステムを支えます。近い仲間の優先度付きキューは、常にいちばん急ぎの項目を先に出します。"
+     },
+     {
+      "sp": 0,
+      "en": "Can you sum it up?",
+      "jp": "まとめてもらえますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Need fast lookup by key? Use a hash table. Need uniqueness or membership checks? Use a set. Need the most recent item first? Use a stack, and for fair order, a queue. Choosing the right one is often the whole solution.",
+      "jp": "キーで速く引きたいならハッシュテーブル。重複排除や所属確認なら集合。最新のものを先に欲しいならスタック、公平な順序ならキューです。正しいものを選ぶことが、解決そのものになることも多いです。"
+     }
+    ]
+   },
+   {
+    "t": "第3講：整列と探索、木とヒープ",
+    "l": [
+     {
+      "sp": 0,
+      "en": "How does binary search work?",
+      "jp": "二分探索はどう動くのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "It needs sorted data. You look at the middle item. If your target is smaller, you throw away the upper half, and if it's larger, you throw away the lower half. Each step halves the work, so even a million items need only about twenty looks.",
+      "jp": "整列済みのデータが必要です。真ん中の項目を見ます。目的の値が小さければ上半分を捨て、大きければ下半分を捨てます。一歩ごとに作業が半分になるので、百万個でも、見るのは二十回ほどです。"
+     },
+     {
+      "sp": 0,
+      "en": "So is sorting always worth it?",
+      "jp": "では、整列はいつも価値がありますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Often, yes. Sorting costs more up front, but afterwards every search is fast, duplicates sit next to each other, and picking a range is easy. If you search only once, a plain scan is fine. If you search many times, sort first.",
+      "jp": "多くの場合そうです。整列は最初にコストがかかりますが、その後は検索が速く、重複は隣り合い、範囲の取り出しも簡単です。検索が一回だけなら、単純な走査で十分です。何度も検索するなら、先に整列します。"
+     },
+     {
+      "sp": 0,
+      "en": "Which sorting algorithms should I know?",
+      "jp": "どの整列アルゴリズムを知っておくべきですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Simple ones like insertion sort are quadratic, but fine for tiny lists. Merge sort and quicksort run in big O of n log n. Merge sort splits the data, sorts the halves, and merges them. Quicksort picks a pivot and partitions around it, and it's usually very fast in practice.",
+      "jp": "挿入ソートのような単純なものは二次ですが、小さなリストなら十分です。マージソートとクイックソートは、ビッグオー・オブ・エヌ・ログ・エヌで動きます。マージソートはデータを分け、半分ずつ整列して、併合します。クイックソートは基準値を選んで、その周りで分け、実際には通常とても速いです。"
+     },
+     {
+      "sp": 0,
+      "en": "What does stable mean in sorting?",
+      "jp": "整列で安定とは、どういう意味ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A stable sort keeps equal items in their original order. That matters when you sort a table by one column and then by another. Most built-in sort functions use a smart hybrid of methods, so you rarely need to write your own.",
+      "jp": "安定な整列は、等しい項目の元の順序を保ちます。表をある列で整列し、次に別の列で整列するとき、それが大切です。ほとんどの組み込みの整列関数は、手法を賢く組み合わせたものなので、自作することはまずありません。"
+     },
+     {
+      "sp": 0,
+      "en": "What are trees and heaps?",
+      "jp": "木とヒープとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A binary search tree keeps smaller items on the left and larger ones on the right, so a balanced tree searches in log time. A heap is a tree that keeps the smallest or largest item at the top, so you can grab it fast, and it powers priority queues. Databases use balanced trees for indexes, as in the SQL lecture.",
+      "jp": "二分探索木は、小さい項目を左、大きい項目を右に置くので、釣り合った木は対数時間で検索できます。ヒープは、最小または最大の項目を頂上に置く木で、すぐ取り出せ、優先度付きキューを支えます。データベースはインデックスに釣り合った木を使います。SQL講義のとおりです。"
+     },
+     {
+      "sp": 0,
+      "en": "What's the takeaway?",
+      "jp": "要点は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Sorted data lets you halve the search at every step. Learn the idea of n log n sorting, and use the built-in sort. Trees and heaps keep data in order even while it keeps changing.",
+      "jp": "整列済みのデータなら、一歩ごとに探索を半分にできます。エヌ・ログ・エヌの整列の考え方を学び、組み込みの整列を使います。木とヒープは、データが変わり続けても順序を保ちます。"
+     }
+    ]
+   },
+   {
+    "t": "第4講：グラフ：つながりを解く",
+    "l": [
+     {
+      "sp": 0,
+      "en": "What is a graph?",
+      "jp": "グラフとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A graph is a set of nodes connected by edges. Nodes are things, like cities or people. Edges are relationships, like roads or friendships. Edges can have a direction, like one-way streets, or a weight, like a distance.",
+      "jp": "グラフは、辺でつながれた節点の集まりです。節点は都市や人のようなもの、辺は道路や友人関係のような関係です。辺には、一方通行のような向きや、距離のような重みを持たせられます。"
+     },
+     {
+      "sp": 0,
+      "en": "Why are graphs so common?",
+      "jp": "なぜグラフはそんなによく出てくるのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Because many problems are really about connections. Maps, social networks, the web, and the routers in the networking lecture are all graphs. Once you see the graph, well-known algorithms apply directly.",
+      "jp": "多くの問題が、実はつながりの問題だからです。地図、ソーシャルネットワーク、ウェブ、そしてネットワーク講義のルーターは、すべてグラフです。グラフだと気づけば、よく知られたアルゴリズムがそのまま使えます。"
+     },
+     {
+      "sp": 0,
+      "en": "How do I explore a graph?",
+      "jp": "グラフはどう探索しますか？"
+     },
+     {
+      "sp": 1,
+      "en": "There are two basic ways. Breadth-first search visits all neighbors first, then their neighbors, using a queue. Depth-first search follows one path as deep as it can, then backs up, using a stack or recursion. Keep a visited set so you never loop forever.",
+      "jp": "基本は二つの方法です。幅優先探索は、まず隣をすべて訪れ、次にその隣へと進み、キューを使います。深さ優先探索は、一本の道をできるだけ深く進んでから戻り、スタックか再帰を使います。無限に回らないよう、訪問済みの集合を持ちます。"
+     },
+     {
+      "sp": 0,
+      "en": "Which one finds the shortest route?",
+      "jp": "どちらが最短経路を見つけますか？"
+     },
+     {
+      "sp": 1,
+      "en": "If every edge counts the same, breadth-first search finds the route with the fewest hops. When edges have different costs, like road lengths, you use Dijkstra's algorithm. It always expands the cheapest known node next, using a priority queue, and it needs costs that are not negative.",
+      "jp": "すべての辺が同じ扱いなら、幅優先探索が、ホップ数が最少の経路を見つけます。道路の長さのように辺のコストが違うなら、ダイクストラ法を使います。優先度付きキューを使って、分かっている中で最も安い節点を常に次に広げ、負でないコストが必要です。"
+     },
+     {
+      "sp": 0,
+      "en": "What are some uses beyond maps?",
+      "jp": "地図以外の使い道は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Dependency resolution is a big one. Package managers and build tools draw a graph where each item points to what it needs, then do a topological sort to find a valid order. If they find a cycle, they report an error. Build pipelines in the DevOps lecture work this way.",
+      "jp": "依存関係の解決が大きな例です。パッケージマネージャやビルドツールは、各項目が必要なものを指すグラフを描き、トポロジカルソートで有効な順序を求めます。循環が見つかればエラーにします。DevOps講義のビルドパイプラインも、この仕組みです。"
+     },
+     {
+      "sp": 0,
+      "en": "Can you sum it up?",
+      "jp": "まとめてもらえますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Model connections as nodes and edges. Use breadth-first search for fewest hops, Dijkstra for weighted shortest paths, depth-first search for exploring and finding cycles, and topological sort for ordering dependencies.",
+      "jp": "つながりを節点と辺でモデル化します。最少ホップには幅優先、重み付きの最短にはダイクストラ、探索や循環の発見には深さ優先、依存関係の順序付けにはトポロジカルソートを使います。"
+     }
+    ]
+   },
+   {
+    "t": "第5講：問題解決の型：再帰・動的計画法・貪欲法など",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Are there patterns for solving problems?",
+      "jp": "問題を解くための型はありますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Yes, a handful of patterns cover a lot of ground, and the real skill is recognizing which one fits. Let's start with recursion. A function solves a problem by calling itself on a smaller piece, and a base case tells it when to stop.",
+      "jp": "はい、少数の型で多くをカバーでき、本当の技術は、どれが合うかを見抜くことです。再帰から始めましょう。関数が、より小さな部分に対して自分自身を呼ぶことで解き、基底条件が止まる時を教えます。"
+     },
+     {
+      "sp": 0,
+      "en": "When is recursion natural?",
+      "jp": "再帰はいつ自然ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "When a problem contains smaller copies of itself, like folders inside folders, or trees. Without a base case, or with calls that go too deep, you run out of stack space. Divide and conquer is recursion that splits a problem, solves the parts, and combines them, like merge sort.",
+      "jp": "問題が自分の小さな複製を含むときです。フォルダの中のフォルダや、木のようなものです。基底条件がないか、呼び出しが深すぎると、スタックの領域が尽きます。分割統治は、問題を分け、部分を解き、結合する再帰で、マージソートがその例です。"
+     },
+     {
+      "sp": 0,
+      "en": "What is dynamic programming? It sounds scary.",
+      "jp": "動的計画法とは何ですか？難しそうです。"
+     },
+     {
+      "sp": 1,
+      "en": "It's recursion with a memory. If the same subproblem shows up again and again, you save the answer the first time and reuse it. Look for questions asking for the best result or the number of ways, where the subproblems overlap, like finding the fewest coins that make an amount.",
+      "jp": "記憶を持つ再帰です。同じ部分問題が何度も現れるなら、最初に答えを保存し、再利用します。最良の結果や場合の数を問う問題で、部分問題が重なるものを探します。ある金額を作る最少の硬貨を求める問題が例です。"
+     },
+     {
+      "sp": 0,
+      "en": "And what is greedy?",
+      "jp": "では、貪欲法とは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Greedy takes the best-looking choice at each step and never looks back. It's very fast, but it's only correct when the local best leads to the global best. Picking the meetings that finish earliest to fit the most meetings works. Making change with unusual coins can fail, and that's where dynamic programming steps in.",
+      "jp": "各段階で、いちばん良さそうな選択をして、振り返りません。とても速いですが、局所的な最善が全体の最善につながるときだけ正しいです。最も早く終わる会議を選んで、最多の会議を入れるのはうまくいきます。変わった硬貨での両替は失敗することがあり、そこで動的計画法の出番です。"
+     },
+     {
+      "sp": 0,
+      "en": "What about two pointers?",
+      "jp": "二つのポインタはどうですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Two markers move through a sorted array or a string, often from both ends, or at different speeds. This turns a nested loop into a single pass. The classic case is finding two numbers in sorted data that add up to a target.",
+      "jp": "二つの目印が、整列済みの配列や文字列の中を、しばしば両端から、または違う速さで動きます。入れ子のループが、一回の走査になります。典型例は、整列済みのデータで、足して目標になる二つの数を探すことです。"
+     },
+     {
+      "sp": 0,
+      "en": "How do I recognise which pattern to use?",
+      "jp": "どの型を使うか、どう見分けますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Ask questions. Does it split into independent halves? Divide and conquer. Do subproblems repeat? Dynamic programming. Does a local best choice provably work? Greedy. Is the data sorted with a pair or range condition? Two pointers. A smaller copy of itself? Recursion.",
+      "jp": "問いを立てます。独立した半分に分かれるか。なら分割統治。部分問題が繰り返すか。なら動的計画法。局所最善が正しいと証明できるか。なら貪欲法。整列済みで、組や範囲の条件があるか。なら二つのポインタ。自分の小さな複製か。なら再帰です。"
+     }
+    ]
+   },
+   {
+    "t": "第6講：実務のアルゴリズム：最適化の判断・攻撃・データベースとAI",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Should I always pick the fastest algorithm?",
+      "jp": "いつも最速のアルゴリズムを選ぶべきですか？"
+     },
+     {
+      "sp": 1,
+      "en": "No. Clear code comes first. Premature optimization wastes time and adds bugs. For small data, a simple list scan is often fine, and can even beat a fancy structure because of its overhead.",
+      "jp": "いいえ。まず分かりやすいコードです。早すぎる最適化は、時間を無駄にし、バグを増やします。小さなデータなら、単純なリスト走査で十分なことが多く、複雑な構造の追加コストのせいで、それより速いことさえあります。"
+     },
+     {
+      "sp": 0,
+      "en": "How do I know what to optimize?",
+      "jp": "何を最適化すべきか、どう分かりますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Measure first. Profile the program to find the real bottleneck, using ideas from the observability lecture. Usually a small part of the code takes most of the time. Fix that, measure again, and keep tests in place, as in the testing lecture, so a speed-up doesn't break correctness.",
+      "jp": "まず測ります。プロファイルで本当のボトルネックを見つけ、オブザーバビリティ講義の考え方を使います。たいてい、コードのごく一部が、時間の大半を使っています。そこを直し、また測り、テスト講義のようにテストを維持して、高速化で正しさを壊さないようにします。"
+     },
+     {
+      "sp": 0,
+      "en": "What about memory versus time?",
+      "jp": "メモリと時間のトレードオフはどうですか？"
+     },
+     {
+      "sp": 1,
+      "en": "They trade against each other. A cache or lookup table spends memory to save time. Compression saves memory but costs processor time. A hash set is quick but uses more memory than a sorted array. Decide based on which resource is scarcer for you.",
+      "jp": "互いにトレードオフです。キャッシュや引き表は、メモリを使って時間を節約します。圧縮はメモリを節約しますが、プロセッサの時間を使います。ハッシュ集合は速いですが、整列配列よりメモリを使います。自分にとってどちらの資源が乏しいかで決めます。"
+     },
+     {
+      "sp": 0,
+      "en": "Can algorithms become a security problem?",
+      "jp": "アルゴリズムが、セキュリティ上の問題になることはありますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Yes, through algorithmic complexity attacks. If an attacker can craft keys that all collide in your hash table, constant-time lookups turn into slow scans, and a server can freeze. Some regular expressions can also blow up, taking exponential time on tricky input. Defenses include randomized hash seeds, input size limits, and safe regex engines; the crypto lecture's secure hashes are a different tool.",
+      "jp": "はい、計算量攻撃を通してです。攻撃者が、ハッシュテーブルで全部衝突するキーを作れると、一定時間の検索が遅い走査になり、サーバーが固まることがあります。正規表現も、ややこしい入力で指数時間に膨れ上がることがあります。防御は、ランダムなハッシュの種、入力サイズの制限、安全な正規表現エンジンです。暗号講義の安全なハッシュは、別の道具です。"
+     },
+     {
+      "sp": 0,
+      "en": "How do databases and AI systems use these ideas?",
+      "jp": "データベースとAIシステムは、これらの考え方をどう使いますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Databases use balanced trees and hash indexes for lookups, sorting and merging for joins, and a graph of steps for query plans. AI systems use heaps to keep the top results, graph-based indexes to find similar items quickly, and dynamic programming and search when decoding sequences, as in the machine learning lecture.",
+      "jp": "データベースは、検索に釣り合った木やハッシュのインデックスを、結合に整列と併合を、クエリ計画に手順のグラフを使います。AIシステムは、上位の結果を保つヒープ、似た項目を素早く見つけるグラフ型インデックス、系列の復号での動的計画法や探索を使います。機械学習講義のとおりです。"
+     },
+     {
+      "sp": 0,
+      "en": "What's your final takeaway?",
+      "jp": "最後の要点は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Write clear code, measure first, and then improve the part that really matters. Know the cost of your operations and the trade-off between time and memory. And treat input from users as untrusted, because worst-case behavior can be attacked.",
+      "jp": "分かりやすいコードを書き、まず測り、本当に大切な部分を改善します。操作のコストと、時間とメモリのトレードオフを知っておきます。そして、最悪時の挙動は攻撃されうるので、ユーザーからの入力は信用しないことです。"
+     }
+    ]
+   }
+  ]
+ }
+]

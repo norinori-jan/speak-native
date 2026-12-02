@@ -1,0 +1,406 @@
+[
+ {
+  "id": "lecture-rustgo",
+  "ic": "🦀",
+  "n": "RustとGo講義：安全性と並行処理（やさしい→難しい）",
+  "hint": "Lecture style on Rust and Go: Ken teaches Mia compiled versus interpreted languages, Go goroutines and channels, Rust ownership and borrowing, error handling and types, concurrency models and data races, and how to choose a language, linking to the chip, Python, Docker, OS, IoT, API and security operations lectures",
+  "level": 4,
+  "keywords": [
+   "script",
+   "lecture",
+   "coding"
+  ],
+  "d": [
+   {
+    "t": "第1講：なぜ新しいシステム言語なのか",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, why do we have new languages like Go and Rust? Don't we already have plenty?",
+      "jp": "ケン、なぜGoやRustのような、新しい言語があるのですか？ すでにたくさんあるのでは？"
+     },
+     {
+      "sp": 1,
+      "en": "Older systems languages gave speed but made it easy to make dangerous mistakes. Newer ones try to keep the speed while adding safety or simplicity. Go leans toward simplicity, and Rust leans toward safety.",
+      "jp": "古いシステム言語は速さをくれましたが、危険なミスをしやすいものでした。新しい言語は、速さを保ちながら、安全性や単純さを加えようとします。Goは単純さに、Rustは安全性に重きを置いています。"
+     },
+     {
+      "sp": 0,
+      "en": "What does systems language mean?",
+      "jp": "システム言語とは、どういう意味ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "It means a language used for software close to the machine and the network, like servers, databases, and command-line tools. These programs must be fast, use little memory, and run for a long time without breaking. Details like memory and threads matter a lot there.",
+      "jp": "サーバーやデータベースやコマンドラインのツールのように、機械やネットワークに近いソフトウェアに使われる言語のことです。そうしたプログラムは、速く、メモリを少なく使い、長く壊れずに動く必要があります。メモリやスレッドの細部が、とても重要です。"
+     },
+     {
+      "sp": 0,
+      "en": "Where does speed come from?",
+      "jp": "速さは、どこから来るのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A big factor is compiled versus interpreted. A compiled language is translated into machine code before it runs, so the processor executes it directly. An interpreted language is read and run line by line by another program, which is more flexible but usually slower. Also, the chip lecture explains how that machine code actually runs.",
+      "jp": "大きな要因は、コンパイルかインタープリタかです。コンパイル言語は、実行前に機械語に翻訳されるので、プロセッサが直接実行します。インタープリタ言語は、別のプログラムが一行ずつ読んで実行するので、柔軟ですが、たいてい遅くなります。機械語が実際にどう動くかは、チップ講義で説明しています。"
+     },
+     {
+      "sp": 0,
+      "en": "Is the Python lecture's language interpreted, then?",
+      "jp": "では、Python講義の言語はインタープリタ方式ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Mostly yes, and that is why it is so pleasant for quick scripts and data work. The price is speed and the need to ship an interpreter with your program. Go and Rust compile ahead of time, so the result is one fast program you can hand to someone.",
+      "jp": "おおむねそうで、だから素早いスクリプトやデータ作業に、とても快適です。代償は速さと、プログラムと一緒にインタープリタを配る必要があることです。GoとRustは事前にコンパイルするので、渡せる速い一つのプログラムができあがります。"
+     },
+     {
+      "sp": 0,
+      "en": "What do you mean by safety?",
+      "jp": "安全性とは、何のことですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Mostly memory safety. In older languages, a bug could read or write memory it should not touch, causing crashes or even security holes. A safe language prevents that class of bug, either by checking at run time or by rules checked at compile time.",
+      "jp": "主にメモリの安全性です。古い言語では、バグによって触ってはいけないメモリを読み書きでき、クラッシュや、セキュリティの穴まで生まれました。安全な言語は、実行時の確認か、コンパイル時に確認される規則のどちらかで、その種のバグを防ぎます。"
+     },
+     {
+      "sp": 0,
+      "en": "So what is the big picture?",
+      "jp": "では、全体像は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "There are three goals: speed, safety, and simplicity, and you usually cannot maximize all three. Go picks a simple language with automatic memory handling. Rust picks maximum speed and safety, and accepts a steeper learning curve.",
+      "jp": "目標は、速さ、安全性、単純さの三つで、普通は三つとも最大にはできません。Goは、単純な言語と自動のメモリ管理を選びます。Rustは、最大の速さと安全性を選び、学習が急になるのを受け入れます。"
+     }
+    ]
+   },
+   {
+    "t": "第2講：Go：単純さと並行処理",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, what is Go like to write?",
+      "jp": "ケン、Goは書いてみると、どんな感じですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Very plain. The language has few features, one standard code format, and a fast compiler. The idea is that anyone on the team can read anyone else's code quickly. Some people find it too plain, but that is on purpose.",
+      "jp": "とても素朴です。言語の機能は少なく、標準のコード書式は一つで、コンパイラも速いです。チームの誰もが、他の人のコードをすぐ読めることが狙いです。素朴すぎると感じる人もいますが、それは意図的です。"
+     },
+     {
+      "sp": 0,
+      "en": "What is a goroutine?",
+      "jp": "ゴルーチンとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A goroutine is a very lightweight task managed by Go's runtime, not by the operating system. You start one by putting the word go before a function call. You can run thousands of them, because each starts small and the runtime schedules them over a few real threads.",
+      "jp": "ゴルーチンは、OSではなくGoの実行環境が管理する、とても軽い作業単位です。関数呼び出しの前にgoという語を置くだけで始められます。それぞれが小さく始まり、実行環境が少数の本物のスレッドに割り当てるので、何千個も動かせます。"
+     },
+     {
+      "sp": 0,
+      "en": "How do goroutines talk to each other?",
+      "jp": "ゴルーチンどうしは、どうやって話すのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Through channels, which are typed pipes. One goroutine sends a value into a channel, and another receives it. The Go motto is, do not communicate by sharing memory, share memory by communicating.",
+      "jp": "チャネルを通してです。型のあるパイプのようなものです。一つのゴルーチンが値をチャネルに送り、別のゴルーチンが受け取ります。Goの標語は、メモリを共有して通信するな、通信してメモリを共有せよ、です。"
+     },
+     {
+      "sp": 0,
+      "en": "And memory? Do I free it myself?",
+      "jp": "メモリは、どうですか？ 自分で解放するのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "No. Go has a garbage collector, a part of the runtime that finds memory nobody uses anymore and frees it. It makes programming easier and safer. The cost is some extra memory and short, small pauses, which are fine for most services.",
+      "jp": "いいえ。Goにはガベージコレクタがあります。誰も使わなくなったメモリを見つけて解放する、実行環境の一部です。プログラミングが楽で安全になります。代償は、少し多めのメモリと短い小さな停止で、ほとんどのサービスでは問題になりません。"
+     },
+     {
+      "sp": 0,
+      "en": "What is Go typically used for?",
+      "jp": "Goは、普通、何に使われますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Network services, web back ends, and command-line tools. It compiles to a static binary, one file with everything inside, so you copy it to a server and run it. That makes it popular for the Docker lecture's containers and for cloud tools.",
+      "jp": "ネットワークのサービス、Webのバックエンド、コマンドラインのツールです。静的バイナリ、つまりすべてを含む一つのファイルにコンパイルされるので、サーバーにコピーして動かすだけです。そのため、Docker講義のコンテナやクラウド用の道具で、人気があります。"
+     },
+     {
+      "sp": 0,
+      "en": "Can you summarize Go?",
+      "jp": "Goを、まとめてもらえますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Go is a small, readable language with built-in lightweight concurrency, automatic memory management, and easy deployment. It trades some power and fine control for speed of development and clarity. It is a strong default for network services.",
+      "jp": "Goは、小さく読みやすい言語で、軽い並行処理、自動のメモリ管理、簡単な配布を備えています。多少の表現力と細かな制御を、開発の速さと明快さに引き換えています。ネットワークのサービスには、強力な標準的選択です。"
+     }
+    ]
+   },
+   {
+    "t": "第3講：Rust：所有権と借用",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, Rust has no garbage collector, right? Then who frees memory?",
+      "jp": "ケン、Rustにはガベージコレクタがないのですよね？ では、誰がメモリを解放するのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "The compiler arranges it, using a system called ownership. Every value has exactly one owner, and when the owner goes out of scope, the value is freed automatically at that exact point. There is no collector running in the background.",
+      "jp": "コンパイラが、所有権という仕組みで手配します。どの値にも、ちょうど一人の所有者がいて、所有者がスコープを出ると、その時点で値が自動的に解放されます。裏で動くコレクタはありません。"
+     },
+     {
+      "sp": 0,
+      "en": "What if I pass a value to another function?",
+      "jp": "値を別の関数に渡すと、どうなりますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Ownership moves. After the move, the old variable can no longer be used, and the compiler refuses to build if you try. That sounds strict, but it makes it impossible to free the same memory twice or use it after it is freed.",
+      "jp": "所有権が移ります。移したあと、元の変数は使えなくなり、使おうとするとコンパイラがビルドを拒否します。厳しく聞こえますが、同じメモリを二度解放したり、解放後に使ったりすることが、できなくなります。"
+     },
+     {
+      "sp": 0,
+      "en": "But I often just want to look at a value, not take it.",
+      "jp": "でも、値を取るのではなく、見たいだけのことが多いです。"
+     },
+     {
+      "sp": 1,
+      "en": "That is borrowing. You pass a reference, like a loan. You may have many read-only borrows at the same time, or exactly one borrow that can change the value, but never both together.",
+      "jp": "それが借用です。貸し出しのように、参照を渡します。読み取り専用の借用は同時に何個でも持てますが、値を変えられる借用は一つだけで、両方を同時に持つことはできません。"
+     },
+     {
+      "sp": 0,
+      "en": "Why that rule about one writer or many readers?",
+      "jp": "なぜ、書く人は一人か、読む人は大勢、という規則なのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Because most memory bugs and data races come from one part changing data while another part is reading it. By forbidding that combination at compile time, Rust prevents a whole family of bugs. The borrow checker is the part of the compiler that enforces it.",
+      "jp": "メモリのバグやデータ競合の多くは、一つの部分がデータを変えている間に、別の部分が読んでいることから起きるからです。その組み合わせをコンパイル時に禁じることで、Rustはバグの一群を防ぎます。借用チェッカーは、それを強制するコンパイラの部分です。"
+     },
+     {
+      "sp": 0,
+      "en": "What is the cost of all this?",
+      "jp": "これの代償は、何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "The cost is paid by the programmer, not by the running program. The checks happen at compile time, so the final code is as fast as careful hand-written code, with no runtime penalty. But you will argue with the compiler at first, and the learning curve is steep.",
+      "jp": "代償を払うのは、プログラマーであり、動いているプログラムではありません。確認はコンパイル時に行われるので、最終的なコードは、慎重に手書きしたコードと同じ速さで、実行時の負担がありません。ただ、最初はコンパイラと言い争うことになり、学習は急です。"
+     },
+     {
+      "sp": 0,
+      "en": "What is the key takeaway?",
+      "jp": "重要な要点は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Rust gives memory safety without a garbage collector, by moving the checking from run time to compile time. Ownership says who frees a value, and borrowing says who may touch it. If it compiles, a large class of memory bugs cannot happen.",
+      "jp": "Rustは、確認を実行時からコンパイル時へ移すことで、ガベージコレクタなしにメモリの安全性を与えます。所有権は誰が値を解放するかを決め、借用は誰が触れるかを決めます。コンパイルが通れば、メモリのバグの大きな種類は、起こり得ません。"
+     }
+    ]
+   },
+   {
+    "t": "第4講：エラー処理と型",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, how do these languages handle errors? Do they use exceptions?",
+      "jp": "ケン、これらの言語は、エラーをどう扱いますか？ 例外を使いますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Mostly no. Both treat errors as ordinary values that you return and check, instead of invisible jumps up the call stack. This makes the possible failure paths visible in the code, which helps when you read it later.",
+      "jp": "ほとんど使いません。どちらも、呼び出しの階層を見えずに飛び上がるのではなく、エラーを、返して確認する普通の値として扱います。起こり得る失敗の道筋がコードに見えるので、あとで読むときに助かります。"
+     },
+     {
+      "sp": 0,
+      "en": "What does that look like in Go?",
+      "jp": "Goでは、どう見えますか？"
+     },
+     {
+      "sp": 1,
+      "en": "A function usually returns two things: the result and an error value. The caller checks whether the error is nil, meaning nothing, before going on. It is simple and explicit, though you write this check very many times.",
+      "jp": "関数は普通、結果とエラー値の二つを返します。呼び出す側は、続ける前に、エラーがnil、つまり何もない状態かを確認します。単純で明示的ですが、この確認を、とても多く書くことになります。"
+     },
+     {
+      "sp": 0,
+      "en": "And in Rust?",
+      "jp": "では、Rustでは？"
+     },
+     {
+      "sp": 1,
+      "en": "Rust uses a type called Result, which is either a success holding a value, or a failure holding an error. The compiler forces you to handle both cases, and a short operator can pass the error up to the caller. So you cannot silently forget an error.",
+      "jp": "Rustは、Resultという型を使います。値を持つ成功か、エラーを持つ失敗のどちらかです。コンパイラは両方の場合の処理を強制し、短い演算子で、エラーを呼び出し元へ渡せます。そのため、エラーを黙って忘れることはできません。"
+     },
+     {
+      "sp": 0,
+      "en": "What about null? I heard it is a billion-dollar mistake.",
+      "jp": "ヌルは、どうですか？ 十億ドルの間違いだと聞きました。"
+     },
+     {
+      "sp": 1,
+      "en": "Go still has nil for pointers, so using one carelessly crashes the program. Rust has no null at all. Instead it has Option, which is either Some value or None, and the compiler makes you handle the empty case before you use the value.",
+      "jp": "Goには、ポインタ用のnilがまだあり、不注意に使うとプログラムが落ちます。Rustにはヌルがありません。代わりにOptionがあり、値ありか値なしのどちらかで、値を使う前に空の場合を処理するよう、コンパイラが求めます。"
+     },
+     {
+      "sp": 0,
+      "en": "Do both have generics?",
+      "jp": "どちらも、ジェネリクスはありますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Yes. Generics let you write one function or type that works for many types, like a list of anything, while staying type-checked. Rust leans on them heavily. Go added them later and keeps them modest, in line with its simplicity.",
+      "jp": "はい。ジェネリクスは、何でも入る一覧のように、多くの型に使える関数や型を一つ書きながら、型の確認も保てるものです。Rustは、これを大いに活用します。Goは後から加え、単純さに合わせて控えめにしています。"
+     },
+     {
+      "sp": 0,
+      "en": "Can you sum up the type story?",
+      "jp": "型の話を、まとめられますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Both make failure and absence part of the visible types and values. Go does it with simple conventions, and Rust does it with stricter types the compiler enforces. The stricter the types, the more bugs are caught early, but the more you must write up front.",
+      "jp": "どちらも、失敗や不在を、目に見える型や値の一部にします。Goは単純な慣習で、Rustはコンパイラが強制する、より厳しい型で行います。型が厳しいほど、バグは早く見つかりますが、最初に書くことは増えます。"
+     }
+    ]
+   },
+   {
+    "t": "第5講：並行処理モデルの比較",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, let's talk concurrency. What is the basic problem?",
+      "jp": "ケン、並行処理の話をしましょう。基本的な問題は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Programs often must do many things at once, like serving thousands of users while waiting on slow networks. Concurrency is structuring a program to handle many tasks in overlapping time, and parallelism is truly running them at the same moment on several cores. They are related but not the same.",
+      "jp": "プログラムは、遅いネットワークを待ちながら何千人にもサービスするように、多くのことを同時にこなす必要がよくあります。並行処理は、多くの作業を、重なる時間で扱えるようプログラムを構成すること、並列処理は、複数のコアで、本当に同じ瞬間に実行することです。関係はありますが、同じではありません。"
+     },
+     {
+      "sp": 0,
+      "en": "What is the traditional approach?",
+      "jp": "従来のやり方は、何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Operating system threads. Each thread is scheduled by the kernel, as the OS lecture describes, and shares memory with others. They are powerful, but each is fairly heavy, and shared memory invites bugs.",
+      "jp": "OSのスレッドです。OS講義で説明したように、各スレッドはカーネルが割り当て、他のスレッドとメモリを共有します。強力ですが、一つ一つはかなり重く、共有メモリはバグを呼び込みます。"
+     },
+     {
+      "sp": 0,
+      "en": "What is a data race?",
+      "jp": "データ競合とは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A data race happens when two threads access the same memory at once, at least one is writing, and there is no coordination. The result depends on timing, so the bug appears randomly and vanishes when you debug. That makes it one of the hardest bugs to find.",
+      "jp": "二つのスレッドが同じメモリに同時にアクセスし、少なくとも一方が書き込み、しかも調整がないときに起きます。結果はタイミングに左右されるので、バグはランダムに現れ、デバッグすると消えます。そのため、最も見つけにくいバグの一つです。"
+     },
+     {
+      "sp": 0,
+      "en": "How does Go deal with it?",
+      "jp": "Goは、どう対処しますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Go gives you cheap goroutines and channels to encourage passing data instead of sharing it, plus locks when you need them. But the language does not forbid sharing, so a data race can still compile. Go offers a race detector tool for tests that catches many of them while the program runs.",
+      "jp": "Goは、安いゴルーチンとチャネルで、共有せずデータを渡すよう促し、必要なら、ロックも用意します。ただ、言語は共有を禁止しないので、データ競合を含むコードも、コンパイルできます。Goには、テストで使う競合検出ツールがあり、プログラムの実行中に、多くを見つけます。"
+     },
+     {
+      "sp": 0,
+      "en": "And Rust?",
+      "jp": "では、Rustは？"
+     },
+     {
+      "sp": 1,
+      "en": "Rust's ownership rules extend to threads. The compiler will not let you share data between threads unless it is safe, for example behind a lock or read-only, so a data race is a compile error. People call this fearless concurrency, though logic mistakes like deadlocks are still possible.",
+      "jp": "Rustの所有権の規則は、スレッドにも及びます。安全でない限り、たとえばロックの内側か読み取り専用でない限り、スレッド間でのデータ共有をコンパイラが許さないので、データ競合はコンパイルエラーになります。恐れのない並行処理と呼ばれますが、デッドロックのような論理の間違いは、まだ起こり得ます。"
+     },
+     {
+      "sp": 0,
+      "en": "Where does async fit in?",
+      "jp": "非同期は、どこに入りますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Async is another model, built for waiting. Instead of one thread per task, many tasks share a few threads and pause while waiting for input and output, then resume later. Rust makes you choose a runtime library for this, while Go hides the same idea inside goroutines. The takeaway is that Go makes concurrency easy, and Rust makes it safe.",
+      "jp": "非同期は、待つことのために作られた、もう一つのモデルです。作業ごとに一つのスレッドを使う代わりに、多くの作業が少数のスレッドを共有し、入出力を待つ間は一時停止して、あとで再開します。Rustでは、このために実行環境のライブラリを選ぶ必要があり、Goは同じ考えを、ゴルーチンの中に隠します。要点は、Goは並行処理を簡単にし、Rustはそれを安全にする、ということです。"
+     }
+    ]
+   },
+   {
+    "t": "第6講：言語の選び方",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, with so many options, how do I choose a language?",
+      "jp": "ケン、選択肢が多い中で、言語はどう選べばいいですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Start from the problem, not the language. Ask how fast it must be, how long it will live, how big the team is, and what the team already knows. The best language is often the one your team can use well, with good libraries for the job.",
+      "jp": "言語からではなく、問題から始めます。どれだけ速くなければならないか、どれだけ長く生きるか、チームの大きさ、チームが既に知っていることを尋ねます。最良の言語は、チームが使いこなせ、その仕事向けの良いライブラリがあるものであることが多いです。"
+     },
+     {
+      "sp": 0,
+      "en": "When is Python the right choice?",
+      "jp": "Pythonが正解なのは、どんなときですか？"
+     },
+     {
+      "sp": 1,
+      "en": "For quick scripts, data work, automation, and prototypes, where developer time costs more than computer time. Python's speed is rarely the bottleneck there. Often the heavy math runs in libraries written in faster languages anyway.",
+      "jp": "素早いスクリプト、データ作業、自動化、試作のように、コンピュータの時間より開発者の時間のほうが高くつく場面です。そこでは、Pythonの速度が障害になることはまれです。重い計算は、多くの場合、より速い言語で書かれたライブラリが実行します。"
+     },
+     {
+      "sp": 0,
+      "en": "And Go versus Rust?",
+      "jp": "では、GoとRustは？"
+     },
+     {
+      "sp": 1,
+      "en": "Go fits network services, internal tools, and teams that want quick onboarding and simple deployment. Rust fits places where performance, tight memory control, or strong safety matter most, like engines, embedded devices, or core libraries. Also, the IoT lecture covers why small devices often need that tight control.",
+      "jp": "Goは、ネットワークのサービス、社内の道具、素早い習熟と簡単な配布を望むチームに合います。Rustは、エンジン、組み込み機器、中核のライブラリのように、性能、細かなメモリ制御、強い安全性が最も重要な場面に合います。小さな機器が細かな制御を必要とする理由は、IoT講義で扱っています。"
+     },
+     {
+      "sp": 0,
+      "en": "Do I have to pick just one language?",
+      "jp": "一つの言語だけを選ばなければなりませんか？"
+     },
+     {
+      "sp": 1,
+      "en": "No, mixing is common. Languages talk to each other through interop, often using a shared C-style interface or through network calls, as in the API lecture. A common pattern is Python for the glue and a fast Rust or Go piece for the hot spot.",
+      "jp": "いいえ、組み合わせるのはよくあります。言語どうしは、相互運用で話し、多くは共通のC風のインターフェースか、API講義のようなネットワーク呼び出しを使います。よくある形は、つなぎ役にPython、速さが要る部分にRustやGoを使うことです。"
+     },
+     {
+      "sp": 0,
+      "en": "What about the learning curve?",
+      "jp": "学習の難しさは、どうですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Go can be productive in days, because there is little to learn. Rust usually takes weeks or months before ownership feels natural. That time is a real cost, so do not choose Rust only because it sounds impressive.",
+      "jp": "Goは、覚えることが少ないので、数日で生産的になれます。Rustは、所有権が自然に感じられるまで、普通、数週間から数か月かかります。その時間は本当のコストなので、立派に聞こえるというだけで、Rustを選んではいけません。"
+     },
+     {
+      "sp": 0,
+      "en": "Is there a security angle?",
+      "jp": "セキュリティの面は、ありますか？"
+     },
+     {
+      "sp": 1,
+      "en": "A big one. Studies of large codebases keep finding that a large share of serious vulnerabilities are memory-safety bugs in languages like C. Memory-safe languages remove that whole class, which is why security agencies encourage them. They do not fix logic flaws or supply-chain risks from dependencies, so the security operations lecture still applies. In short, pick a language that fits the problem, and let safety weigh heavily when the code faces the internet.",
+      "jp": "大きな面があります。大規模なコードの調査では、深刻な脆弱性の大きな割合が、Cのような言語でのメモリ安全性のバグだと、繰り返し示されています。メモリ安全な言語は、その種類を丸ごと消せるので、セキュリティ機関も推奨しています。ただし、論理の欠陥や、依存ライブラリからのサプライチェーンのリスクは直らないので、セキュリティ運用講義も、なお当てはまります。要するに、問題に合う言語を選び、コードがインターネットに面するなら、安全性を重く見ることです。"
+     }
+    ]
+   }
+  ]
+ }
+]
