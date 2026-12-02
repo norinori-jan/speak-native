@@ -3787,6 +3787,12 @@ function loadPackagedConversation(){
   {id:'lecture-m365',file:'lecture-m365-4943.json'},
   {id:'lecture-ml',file:'lecture-ml-4945.json'},
   {id:'lecture-route',file:'lecture-route-4941.json'},
+  {id:'lecture-aieng',file:'lecture-aieng-4975.json'},
+  {id:'lecture-browser',file:'lecture-browser-4972.json'},
+  {id:'lecture-cnsec',file:'lecture-cnsec-4974.json'},
+  {id:'lecture-compiler',file:'lecture-compiler-4973.json'},
+  {id:'lecture-lang',file:'lecture-lang-4971.json'},
+  {id:'lecture-robot',file:'lecture-robot-4976.json'},
   {id:'lecture-algo',file:'lecture-algo-4965.json'},
   {id:'lecture-embed',file:'lecture-embed-4963.json'},
   {id:'lecture-front',file:'lecture-front-4961.json'},
@@ -3834,7 +3840,7 @@ function sayLine(text,sp,tok){return new Promise(function(res){
  var tm=setTimeout(fin,Math.max(3500,text.length*140/(S.slow?0.7:1))+2500);u.onend=fin;u.onerror=fin;speechSynthesis.speak(u)}catch(e){res()}})}
 function updatePlaybackButton(){var b=$('#cvPlayBtn');if(b)b.textContent=S.playing?(S.paused?'▶ 再開':'⏸ 一時停止'):'▶ 会話を聞く'}
 function stopAll(){S.tok++;S.playing=false;S.paused=false;bgxOff();try{speechSynthesis.cancel()}catch(e){}try{if(S.rec)S.rec.abort()}catch(e){}updatePlaybackButton()}
-function playAll(){
+function playAll(from_){
  if(S.playing){
   try{
    if(S.paused){speechSynthesis.resume();S.paused=false}
@@ -3846,7 +3852,7 @@ function playAll(){
  var d=findD(S.did);if(!d)return;
  if(!('speechSynthesis' in window)){var w=$('#cvWho');if(w)w.textContent='この端末では音声再生を利用できません';return}
  stopAll();setCast();var my=S.tok;
- pset(d.id,function(o){o.l=(o.l||0)+1});
+ if(!(from_>0))pset(d.id,function(o){o.l=(o.l||0)+1});
  S.playing=true;S.paused=false;updatePlaybackButton();bgxOn();
  var units=[];
  d.lines.forEach(function(line,i){
@@ -3856,7 +3862,7 @@ function playAll(){
   else if(lg==='jp'&&jp){units.push({l:line,i:i,k:'jp'})}
   else units.push({l:line,i:i,k:'en'});
  });
- units.forEach(function(un,n){
+ if(from_>0){units=units.filter(function(u){return u.i>=from_})}if(!units.length){stopAll();return}units.forEach(function(un,n){
   if(my!==S.tok)return;
   var line=un.l,i=un.i,u;
   if(un.k==='jp'){
@@ -3869,7 +3875,7 @@ function playAll(){
   u.onstart=function(){if(my===S.tok)mark(i)};
   u.onend=function(){
    if(my!==S.tok||n!==units.length-1)return;
-   S.playing=false;S.paused=false;mark(-1);updatePlaybackButton();
+   S.playing=false;S.paused=false;mark(-1);rsmClr();updatePlaybackButton();
    var w=$('#cvWho');if(w)w.textContent='✔ 聞き終わりました。何回でも聞いてください。';contSchedule(my);
   };
   u.onerror=function(event){
@@ -3877,7 +3883,7 @@ function playAll(){
    S.tok++;S.playing=false;S.paused=false;
    try{speechSynthesis.cancel()}catch(e){}
    updatePlaybackButton();
-   var w=$('#cvWho');if(w)w.textContent='音声を再生できませんでした: '+(event.error||'unknown');
+   var w=$('#cvWho');if(w)w.textContent='止まりました。「続きから」で再開できます（'+(event.error||'unknown')+'）';try{rsmRefresh()}catch(e){}
   };
   try{speechSynthesis.speak(u)}catch(e){
    S.tok++;S.playing=false;S.paused=false;try{speechSynthesis.cancel()}catch(x){}
@@ -3885,6 +3891,26 @@ function playAll(){
   }
  });
 }
+/*RSM-START*/
+var RSMK='dei_conv_resume',RSMT=0,RSMH=null;
+function rsmGet(){var r=LS.get(RSMK,null);if(!r||!r.did||!(r.i>=0))return null;if(!findD(r.did))return null;return r}
+function rsmSave(i){RSMT=Date.now();if(S.did)LS.set(RSMK,{did:S.did,i:i,ts:RSMT})}
+function rsmClr(){try{localStorage.removeItem(RSMK)}catch(e){}}
+function rsmBtn(){var r=rsmGet();if(!r||r.did!==S.did||r.i<=0||S.playing)return'';return'<button class="pri" id="cvRsm" data-a="resume">▶ 続きから（'+(r.i+1)+'行目）</button>'}
+function rsmHome(){var r=rsmGet();if(!r)return'';var d=findD(r.did);return'<button class="sc" data-a="rsmhome"><span class="ic">⏯</span><span class="tx"><div class="en">前回の続きから聞く</div><div class="bd">'+E(d.title)+'（'+(r.i+1)+'行目から）</div></span></button>'}
+function rsmGo(did,i){stopAll();var d=findD(did);if(!d)return;S.did=did;S.sid=d.scene;S.mode='listen';S.li=0;S.ri=-1;S.heard='';S.stage='dlg';render();playAll(i)}
+function rsmRefresh(){var b=$('#cvPlayBtn');if(!b||$('#cvRsm'))return;var h=rsmBtn();if(h)b.insertAdjacentHTML('afterend',h)}
+document.addEventListener('visibilitychange',function(){
+ if(document.hidden){RSMH={p:!!(S.playing&&!S.paused)};return}
+ var h=RSMH;RSMH=null;if(!h||!h.p)return;
+ setTimeout(function(){
+  var sp=false;try{sp=!!speechSynthesis.speaking&&!speechSynthesis.paused}catch(e){}
+  if(S.playing&&!S.paused&&sp)return;
+  var r=rsmGet();if(!r||r.did!==S.did){return}
+  var t0=Date.now();stopAll();playAll(r.i);
+  setTimeout(function(){if(RSMT<t0){stopAll();try{toast('止まったので、「続きから」を押してください')}catch(e){}try{rsmRefresh()}catch(e){}}else{try{toast('止まった所から再開しました')}catch(e){}}},2500)
+ },700)});
+/*RSM-END*/
 var LANGL={en:'',enjp:'順番：英語→日本語',jpen:'順番：日本語→英語',jp:'順番：日本語だけ'};
 var JAD=[['Microsoft 365','マイクロソフト サンロクゴ'],['Microsoft','マイクロソフト'],['PowerShell','パワーシェル'],['JavaScript','ジャバスクリプト'],['TypeScript','タイプスクリプト'],['GitHub','ギットハブ'],['Kubernetes','クバネティス'],['Entra ID','エントラ アイディー'],['Entra','エントラ'],['Active Directory','アクティブ ディレクトリ'],['OpenTelemetry','オープン テレメトリ'],['OpenAPI','オープン エーピーアイ'],['Power BI','パワー ビーアイ'],['Power Query','パワー クエリ'],['Intune','インチューン'],['Defender','ディフェンダー'],['Docker','ドッカー'],['Linux','リナックス'],['Python','パイソン'],['Azure','アジュール'],['Excel','エクセル'],['Wi-Fi','ワイファイ'],['iPhone','アイフォン'],['Android','アンドロイド'],['Windows','ウィンドウズ'],['Java','ジャバ'],['Git','ギット'],['JSON','ジェイソン'],['YAML','ヤムル'],['SQL','エスキューエル'],['NoSQL','ノーエスキューエル'],['KQL','ケーキューエル'],['DAX','ダックス'],['CSV','シーエスブイ'],['HTTPS','エイチティーティーピーエス'],['HTTP','エイチティーティーピー'],['TLS','ティーエルエス'],['VPN','ブイピーエヌ'],['DNS','ディーエヌエス'],['IPv6','アイピーブイロク'],['IPv4','アイピーブイヨン'],['IP','アイピー'],['TCP','ティーシーピー'],['UDP','ユーディーピー'],['NAT','ナット'],['VLAN','ブイラン'],['BGP','ビージーピー'],['OSPF','オーエスピーエフ'],['LLM','エルエルエム'],['GPU','ジーピーユー'],['CPU','シーピーユー'],['API','エーピーアイ'],['MFA','エムエフエー'],['RBAC','アールバック'],['PWA','ピーダブリューエー'],['AI','エーアイ'],['IoT','アイオーティー'],['RAG','ラグ'],['MCP','エムシーピー'],['SLO','エスエルオー'],['SLI','エスエルアイ'],['CI/CD','シーアイ シーディー'],['CI','シーアイ'],['CD','シーディー'],['IaC','アイエーシー'],['ACID','アシッド'],['CAP','キャップ'],['MD5','エムディーファイブ'],['SHA-1','シャーワン'],['OAuth','オーオース'],['SOC','ソック'],['ID','アイディー'],['PC','ピーシー'],['OS','オーエス'],['URL','ユーアールエル'],['UTC','ユーティーシー'],['AD','エーディー'],['GPO','ジーピーオー'],['LDAP','エルダップ'],['SSO','エスエスオー'],['MDM','エムディーエム'],['ML','エムエル'],['ATT&CK','アタック'],['MITRE','マイター']];
 function jaSpeak(line){var t=String(line.jps||line.jp||'');if(line.jps)return t;
@@ -4027,7 +4053,7 @@ function nextDialogue(){
   var j=parseJ(r.text);if(j&&Array.isArray(j.lines)&&j.lines.length>=6&&j.lines.every(function(l){return l&&typeof l.en==='string'&&l.en&&typeof l.jp==='string'}))return{j:j};
   if(t===1)return{error:'続きの形式が読み取れませんでした'}}
  return{error:'うまく作れませんでした'}}
-function mark(i){S.curI=i;document.querySelectorAll('#cvRoot .ln').forEach(function(e,k){e.classList.toggle('cur',k===i)});var w=$('#cvWho');if(i>=0&&w)w.textContent='🗣 '+(i+1)+' / '+findD(S.did).lines.length}
+function mark(i){S.curI=i;if(i>=0)rsmSave(i);document.querySelectorAll('#cvRoot .ln').forEach(function(e,k){e.classList.toggle('cur',k===i)});var w=$('#cvWho');if(i>=0&&w)w.textContent='🗣 '+(i+1)+' / '+findD(S.did).lines.length}
 /* ---------- マイク ---------- */
 function listen(cb){var R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){toast('この端末では音声入力が使えません。「言えた/まだ」で自己判定してください');cb('',1);return}
  try{if(S.rec)S.rec.abort()}catch(e){}
@@ -4065,7 +4091,7 @@ function render(){
  setCast();var h='<div class="top"><h2>🗂 会話集</h2><button data-a="close" aria-label="閉じる">✕</button></div>';
  if(S.stage==='home'){
   var all=allD(),m=all.filter(function(d){return mastered(d.id)}).length;
-  h+='<p class="sub">場面ごとの会話を<b>聞いて → まねして → 役になって話す</b>。両方の役で言えたら、その会話は★マスターです。</p>';
+  h+='<p class="sub">場面ごとの会話を<b>聞いて → まねして → 役になって話す</b>。両方の役で言えたら、その会話は★マスターです。</p>';h+=rsmHome();
    h+='<div class="msg" id="cvMsg">'+E(S.msg)+'</div>';
   h+='<div class="card"><div class="en">★ マスター '+m+' / '+all.length+' 本</div><div class="bar"><i style="width:'+Math.round(m/Math.max(1,all.length)*100)+'%"></i></div></div>';
   h+=srsBtn();h+=plBtn();h+='<button class="sc" data-a="vset"><span class="ic">🎙</span><span class="tx"><div class="en">声の設定</div><div class="bd">国・性別・声を選ぶ（Mia / Ken）</div></span></button>';h+=keepBtn();h+=newsBtn();h+='<div class="row cvcats">';CATS.forEach(function(c){var n=catCount(c[0]);if(c[0]!=='all'&&!n)return;h+='<button class="cvcat'+(S.cat===c[0]?' sel':'')+'" data-a="cat" data-c="'+c[0]+'">'+c[1]+' '+c[2]+' <small>'+n+'</small></button>'});h+='</div>';CONV_DATA.filter(function(s){return S.cat==='all'||catOf(s)===S.cat}).forEach(function(s){var ds=dlgs(s.id),mm=ds.filter(function(d){return mastered(d.id)}).length;h+='<button class="sc" data-a="scene" data-id="'+s.id+'"><span class="ic">'+s.ic+'</span><span class="tx"><div class="en">'+E(s.n)+'</div><div class="bar"><i style="width:'+Math.round(mm/Math.max(1,ds.length)*100)+'%"></i></div></span><span class="jp">'+mm+'/'+ds.length+'</span></button>'});
@@ -4084,7 +4110,7 @@ function render(){
   var d=findD(S.did);h+='<div class="row"><button data-a="back">‹ '+E(scn(d.scene).n)+'</button></div><div class="card"><div class="en">'+E(d.title)+'</div><div class="bd">'+E(badges(d.id))+'</div></div>';h+='<div class="row"><button class="pri" data-a="music-send">🎼 この会話を music-suite へ送る</button></div>';
   h+='<div class="row"><button data-a="md" data-v="listen" class="'+(S.mode==='listen'?'sel':'')+'">👂 聞く</button><button data-a="md" data-v="shadow" class="'+(S.mode==='shadow'?'sel':'')+'">🗣 まねる</button><button data-a="md" data-v="role" class="'+(S.mode==='role'?'sel':'')+'">🎭 役で話す</button></div>';
   if(S.mode==='listen'){
-   h+='<button class="pri big" id="cvPlayBtn" data-a="play">▶ 会話を聞く</button><div class="hear" id="cvWho"></div><div class="row"><button data-a="stop">■ 止める</button><button data-a="next-dialog">次の会話 ›</button><button data-a="bgx" class="'+(S.bgx?'sel':'')+'">'+(S.bgx?'🔋 他のアプリ中も試す（実験）：入':'🔋 他のアプリ中も試す（実験）：切')+'</button><button data-a="ainext">🤖 続きをAIで</button><button data-a="jpa" class="'+(S.lang&&S.lang!=='en'?'sel':'')+'">'+(S.lang&&S.lang!=='en'?'🇯🇵 日本語の音声：入':'🇯🇵 日本語の音声：切')+'</button>'+(S.lang&&S.lang!=='en'?'<button data-a="lang">'+LANGL[S.lang]+'</button>':'')+'<button data-a="voice">'+VOICEL[S.vmode]+'</button><button data-a="bg" class="'+(S.bg?'sel':'')+'">'+(S.bg?'📻 画面を変えても流す：入':'📻 画面を変えても流す：切')+'</button><button data-a="cont" class="'+(S.cont?'sel':'')+'">'+CONTL[S.cont]+'</button><button data-a="vset">🎙 声の設定</button><button data-a="plad" class="'+(plHas(S.did)?'sel':'')+'">'+(plHas(S.did)?'📋 リストに入っています':'➕ 再生リストに追加')+'</button><button data-a="sleep" class="'+(S.sleepAt?'sel':'')+'">'+sleepLabel()+'</button><button data-a="slow" class="'+(S.slow?'sel':'')+'">🐢 ゆっくり</button><button data-a="hen" class="'+(root.classList.contains('hen')?'sel':'')+'">英語をぼかす</button><button data-a="hjp" class="'+(root.classList.contains('hjp')?'sel':'')+'">日本語を隠す</button></div>';
+   h+='<button class="pri big" id="cvPlayBtn" data-a="play">▶ 会話を聞く</button>'+rsmBtn()+'<div class="hear" id="cvWho"></div><div class="row"><button data-a="stop">■ 止める</button><button data-a="next-dialog">次の会話 ›</button><button data-a="bgx" class="'+(S.bgx?'sel':'')+'">'+(S.bgx?'🔋 他のアプリ中も試す（実験）：入':'🔋 他のアプリ中も試す（実験）：切')+'</button><button data-a="ainext">🤖 続きをAIで</button><button data-a="jpa" class="'+(S.lang&&S.lang!=='en'?'sel':'')+'">'+(S.lang&&S.lang!=='en'?'🇯🇵 日本語の音声：入':'🇯🇵 日本語の音声：切')+'</button>'+(S.lang&&S.lang!=='en'?'<button data-a="lang">'+LANGL[S.lang]+'</button>':'')+'<button data-a="voice">'+VOICEL[S.vmode]+'</button><button data-a="bg" class="'+(S.bg?'sel':'')+'">'+(S.bg?'📻 画面を変えても流す：入':'📻 画面を変えても流す：切')+'</button><button data-a="cont" class="'+(S.cont?'sel':'')+'">'+CONTL[S.cont]+'</button><button data-a="vset">🎙 声の設定</button><button data-a="plad" class="'+(plHas(S.did)?'sel':'')+'">'+(plHas(S.did)?'📋 リストに入っています':'➕ 再生リストに追加')+'</button><button data-a="sleep" class="'+(S.sleepAt?'sel':'')+'">'+sleepLabel()+'</button><button data-a="slow" class="'+(S.slow?'sel':'')+'">🐢 ゆっくり</button><button data-a="hen" class="'+(root.classList.contains('hen')?'sel':'')+'">英語をぼかす</button><button data-a="hjp" class="'+(root.classList.contains('hjp')?'sel':'')+'">日本語を隠す</button></div>';
    h+='<div class="card">'+d.lines.map(function(l,i){return'<div class="ln"><button data-a="one" data-i="'+i+'">▶</button><button data-a="keep" data-i="'+i+'">'+(isKept(l.en)?'★':'☆')+'</button><div class="t"><div class="nm">'+NAMES[l.sp]+'</div><div class="en">'+E(l.en)+'</div><div class="jp">'+E(l.jp)+'</div>'+(l.note?'<div class="jp" style="opacity:.85">💡 '+E(l.note)+'</div>':'')+'</div></div>'}).join('')+'</div>';
    h+='<div class="sub">まず日本語を見ずに何回か聞いて、わからない所だけ文字を確認します。聞いて覚えたら「まねる」へ。</div>';h+=termsCard(d);
   }else if(S.mode==='shadow'){
@@ -4121,7 +4147,7 @@ body.addEventListener('click',async function(ev){var b=ev.target.closest('[data-
  else if(a==='md'){stopAll();S.mode=b.dataset.v;S.li=0;S.ri=-1;S.heard='';render()}
  else if(a==='play')playAll();
  else if(a==='stop'){stopAll();mark(-1)}
- else if(a==='bgx'){S.bgx=S.bgx?0:1;LS.set('dei_conv_bgx',S.bgx);b.textContent=S.bgx?'🔋 他のアプリ中も試す（実験）：入':'🔋 他のアプリ中も試す（実験）：切';b.classList.toggle('sel',!!S.bgx);if(S.bgx&&S.playing)bgxOn();else bgxOff();toast(S.bgx?'入れました。再生してから他のアプリへ移って確かめてください':'切りました')}
+ else if(a==='resume'){var rr=rsmGet();if(rr)rsmGo(rr.did,rr.i)}else if(a==='rsmhome'){var rh=rsmGet();if(rh)rsmGo(rh.did,rh.i)}else if(a==='bgx'){S.bgx=S.bgx?0:1;LS.set('dei_conv_bgx',S.bgx);b.textContent=S.bgx?'🔋 他のアプリ中も試す（実験）：入':'🔋 他のアプリ中も試す（実験）：切';b.classList.toggle('sel',!!S.bgx);if(S.bgx&&S.playing)bgxOn();else bgxOff();toast(S.bgx?'入れました。再生してから他のアプリへ移って確かめてください':'切りました')}
  else if(a==='jpa'){var on=!(S.lang&&S.lang!=='en');S.lang=on?(LS.get('dei_conv_lang_on','enjp')):'en';LS.set('dei_conv_lang',S.lang);stopAll();render();var w2=$('#cvWho');if(w2)w2.textContent=on?'日本語の音声：入（'+LANGL[S.lang]+'）。もう一度「会話を聞く」を押してください':'日本語の音声：切（英語だけ）。もう一度「会話を聞く」を押してください'}
  else if(a==='lang'){var LO=['enjp','jpen','jp'];var ci=LO.indexOf(S.lang);S.lang=LO[(ci+1)%3];LS.set('dei_conv_lang',S.lang);LS.set('dei_conv_lang_on',S.lang);stopAll();render();var w3=$('#cvWho');if(w3)w3.textContent=LANGL[S.lang]+'。もう一度「会話を聞く」を押してください'}
  else if(a==='next-dialog')nextDialogue();

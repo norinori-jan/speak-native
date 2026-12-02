@@ -1,0 +1,526 @@
+[
+ {
+  "id": "lecture-compiler",
+  "ic": "⚙️",
+  "n": "コンパイラとランタイム講義：コードが動くまで（やさしい→難しい）",
+  "hint": "Lecture style on compilers and runtimes: Ken teaches Mia how source code becomes a running program, front end parsing, optimization and linking, memory and garbage collection, JIT and WebAssembly, and toolchain security, linking to the Java, Python, chip, OS, browser, algorithms, testing, DevOps, security operations, Rust and Go, JavaScript and programming language lectures",
+  "level": 4,
+  "keywords": [
+   "script",
+   "lecture",
+   "coding"
+  ],
+  "d": [
+   {
+    "t": "第1講：ソースコードから動くプログラムまで",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, what actually happens between writing code and running it?",
+      "jp": "ケン、コードを書いてから動かすまでの間に、実際には何が起きるのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A computer's processor only understands machine code, which is long strings of simple numeric instructions. The code you write is text for humans. So something must translate your text into something a machine can run.",
+      "jp": "コンピューターのプロセッサーは、単純な数値の命令が長く並んだ機械語しか分かりません。あなたが書くコードは、人間のための文章です。だから、その文章を機械が動かせる形に翻訳する何かが必要です。"
+     },
+     {
+      "sp": 0,
+      "en": "So what does a compiler do?",
+      "jp": "では、コンパイラーは何をするのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A compiler translates your whole program ahead of time, before it runs. The result is a file the machine can execute directly. You pay the translation cost once, and then every run is fast.",
+      "jp": "コンパイラーは、プログラム全体を、実行の前にあらかじめ翻訳します。結果は、機械が直接実行できるファイルです。翻訳の費用は一度だけ払い、そのあとの実行は、どれも速くなります。"
+     },
+     {
+      "sp": 0,
+      "en": "And an interpreter?",
+      "jp": "インタープリターはどうですか？"
+     },
+     {
+      "sp": 1,
+      "en": "An interpreter reads your program and carries out each step while it runs, without producing a separate machine code file first. It is easy to start and easy to experiment with, but usually slower, because the reading work happens again and again.",
+      "jp": "インタープリターは、プログラムを読みながら、実行中に各手順を行います。先に別の機械語ファイルを作ることはありません。始めやすく、試しやすいのですが、読む作業が何度も繰り返されるので、たいてい遅くなります。"
+     },
+     {
+      "sp": 0,
+      "en": "Is there something in between?",
+      "jp": "その中間のようなものはありますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Yes, the virtual machine. The compiler turns your code into bytecode, a compact instruction set for an imaginary computer. A program called a virtual machine then runs that bytecode on any real computer. This is how the Java lecture and the Python lecture describe their runtimes.",
+      "jp": "はい、仮想マシンです。コンパイラーが、コードをバイトコードに変えます。バイトコードは、架空のコンピューター向けの、コンパクトな命令の集まりです。そのあと、仮想マシンというプログラムが、どの本物のコンピューターでも、そのバイトコードを動かします。Java講義とPython講義が、それぞれの実行環境をこう説明しています。"
+     },
+     {
+      "sp": 0,
+      "en": "Why not always compile straight to machine code?",
+      "jp": "なぜ、いつも機械語へ直接コンパイルしないのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Because machine code is tied to one kind of processor and one operating system. Bytecode runs wherever the virtual machine exists. You trade a little speed for portability. See the chip lecture for why processors differ so much.",
+      "jp": "機械語は、特定の種類のプロセッサーと、特定のオペレーティングシステムに結びついているからです。バイトコードは、仮想マシンがある場所ならどこでも動きます。少しの速度と引き換えに、移植しやすさを得ます。プロセッサーがなぜこれほど違うかは、チップ講義を見てください。"
+     },
+     {
+      "sp": 0,
+      "en": "Can you give me an everyday example?",
+      "jp": "日常の例を挙げてもらえますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Think of a book in a foreign language. A compiler is like translating the whole book first, then reading the translation. An interpreter is like having a person translate each sentence aloud as you read. A virtual machine is like translating into a simple common language that many local guides can read.",
+      "jp": "外国語の本を考えてください。コンパイラーは、まず本全体を翻訳して、その翻訳を読むようなものです。インタープリターは、読むそばから、人が一文ずつ声に出して訳してくれるようなものです。仮想マシンは、多くの現地ガイドが読める、簡単な共通の言葉に訳すようなものです。"
+     },
+     {
+      "sp": 0,
+      "en": "Are these three always separate?",
+      "jp": "この三つは、いつも別々なのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "No, real systems mix them. Many languages compile to bytecode, interpret it at first, and then compile the busy parts to machine code while running. So the line between the three is blurry. The question is when and how much translation happens.",
+      "jp": "いいえ、実際のシステムは、混ぜて使います。多くの言語は、バイトコードにコンパイルし、最初はそれを解釈し、動いている間に、忙しい部分だけを機械語にコンパイルします。だから、三つの境目は、はっきりしません。問題は、翻訳がいつ、どれだけ行われるかです。"
+     },
+     {
+      "sp": 0,
+      "en": "Can you sum it up?",
+      "jp": "まとめてもらえますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Your code is text, and machines run machine code. A compiler translates ahead of time, an interpreter translates while running, and a virtual machine runs portable bytecode. Most modern languages use a mixture, so ask when translation happens, not just which label applies.",
+      "jp": "コードは文章で、機械が動かすのは機械語です。コンパイラーは事前に翻訳し、インタープリターは実行中に翻訳し、仮想マシンは移植しやすいバイトコードを動かします。現代の言語の多くは混合なので、どのラベルかだけでなく、翻訳がいつ行われるかを問いましょう。"
+     }
+    ]
+   },
+   {
+    "t": "第2講：フロントエンド：コードを読み解く",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, how does a compiler start reading my code?",
+      "jp": "ケン、コンパイラーは、どうやってコードを読み始めるのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "The first part is called the front end. Its job is to turn raw text into a structure the compiler can reason about, and to check that the program makes sense. It works in a few clear stages.",
+      "jp": "最初の部分は、フロントエンドと呼ばれます。仕事は、生の文章を、コンパイラーが扱える構造に変え、プログラムが筋の通ったものかを確認することです。いくつかの、はっきりした段階で進みます。"
+     },
+     {
+      "sp": 0,
+      "en": "What is the very first stage?",
+      "jp": "最初の段階は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Lexing, also called tokenizing. The lexer reads characters and groups them into tokens, which are the smallest meaningful pieces, like a number, a name, a keyword, or a plus sign. It also throws away spaces and comments.",
+      "jp": "字句解析で、トークン化とも呼ばれます。字句解析器は、文字を読み、トークンにまとめます。トークンは、数、名前、キーワード、プラス記号のような、意味を持つ最小の部品です。空白やコメントも、ここで捨てます。"
+     },
+     {
+      "sp": 0,
+      "en": "And then?",
+      "jp": "そのあとは？"
+     },
+     {
+      "sp": 1,
+      "en": "Parsing. The parser takes the stream of tokens and checks them against the grammar of the language, which is the set of rules for valid sentences. A missing bracket or a misplaced keyword is caught here as a syntax error.",
+      "jp": "構文解析です。構文解析器は、トークンの列を、言語の文法、つまり正しい文のための規則と照らし合わせます。閉じ忘れた括弧や、置き場所の違うキーワードは、ここで構文エラーとして見つかります。"
+     },
+     {
+      "sp": 0,
+      "en": "What does the parser produce?",
+      "jp": "構文解析器は、何を作るのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A syntax tree, which is a tree-shaped picture of the program. For example, one plus two times three becomes a tree where the multiplication sits lower than the addition, so it is done first. The tree makes the meaning of the code explicit.",
+      "jp": "構文木を作ります。これは、プログラムを木の形で表したものです。たとえば、一足す二かける三は、掛け算が足し算より下にある木になり、先に計算されます。木によって、コードの意味がはっきりします。"
+     },
+     {
+      "sp": 0,
+      "en": "Why use a tree instead of the text?",
+      "jp": "なぜ、文章ではなく木を使うのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Text is flat, but programs are nested: a function contains blocks, blocks contain statements, statements contain expressions. A tree matches that nesting, so later stages can walk through it and process each part in a clean, predictable way.",
+      "jp": "文章は平らですが、プログラムは入れ子です。関数はブロックを含み、ブロックは文を含み、文は式を含みます。木はその入れ子に合うので、あとの段階は、木をたどって、各部分をきれいに、予想どおりに処理できます。"
+     },
+     {
+      "sp": 0,
+      "en": "Is a program correct once it parses?",
+      "jp": "構文が通れば、プログラムは正しいのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "No. Parsing only proves the sentence has a valid shape. Next comes semantic analysis, which checks meaning: is this name declared, do the types match, is this function called with the right number of arguments? For example, adding a number to a list may parse fine but still be an error.",
+      "jp": "いいえ。構文解析が証明するのは、文の形が正しいことだけです。次に意味解析が来て、意味を確認します。この名前は宣言されているか、型は合っているか、関数は正しい数の引数で呼ばれているか、などです。たとえば、数にリストを足す式は、構文は通っても、エラーになりえます。"
+     },
+     {
+      "sp": 0,
+      "en": "How do type checks help me?",
+      "jp": "型の検査は、どう役に立ちますか？"
+     },
+     {
+      "sp": 1,
+      "en": "They catch whole groups of mistakes before the program ever runs. Languages with strong static types, like the ones in the Rust and Go lecture, find many bugs at compile time. Dynamic languages such as those in the JavaScript lecture check more while running.",
+      "jp": "プログラムが動く前に、ミスの大きな集まりを見つけます。Rust and Go講義の言語のように、静的型が強い言語は、多くのバグをコンパイル時に見つけます。JavaScript講義のような動的言語は、より多くを実行中に検査します。"
+     },
+     {
+      "sp": 0,
+      "en": "Can you sum up the front end?",
+      "jp": "フロントエンドをまとめてもらえますか？"
+     },
+     {
+      "sp": 1,
+      "en": "The front end reads text in stages. Lexing makes tokens, parsing builds a syntax tree, and semantic analysis checks names and types. Good error messages come from here too. See the programming language lecture for how grammar and design choices shape what you can write.",
+      "jp": "フロントエンドは、文章を段階的に読みます。字句解析がトークンを作り、構文解析が構文木を作り、意味解析が名前と型を確認します。分かりやすいエラーメッセージも、ここから生まれます。文法や設計の選択が、書けるものをどう形作るかは、プログラミング言語講義を見てください。"
+     }
+    ]
+   },
+   {
+    "t": "第3講：ミドルエンドとバックエンド：最適化から実行ファイルへ",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, once the code is understood, what comes next?",
+      "jp": "ケン、コードが理解できたあとは、何が来ますか？"
+     },
+     {
+      "sp": 1,
+      "en": "The middle end and the back end. The middle end improves the program in a form that does not depend on any particular processor. The back end then turns it into the real instructions for one specific machine.",
+      "jp": "ミドルエンドとバックエンドです。ミドルエンドは、特定のプロセッサーに依存しない形で、プログラムを改善します。そのあと、バックエンドが、特定の一台の機械向けの本物の命令に変えます。"
+     },
+     {
+      "sp": 0,
+      "en": "What is this processor-independent form?",
+      "jp": "そのプロセッサーに依存しない形とは、何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "It is called an intermediate representation, or IR. Think of it as a simple, tidy language between your source and the machine. Many languages can share one IR and one set of improvements, and then support many processors at the end. That saves a huge amount of work.",
+      "jp": "中間表現、略してIRと呼ばれます。ソースと機械の間にある、簡単で整った言語だと考えてください。多くの言語が、一つのIRと一組の改善を共有し、最後に多くのプロセッサーに対応できます。これで、膨大な作業が省けます。"
+     },
+     {
+      "sp": 0,
+      "en": "What does optimization mean in plain words?",
+      "jp": "最適化とは、やさしく言うと何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Making the program faster or smaller without changing what it does. The key rule is that the visible behavior must stay the same. The compiler may only change how the work is done, never the result.",
+      "jp": "動作を変えずに、プログラムを速く、または小さくすることです。大事な決まりは、外から見える動作が同じままであることです。コンパイラーが変えてよいのは、仕事のやり方だけで、結果は変えてはいけません。"
+     },
+     {
+      "sp": 0,
+      "en": "Can you give me examples?",
+      "jp": "例を挙げてもらえますか？"
+     },
+     {
+      "sp": 1,
+      "en": "If you write sixty times sixty, the compiler can calculate thirty-six hundred once while compiling. That is constant folding. It can also remove code that can never run, and it can replace a small function call with the function body itself, which is called inlining.",
+      "jp": "六十かける六十と書けば、コンパイラーは、コンパイル中に三千六百を一度だけ計算できます。これが定数畳み込みです。決して実行されないコードも取り除けますし、小さな関数呼び出しを、関数の中身そのものに置き換えられます。これはインライン展開と呼ばれます。"
+     },
+     {
+      "sp": 0,
+      "en": "What does the back end do exactly?",
+      "jp": "バックエンドは、具体的に何をするのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Code generation. It chooses real processor instructions for each IR step, decides which values live in the very fast registers inside the processor, and arranges the instructions so the processor stays busy. See the chip lecture, which explains registers and pipelines.",
+      "jp": "コード生成です。各IRの手順に対して、本物のプロセッサー命令を選び、プロセッサー内部の非常に速いレジスタに、どの値を置くかを決め、プロセッサーが遊ばないように命令を並べます。レジスタとパイプラインは、チップ講義で説明しています。"
+     },
+     {
+      "sp": 0,
+      "en": "Is the output ready to run?",
+      "jp": "出力は、そのまま動かせますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Not yet. The output is usually an object file, which is a piece of machine code with some names left unresolved. A big program has many such pieces, and they need to be connected before they can run.",
+      "jp": "まだです。出力は、たいてい、オブジェクトファイルです。これは、いくつかの名前が未解決のままの、機械語の断片です。大きなプログラムには、そのような断片がたくさんあり、動かす前につなぐ必要があります。"
+     },
+     {
+      "sp": 0,
+      "en": "Who connects them?",
+      "jp": "誰がつなぐのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "The linker. It joins object files and libraries, and it fills in the real addresses for each function and variable. Static linking copies library code into your program. Dynamic linking leaves it in a shared library that the operating system loads at start-up, as the OS lecture describes.",
+      "jp": "リンカーです。オブジェクトファイルとライブラリを結合し、各関数や変数の本物のアドレスを埋めます。静的リンクは、ライブラリのコードを、プログラムの中にコピーします。動的リンクは、OS講義で説明したとおり、共有ライブラリとして残し、起動時にオペレーティングシステムが読み込みます。"
+     },
+     {
+      "sp": 0,
+      "en": "Can you sum up this stage?",
+      "jp": "この段階を、まとめてもらえますか？"
+     },
+     {
+      "sp": 1,
+      "en": "The compiler converts your program into an intermediate form, improves it without changing behavior, generates machine instructions, and the linker joins everything into one executable. Optimizations are about doing the same work more cleverly, never different work.",
+      "jp": "コンパイラーは、プログラムを中間形式に変え、動作を変えずに改善し、機械の命令を生成し、リンカーがすべてを一つの実行ファイルにつなぎます。最適化とは、同じ仕事をより賢く行うことであり、別の仕事をすることではありません。"
+     }
+    ]
+   },
+   {
+    "t": "第4講：ランタイム：スタック、ヒープ、ガベージコレクション",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, what is a runtime?",
+      "jp": "ケン、ランタイムとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "The runtime is the support code that runs alongside your program. It starts the program, manages memory, handles errors, and often schedules threads. Even a compiled program carries a small runtime, and some languages carry a big one.",
+      "jp": "ランタイムは、プログラムと一緒に動く、支えのコードです。プログラムを起動し、メモリを管理し、エラーを処理し、多くの場合、スレッドの順番も決めます。コンパイル済みのプログラムにも小さなランタイムがあり、大きなランタイムを持つ言語もあります。"
+     },
+     {
+      "sp": 0,
+      "en": "How is memory organized while a program runs?",
+      "jp": "プログラムの実行中、メモリはどう整理されていますか？"
+     },
+     {
+      "sp": 1,
+      "en": "There are several regions. The code region holds instructions, the static region holds fixed data, and then there are two important areas for changing data: the stack and the heap.",
+      "jp": "いくつかの領域があります。コード領域は命令を持ち、静的領域は固定のデータを持ち、そのほかに、変化するデータのための、重要な二つの領域があります。スタックとヒープです。"
+     },
+     {
+      "sp": 0,
+      "en": "What is the stack?",
+      "jp": "スタックとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "The stack stores the local variables and return points of the functions currently running. Calling a function adds a frame on top, and returning removes it. It is extremely fast and cleans itself automatically, but it is small and its data cannot outlive the function.",
+      "jp": "スタックは、実行中の関数の、ローカル変数や戻り先を保存します。関数を呼ぶと、上にフレームが一つ加わり、戻ると取り除かれます。非常に速く、自動で片付きますが、小さく、データは関数より長く生きられません。"
+     },
+     {
+      "sp": 0,
+      "en": "Then what is the heap?",
+      "jp": "では、ヒープとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "The heap is a large pool of memory for data whose size or lifetime is not known in advance, like a list that grows. The program asks for a block, uses it, and later gives it back. It is flexible, but someone must decide when a block is no longer needed.",
+      "jp": "ヒープは、大きさや寿命が事前に分からないデータのための、大きなメモリの置き場です。たとえば、増えていくリストです。プログラムは、ブロックを求め、使い、あとで返します。柔軟ですが、いつブロックが不要になるかを、誰かが決めなければなりません。"
+     },
+     {
+      "sp": 0,
+      "en": "Who decides that?",
+      "jp": "それは、誰が決めるのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "In languages like C, the programmer does it by hand, and mistakes cause leaks or crashes. In other languages, a garbage collector finds unused blocks and frees them for you. Rust uses ownership rules checked at compile time instead, as the Rust and Go lecture explains.",
+      "jp": "Cのような言語では、プログラマーが手作業で行い、間違えると、リークやクラッシュになります。ほかの言語では、ガベージコレクターが、使われていないブロックを見つけて解放してくれます。Rustは、代わりにコンパイル時に検査される所有権の規則を使います。Rust and Go講義で説明しています。"
+     },
+     {
+      "sp": 0,
+      "en": "How does a garbage collector find unused blocks?",
+      "jp": "ガベージコレクターは、どうやって不要なブロックを見つけますか？"
+     },
+     {
+      "sp": 1,
+      "en": "There are two main ideas. Reference counting keeps a counter on each object, and frees it when the counter reaches zero. It is simple, but two objects pointing at each other can keep their counters above zero forever. Tracing starts from known roots, such as the stack, follows every pointer, and treats anything it cannot reach as garbage.",
+      "jp": "主な考え方は二つです。参照カウントは、各オブジェクトにカウンターを付け、ゼロになったら解放します。単純ですが、互いを指す二つのオブジェクトは、カウンターがゼロにならないままになります。トレースは、スタックなどの既知の起点から始め、すべてのポインターをたどり、たどり着けないものをゴミとみなします。"
+     },
+     {
+      "sp": 0,
+      "en": "Doesn't tracing slow the program down?",
+      "jp": "トレースは、プログラムを遅くしませんか？"
+     },
+     {
+      "sp": 1,
+      "en": "It can, with pauses. A generational collector reduces this. Most objects die young, so it checks the young area often and cheaply, and checks the old area rarely. Modern collectors also work at the same time as the program to keep pauses short.",
+      "jp": "遅くなることがあり、停止が起きます。世代別のコレクターは、これを減らします。ほとんどのオブジェクトは若いうちに死ぬので、若い領域は頻繁に安く調べ、古い領域はまれにしか調べません。現代のコレクターは、停止を短くするため、プログラムと同時に動くものもあります。"
+     },
+     {
+      "sp": 0,
+      "en": "Can you sum up memory and the runtime?",
+      "jp": "メモリとランタイムを、まとめてもらえますか？"
+     },
+     {
+      "sp": 1,
+      "en": "The stack is fast and automatic for short-lived data. The heap is flexible for long-lived data and needs cleanup. Cleanup is manual, by ownership rules, by counting, or by tracing, and each choice trades speed, pause times, and safety. Also, the algorithms lecture shows how data layout affects speed.",
+      "jp": "スタックは、短命のデータ向けに、速く自動です。ヒープは、長命のデータ向けに柔軟ですが、片付けが必要です。片付けは、手作業、所有権の規則、カウント、トレースのどれかで、それぞれ、速度、停止時間、安全性の間で、釣り合いを取っています。また、データの並べ方が速度にどう影響するかは、アルゴリズム講義が示しています。"
+     }
+    ]
+   },
+   {
+    "t": "第5講：JITコンパイル、バイトコード、WebAssembly、デバッガー",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, what is just-in-time compilation?",
+      "jp": "ケン、JITコンパイルとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Just-in-time, or JIT, means compiling to machine code while the program is already running. The runtime watches which code runs often, called hot code, and compiles only those parts into fast machine code.",
+      "jp": "ジャストインタイム、略してJITは、プログラムがすでに動いている間に、機械語へコンパイルすることです。ランタイムは、どのコードが頻繁に動くか、つまりホットなコードを観察し、その部分だけを、速い機械語にコンパイルします。"
+     },
+     {
+      "sp": 0,
+      "en": "Why not compile everything ahead of time?",
+      "jp": "なぜ、すべてを事前にコンパイルしないのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Because a JIT can use information that only exists at run time, such as which types really appear. It can make optimistic guesses, like assuming this value is always a number, and produce very fast code. If a guess turns out wrong, it falls back to the slower path.",
+      "jp": "JITは、実際にどの型が現れるかなど、実行時にしかない情報を使えるからです。この値はいつも数だろう、というような楽観的な予想をして、とても速いコードを作れます。予想が外れたら、遅い経路に戻ります。"
+     },
+     {
+      "sp": 0,
+      "en": "What is the downside?",
+      "jp": "欠点は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Warm-up. At start-up the program runs in the slow mode while the runtime learns what is hot. So a JIT often has slower start-up but excellent steady-state speed, which means the speed after warming up. Ahead-of-time compilation is the opposite: fast start, but fewer run-time tricks.",
+      "jp": "ウォームアップです。起動時は、ランタイムが何がホットかを学ぶあいだ、プログラムは遅いモードで動きます。だから、JITは、起動は遅めでも、安定した状態での速度、つまり温まったあとの速度が、とても優れていることが多いです。事前コンパイルは逆で、起動は速いですが、実行時の工夫は少なくなります。"
+     },
+     {
+      "sp": 0,
+      "en": "Where does WebAssembly fit in?",
+      "jp": "WebAssemblyは、どこに当てはまりますか？"
+     },
+     {
+      "sp": 1,
+      "en": "WebAssembly is a compact, portable bytecode designed as a compile target. You can compile languages like Rust or C into it, and run it inside the browser at near-native speed in a safe sandbox. See the browser lecture for how the sandbox works.",
+      "jp": "WebAssemblyは、コンパイルの出力先として設計された、コンパクトで移植しやすいバイトコードです。RustやCなどの言語を、これにコンパイルし、ブラウザーの中で、安全なサンドボックスの中、ネイティブに近い速度で動かせます。サンドボックスの仕組みは、ブラウザー講義を見てください。"
+     },
+     {
+      "sp": 0,
+      "en": "Is it only for browsers?",
+      "jp": "ブラウザー専用ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "No. Its strict sandbox, small size, and portability also suit servers, plugins, and edge computing. The host decides exactly what the module may touch, which is a good fit for running code you do not fully trust.",
+      "jp": "いいえ。厳格なサンドボックス、小さな大きさ、移植しやすさは、サーバー、プラグイン、エッジコンピューティングにも合います。モジュールが何に触れてよいかを、ホストが正確に決めるので、完全には信用できないコードを動かすのに向いています。"
+     },
+     {
+      "sp": 0,
+      "en": "How do debuggers work with compiled code?",
+      "jp": "デバッガーは、コンパイルされたコードと、どう連携しますか？"
+     },
+     {
+      "sp": 1,
+      "en": "The compiler can write extra information, called debug symbols, that maps machine addresses back to your source files, line numbers, and variable names. The debugger reads these symbols, so you can pause at a line and see your own variables instead of raw numbers.",
+      "jp": "コンパイラーは、デバッグシンボルと呼ばれる追加情報を書き出せます。これは、機械のアドレスを、ソースファイル、行番号、変数名に結び付けます。デバッガーはこのシンボルを読むので、生の数字ではなく、行で止めて、自分の変数を見られます。"
+     },
+     {
+      "sp": 0,
+      "en": "Why is optimized code harder to debug?",
+      "jp": "最適化されたコードは、なぜデバッグしにくいのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Because optimizations reorder, merge, or remove code, so lines may be skipped and variables may not exist anywhere. That is why developers debug with an unoptimized build, then check the optimized one with tests and measurements, as the testing lecture suggests.",
+      "jp": "最適化が、コードの順番を変え、まとめ、取り除くので、行が飛ばされたり、変数がどこにも存在しなかったりするからです。そのため、開発者は、最適化なしのビルドでデバッグし、そのあと、テスト講義が勧めるように、最適化したものを、テストと計測で確認します。"
+     },
+     {
+      "sp": 0,
+      "en": "Can you sum up this lecture?",
+      "jp": "この講義を、まとめてもらえますか？"
+     },
+     {
+      "sp": 1,
+      "en": "A JIT compiles hot code while running, giving great steady speed but a warm-up cost. WebAssembly is a safe, portable target for many languages. Debug symbols connect machine code back to your source, and optimization makes that connection looser.",
+      "jp": "JITは、実行中にホットなコードをコンパイルし、安定した速さを出しますが、ウォームアップの費用がかかります。WebAssemblyは、多くの言語のための、安全で移植しやすい出力先です。デバッグシンボルは、機械語をソースへ結び付け、最適化は、その結び付きをゆるめます。"
+     }
+    ]
+   },
+   {
+    "t": "第6講：ツールチェーンの信頼とセキュリティ",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, why does security matter for compilers?",
+      "jp": "ケン、なぜコンパイラーにセキュリティが関係するのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Because everything you ship passes through your toolchain, which means the compiler, the libraries, and the build system. If any piece is compromised, every program built with it can be affected, and you may never see it in your own source code.",
+      "jp": "出荷するものはすべて、ツールチェーン、つまりコンパイラー、ライブラリ、ビルドシステムを通るからです。どれか一つが侵害されると、それで作られたすべてのプログラムに影響が出る可能性があり、自分のソースコードを見ても、気づけないかもしれません。"
+     },
+     {
+      "sp": 0,
+      "en": "How could a compiler itself be attacked?",
+      "jp": "コンパイラー自体は、どう攻撃されうるのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A famous idea is the trusting-trust problem. A compromised compiler could insert hidden behavior into programs it builds, and even into new copies of itself, so reading the source of the clean compiler would not reveal it. This is why defenders care about how tools are built.",
+      "jp": "有名な考え方に、「信頼を信頼する」問題があります。侵害されたコンパイラーが、作るプログラムに、さらには自分自身の新しい複製にも、隠れた動作を入れてしまうかもしれません。すると、きれいなコンパイラーのソースを読んでも、見つかりません。だから、防御側は、道具がどう作られたかを気にします。"
+     },
+     {
+      "sp": 0,
+      "en": "What defends against that?",
+      "jp": "それには、何が防御になりますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Reproducible builds. If the same source and the same build steps always give a bit-for-bit identical result, then independent people can rebuild and compare. A difference reveals tampering. It also needs fixed inputs and no hidden timestamps.",
+      "jp": "再現可能なビルドです。同じソースと同じ手順が、いつもビット単位で同一の結果を出すなら、独立した人たちが、再ビルドして比べられます。違いがあれば、改ざんが分かります。入力を固定し、隠れた時刻の記録がないことも必要です。"
+     },
+     {
+      "sp": 0,
+      "en": "What about packages we download?",
+      "jp": "ダウンロードするパッケージは、どうですか？"
+     },
+     {
+      "sp": 1,
+      "en": "That is the supply chain. Attackers may publish a package with a name very close to a popular one, take over a maintainer account, or slip changes into a dependency. Defenders pin exact versions, review changes, use lock files, and keep their list of dependencies short. See the DevOps lecture and the security operations lecture for related habits.",
+      "jp": "それが、サプライチェーンです。攻撃者は、人気のあるものにそっくりな名前のパッケージを公開したり、管理者のアカウントを乗っ取ったり、依存先に変更を紛れ込ませたりします。防御側は、正確なバージョンを固定し、変更を確認し、ロックファイルを使い、依存の数を少なく保ちます。関連する習慣は、DevOps講義とセキュリティ運用講義でも扱っています。"
+     },
+     {
+      "sp": 0,
+      "en": "Can you give me a concrete example?",
+      "jp": "具体的な例を挙げてもらえますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Imagine a tiny helper library used by thousands of projects. If its owner's account is stolen and a bad update is published, every project that updates blindly would run the bad code. A team that pins versions and reviews updates would notice first.",
+      "jp": "何千ものプロジェクトが使う、小さな補助ライブラリを想像してください。持ち主のアカウントが盗まれ、悪い更新が公開されたら、何も考えずに更新するプロジェクトは、すべて悪いコードを動かします。バージョンを固定し、更新を確認するチームなら、先に気づけます。"
+     },
+     {
+      "sp": 0,
+      "en": "How do language rules relate to security bugs?",
+      "jp": "言語の規則は、セキュリティのバグと、どう関係しますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Some languages allow undefined behavior, where the rules say anything may happen, such as reading past the end of an array. Memory-safety bugs like this cause many serious vulnerabilities. Memory-safe languages and ownership checks prevent whole classes of them. See the Rust and Go lecture.",
+      "jp": "一部の言語には、未定義動作があります。これは、配列の終わりを超えて読むなど、何が起きてもよいと規則が言う場面です。このようなメモリ安全性のバグが、多くの深刻な脆弱性の原因になります。メモリ安全な言語や所有権の検査は、その種類のバグを丸ごと防ぎます。Rust and Go講義を見てください。"
+     },
+     {
+      "sp": 0,
+      "en": "What defensive tools can find such bugs?",
+      "jp": "そのようなバグを見つける、防御のための道具は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Sanitizers are special build modes that add checks and stop the program with a clear report when memory is misused. Fuzzing feeds huge amounts of random or mutated input into your program to see what breaks. Used together in testing, they find bugs before attackers do.",
+      "jp": "サニタイザーは、チェックを加える特別なビルドモードで、メモリが誤用されると、はっきりした報告とともにプログラムを止めます。ファジングは、大量のランダムな、または変形させた入力をプログラムに与え、何が壊れるかを見ます。テストで一緒に使えば、攻撃者より先に、バグを見つけられます。"
+     },
+     {
+      "sp": 0,
+      "en": "Can you sum up the trust story?",
+      "jp": "信頼の話を、まとめてもらえますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Trust the toolchain only as far as you can verify it. Use reproducible builds, pinned and reviewed dependencies, and memory-safe languages where possible. Run sanitizers and fuzzing in testing. Finally, sign your releases and publish provenance, meaning a record of who built what from which source, so users can check it.",
+      "jp": "ツールチェーンは、検証できる範囲でだけ信頼しましょう。再現可能なビルド、固定して確認した依存、可能なら、メモリ安全な言語を使います。テストでは、サニタイザーとファジングを動かします。最後に、リリースに署名し、来歴、つまり誰がどのソースから何を作ったかの記録を公開して、利用者が確かめられるようにします。"
+     }
+    ]
+   }
+  ]
+ }
+]

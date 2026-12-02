@@ -1,0 +1,138 @@
+[
+ {
+  "id": "lecture-lang",
+  "ic": "🔤",
+  "n": "プログラミング言語の設計と型講義：言語はどう作られ、何を守るか（やさしい→難しい）",
+  "hint": "Lecture style on programming languages: Ken teaches Mia syntax and meaning, variables and scope, types, generics and Option, error handling, language design trade-offs and tooling, linking to the Python, JavaScript, Rust and Go, chip, OS, testing and LLM lectures",
+  "level": 4,
+  "keywords": ["script", "lecture", "coding"],
+  "d": [
+   {
+    "t": "第1講：プログラミング言語とは何か",
+    "l": [
+     {"sp": 0, "en": "Ken, what is a programming language, really?", "jp": "ケン、プログラミング言語とは、そもそも何ですか？"},
+     {"sp": 1, "en": "It is a way to write instructions so precisely that a computer can follow them. Human language allows vague meaning, but a programming language does not. Every sentence must have exactly one meaning.", "jp": "コンピューターが従えるほど、正確に指示を書くための方法です。人間の言葉はあいまいな意味を許しますが、プログラミング言語は許しません。どの文も、意味がちょうど一つでなければなりません。"},
+     {"sp": 0, "en": "How is that different from the machine's own language?", "jp": "それは、機械そのものの言葉とは、どう違うのですか？"},
+     {"sp": 1, "en": "The chip only understands very simple numeric instructions. See the chip lecture for that. A programming language lets us write in a human-friendly way, and a tool called a compiler or an interpreter translates it down for the machine.", "jp": "チップは、とても単純な数の命令しか理解しません。それはチップの講義を見てください。プログラミング言語を使うと、人間に分かりやすく書けて、コンパイラやインタープリタという道具が、機械向けに翻訳してくれます。"},
+     {"sp": 0, "en": "What is syntax?", "jp": "構文とは何ですか？"},
+     {"sp": 1, "en": "Syntax is the form of the code: spelling, punctuation, and word order. It works like grammar. If you break it, the tool refuses to run your program and shows a syntax error.", "jp": "構文とは、コードの形です。つづり、句読点、語の順番のことで、文法のようなものです。これを破ると、道具はプログラムの実行を拒否し、構文エラーを表示します。"},
+     {"sp": 0, "en": "And what are semantics?", "jp": "では、意味、つまりセマンティクスとは何ですか？"},
+     {"sp": 1, "en": "Semantics is the meaning: what the program actually does when it runs. A line can have perfect syntax and still do the wrong thing. Computers catch syntax errors easily, but wrong meaning is the hard part of programming.", "jp": "セマンティクスは意味、つまり、実行したときにプログラムが実際に何をするかです。構文が完璧でも、間違ったことをする行はあります。構文の誤りはコンピューターが簡単に見つけますが、意味の誤りこそが、プログラミングの難しいところです。"},
+     {"sp": 0, "en": "What is a paradigm?", "jp": "パラダイムとは何ですか？"},
+     {"sp": 1, "en": "A paradigm is a style of thinking about programs. Three common ones are procedural, object-oriented, and functional. Most modern languages support a mix of them.", "jp": "パラダイムとは、プログラムをどう考えるかという流儀です。よくあるのは、手続き型、オブジェクト指向、関数型の三つです。現代の多くの言語は、それらを混ぜて使えます。"},
+     {"sp": 0, "en": "Can you explain them with an everyday example?", "jp": "身近な例で、説明してもらえますか？"},
+     {"sp": 1, "en": "Think of making tea. Procedural is a recipe: do step one, then step two, in order. Object-oriented is a kettle object that knows how to heat itself, and you just tell it to boil. Functional is a function that takes water and leaves and returns tea, without changing anything else.", "jp": "お茶を入れることを考えてください。手続き型はレシピで、一つ目の手順、二つ目の手順と、順番に行います。オブジェクト指向は、自分で温め方を知っているやかんの物体で、沸かすよう頼むだけです。関数型は、水と茶葉を受け取ってお茶を返す関数で、他には何も変えません。"},
+     {"sp": 0, "en": "Which language should I pick, then?", "jp": "では、どの言語を選べばいいですか？"},
+     {"sp": 1, "en": "It depends on the job. Python is gentle for beginners, so see the Python lecture. JavaScript runs in every browser, so see the JavaScript lecture. Languages are tools, and the ideas you learn carry over from one to another.", "jp": "仕事によります。Pythonは初心者にやさしいので、Pythonの講義を見てください。JavaScriptはすべてのブラウザーで動くので、JavaScriptの講義を見てください。言語は道具で、学んだ考え方は、ほかの言語にも持ち越せます。"},
+     {"sp": 0, "en": "Can you sum up this first lecture?", "jp": "この第一講を、まとめてもらえますか？"},
+     {"sp": 1, "en": "A programming language is a precise way to give instructions. Syntax is the form, semantics is the meaning, and paradigms are styles of thinking. The concepts matter more than any one language.", "jp": "プログラミング言語は、指示を正確に伝える方法です。構文は形、意味は中身、パラダイムは考え方の流儀です。どれか一つの言語よりも、概念のほうが大切です。"}
+    ]
+   },
+   {
+    "t": "第2講：値・変数・スコープとメモリ",
+    "l": [
+     {"sp": 0, "en": "What is a value in a program?", "jp": "プログラムでいう値とは何ですか？"},
+     {"sp": 1, "en": "A value is a piece of data, like the number forty-two, the text hello, or true. Everything a program does is moving values around and changing them into new values.", "jp": "値とは、四十二という数や、helloという文字列や、真といった、データの一片です。プログラムがすることは、すべて、値を動かし、新しい値に変えることです。"},
+     {"sp": 0, "en": "Then what is a variable?", "jp": "では、変数とは何ですか？"},
+     {"sp": 1, "en": "A variable is a name attached to a value, so you can refer to it later. Think of a label on a box. Usually you can change what is inside the box, unless the language says it is fixed.", "jp": "変数とは、値に付けた名前で、後からその値を指せるようにするものです。箱に貼ったラベルのようなものです。多くの場合、箱の中身は変えられますが、言語が固定と決めている場合は別です。"},
+     {"sp": 0, "en": "Where do values actually live?", "jp": "値は、実際にはどこにあるのですか？"},
+     {"sp": 1, "en": "In memory, which is the computer's short-term workspace, like a very long row of numbered slots. See the OS lecture for how the system hands memory out to programs. A variable name is a friendly handle for some place in that row.", "jp": "メモリの中です。メモリは、コンピューターの短期の作業場で、番号の付いた、とても長い枠の列のようなものです。システムがプログラムにメモリを割り当てる仕組みは、OSの講義を見てください。変数名は、その列のどこかを指す、分かりやすい取っ手です。"},
+     {"sp": 0, "en": "What is scope?", "jp": "スコープとは何ですか？"},
+     {"sp": 1, "en": "Scope is the part of the program where a name can be seen. A name made inside a function is usually visible only inside that function. This keeps small pieces of code from accidentally messing with each other.", "jp": "スコープとは、プログラムの中で、ある名前が見える範囲のことです。関数の中で作った名前は、通常、その関数の中だけで見えます。これで、小さなコードの部品どうしが、うっかり干渉し合うのを防げます。"},
+     {"sp": 0, "en": "Can you give an everyday example?", "jp": "身近な例を、挙げてもらえますか？"},
+     {"sp": 1, "en": "Think of an office. A note on your own desk is private to you, while a notice on the wall is global, so everyone sees it. Two people can both have a desk note called budget without any clash. But if everyone edits the wall notice, confusion follows.", "jp": "オフィスを思い浮かべてください。自分の机の上のメモはあなた専用で、壁の掲示は全体向けなので、全員に見えます。二人が、予算という名前の机のメモをそれぞれ持っていても、衝突しません。でも、全員が壁の掲示を書き換えたら、混乱が起きます。"},
+     {"sp": 0, "en": "What is the difference between the stack and the heap?", "jp": "スタックとヒープの違いは何ですか？"},
+     {"sp": 1, "en": "The stack is tidy, fast memory for function calls, and it is freed automatically when the function ends. The heap is flexible memory for data that lives longer or whose size is not known in advance. Somebody has to clean up the heap.", "jp": "スタックは、関数の呼び出し用の、整然とした速いメモリで、関数が終わると自動的に解放されます。ヒープは、長く生きるデータや、大きさが事前に分からないデータ用の、柔軟なメモリです。ヒープは、誰かが後片付けをしなければなりません。"},
+     {"sp": 0, "en": "Who cleans up the heap?", "jp": "ヒープは、誰が片付けるのですか？"},
+     {"sp": 1, "en": "It depends on the language. Java, Python, and JavaScript use a garbage collector, a helper that finds data nobody uses anymore. Older languages make you free it by hand. Rust uses ownership rules checked before the program runs; see the Rust and Go lecture.", "jp": "言語によります。Java、Python、JavaScriptは、誰も使わなくなったデータを見つける、ガベージコレクターという助っ人を使います。古い言語では、自分で解放する必要があります。Rustは、実行前に検査される所有権の規則を使います。Rust and Goの講義を見てください。"},
+     {"sp": 0, "en": "So what should I remember from this lecture?", "jp": "では、この講義で、何を覚えておけばいいですか？"},
+     {"sp": 1, "en": "Values are data, variables are names for them, and scope decides who can see a name. Memory is where values live, and every language has a plan for cleaning it up. Understanding names and memory explains many strange bugs.", "jp": "値はデータ、変数はその名前で、スコープは誰がその名前を見られるかを決めます。メモリは値のある場所で、どの言語にも、その後片付けの方針があります。名前とメモリを理解すると、多くの不思議なバグの理由が分かります。"}
+    ]
+   },
+   {
+    "t": "第3講：型の基本：静的と動的、強いと弱い",
+    "l": [
+     {"sp": 0, "en": "What is a type?", "jp": "型とは何ですか？"},
+     {"sp": 1, "en": "A type says what kind of value something is, like a number, text, a list, or true or false. It also says what you are allowed to do with it. You can add two numbers, but multiplying a name by a date makes no sense.", "jp": "型とは、あるものがどんな種類の値かを示すもので、数、文字列、リスト、真偽などがあります。また、それに何をしてよいかも示します。二つの数は足せますが、名前に日付を掛けても、意味がありません。"},
+     {"sp": 0, "en": "What are static and dynamic typing?", "jp": "静的型付けと動的型付けとは何ですか？"},
+     {"sp": 1, "en": "In static typing, types are checked before the program runs, at compile time. In dynamic typing, they are checked while the program is running. Java is static, while Python and JavaScript are dynamic.", "jp": "静的型付けでは、型はプログラムが動く前、つまりコンパイル時に検査されます。動的型付けでは、プログラムの実行中に検査されます。Javaは静的で、PythonとJavaScriptは動的です。"},
+     {"sp": 0, "en": "Why do people care about the difference?", "jp": "なぜ、その違いが大事なのですか？"},
+     {"sp": 1, "en": "Static checking catches many mistakes early, before any user sees them, and it helps editors give better hints. Dynamic typing is quick to write and flexible, but some mistakes show up only when that exact line runs. Neither is simply better; they are different trade-offs.", "jp": "静的な検査は、多くの間違いを、利用者の目に触れる前に早く見つけ、エディターがより良いヒントを出す助けにもなります。動的型付けは、書くのが速く柔軟ですが、一部の間違いは、その行が実際に動いて初めて現れます。どちらが一方的に優れているわけではなく、トレードオフの違いです。"},
+     {"sp": 0, "en": "And what about strong and weak typing?", "jp": "では、強い型付けと弱い型付けは、何ですか？"},
+     {"sp": 1, "en": "That is a different axis. A strong language refuses to mix unrelated types silently, while a weak one quietly converts them. If you add the text five and the number one, a weak language might give fifty-one or six, which is a surprise, and a strong one gives an error.", "jp": "それは、別の軸です。強い言語は、無関係な型を黙って混ぜることを拒否し、弱い言語は、静かに変換してしまいます。文字列の五と数の一を足すと、弱い言語は五十一や六を返すかもしれず、それは驚きです。強い言語はエラーにします。"},
+     {"sp": 0, "en": "How do types catch bugs, in everyday terms?", "jp": "型がバグを見つける仕組みを、身近な言葉で言うと、どうなりますか？"},
+     {"sp": 1, "en": "Think of plugs with different shapes, so you cannot connect the wrong device. A type checker is like that shape. If you pass a price where a user name is expected, the mistake is stopped before the program ever runs.", "jp": "形の違うプラグで、間違った機器をつなげないようにしている、と考えてください。型検査は、その形のようなものです。ユーザー名が必要な場所に値段を渡すと、その間違いは、プログラムが動く前に止められます。"},
+     {"sp": 0, "en": "Writing types everywhere sounds tiring.", "jp": "あちこちに型を書くのは、疲れそうです。"},
+     {"sp": 1, "en": "That is why many languages have type inference. The compiler works out the types from how values are used, so you write less and still get the checks. Rust and Go do this in different ways; see the Rust and Go lecture.", "jp": "だから、多くの言語には型推論があります。コンパイラが、値の使われ方から型を割り出すので、書く量が減っても検査は受けられます。RustとGoは、それぞれ違う形でこれを行います。Rust and Goの講義を見てください。"},
+     {"sp": 0, "en": "Do types replace tests?", "jp": "型があれば、テストは要らないのですか？"},
+     {"sp": 1, "en": "No. Types prove certain things for every possible input, such as never mixing a number and text. Tests check specific behavior and business logic. They complement each other, and the testing lecture covers the other half.", "jp": "いいえ。型は、数と文字列を決して混ぜないといった、特定のことを、あらゆる入力について証明します。テストは、具体的な動作や業務のロジックを確かめます。両者は補い合い、もう半分については、テストの講義で扱います。"},
+     {"sp": 0, "en": "What is the takeaway?", "jp": "要点は何ですか？"},
+     {"sp": 1, "en": "Types describe what values are and what you may do with them. Static versus dynamic is about when checking happens, and strong versus weak is about silent conversion. Type inference keeps the checks without the typing effort.", "jp": "型は、値が何であり、それに何をしてよいかを表します。静的か動的かは、検査がいつ行われるかの話で、強いか弱いかは、黙って変換するかどうかの話です。型推論を使えば、書く手間を増やさずに検査を保てます。"}
+    ]
+   },
+   {
+    "t": "第4講：より豊かな型：ジェネリクス・代数的データ型・Option",
+    "l": [
+     {"sp": 0, "en": "What are generics?", "jp": "ジェネリクスとは何ですか？"},
+     {"sp": 1, "en": "Generics let you write one piece of code that works with many types while keeping type safety. A list of numbers and a list of names can share one definition, with the type as a kind of parameter. Without generics, you either copy the code or lose the checks.", "jp": "ジェネリクスは、型の安全性を保ったまま、多くの型に使える一つのコードを書けるようにします。数のリストと名前のリストが、型を一種の引数として、一つの定義を共有できます。ジェネリクスがないと、コードをコピーするか、検査を諦めることになります。"},
+     {"sp": 0, "en": "What is an algebraic data type?", "jp": "代数的データ型とは何ですか？"},
+     {"sp": 1, "en": "The name sounds scary, but the idea is simple. You build types with two operations: and, and or. An and type is a record with a name and an age. An or type says a value is exactly one of several choices, like a payment that is card, cash, or voucher.", "jp": "名前は難しそうですが、考え方は単純です。型を、かつ、と、または、という二つの操作で組み立てます。かつの型は、名前と年齢を持つ記録です。または、の型は、値が、複数の選択肢のうちちょうど一つであることを表し、たとえば、カード、現金、クーポンのいずれかである支払いです。"},
+     {"sp": 0, "en": "How does pattern matching fit in?", "jp": "パターンマッチは、どう関わりますか？"},
+     {"sp": 1, "en": "Pattern matching lets you look at a value and handle each possible shape. It is like a switch statement, but the language knows all the shapes. If you forget a case, the compiler can warn you.", "jp": "パターンマッチを使うと、値を見て、起こりうる形ごとに処理を書けます。switch文に似ていますが、言語がすべての形を知っています。場合を一つ忘れると、コンパイラが警告できます。"},
+     {"sp": 0, "en": "Why does forgetting a case matter?", "jp": "場合を忘れると、なぜ問題なのですか？"},
+     {"sp": 1, "en": "Imagine a shop that accepts card, cash, and voucher. Later someone adds mobile payment. The compiler points to every place that forgot the new case, instead of customers finding the bug at the register.", "jp": "カード、現金、クーポンを受け付ける店を想像してください。後で誰かがスマホ決済を追加します。コンパイラは、新しい場合を忘れているすべての場所を指摘するので、お客さんがレジでバグを見つけることがなくなります。"},
+     {"sp": 0, "en": "I heard that null was a very costly mistake.", "jp": "ヌルは、とても高くついた間違いだと聞きました。"},
+     {"sp": 1, "en": "Yes, the inventor of the null reference, Tony Hoare, said so himself. The problem is that any value might secretly be absent, so the program crashes when you use it. The type system gives you no warning.", "jp": "はい、ヌル参照の発明者のトニー・ホーア自身が、そう言いました。問題は、どんな値も、実は存在しないかもしれず、使った時にプログラムが落ちることです。型の仕組みは、何も警告してくれません。"},
+     {"sp": 0, "en": "What is the alternative?", "jp": "代わりになるものは何ですか？"},
+     {"sp": 1, "en": "An Option type. A value is either something or nothing, and the type says so out loud. You must handle the empty case before you can use the value. Rust has Option, and languages like Kotlin and TypeScript mark nullable types, so absence becomes visible.", "jp": "Option型です。値は、何かがあるか、何もないかのどちらかで、型がそれをはっきり示します。値を使う前に、空の場合を扱わなければなりません。RustにはOptionがあり、KotlinやTypeScriptのような言語は、ヌルになりうる型に印を付けるので、不在が目に見えるようになります。"},
+     {"sp": 0, "en": "And what is immutability?", "jp": "では、不変性とは何ですか？"},
+     {"sp": 1, "en": "An immutable value cannot change after it is created. If you need a different value, you make a new copy. This stops others from changing your data behind your back, makes programs with many threads safer, and is easier to reason about. The cost is some extra copying.", "jp": "不変の値は、作った後に変えられません。違う値が必要なら、新しいコピーを作ります。これで、他の人が知らないうちにデータを変えることがなくなり、スレッドが多いプログラムも安全になり、理解もしやすくなります。コストは、コピーが少し増えることです。"},
+     {"sp": 0, "en": "What is the takeaway about modeling the real world?", "jp": "現実世界を型で表すことについて、要点は何ですか？"},
+     {"sp": 1, "en": "Good types make illegal states impossible to write. If an order is either unpaid, or paid with a date, model exactly that, and nothing else can exist. Types become a small map of your business rules, which is a big idea in the safe design lecture.", "jp": "良い型は、ありえない状態を、書けなくします。注文が、未払いか、日付付きの支払い済みのどちらかなら、まさにそれだけを表し、他の状態は存在できません。型は、業務の規則の小さな地図になります。これは、安全な設計の講義の大きな考え方です。"}
+    ]
+   },
+   {
+    "t": "第5講：エラー処理・抽象化・モジュール性",
+    "l": [
+     {"sp": 0, "en": "What happens when something goes wrong, like a missing file?", "jp": "ファイルが見つからないなど、何かがうまくいかないとき、どうなりますか？"},
+     {"sp": 1, "en": "The language needs a way to report the problem. There are two main styles: exceptions and result values. Both aim to stop errors from being silently ignored.", "jp": "言語には、問題を報告する方法が必要です。主な流儀は二つで、例外と結果の値です。どちらも、エラーが黙って無視されるのを防ぐことを目指します。"},
+     {"sp": 0, "en": "How do exceptions work?", "jp": "例外は、どう働きますか？"},
+     {"sp": 1, "en": "When something fails, the code throws an exception, normal flow stops, and the runtime climbs up the chain of calls until some code catches it. The good part is that the normal path stays clean. The bad part is the invisible jump, and a function's signature may not show that it can fail.", "jp": "何かが失敗すると、コードが例外を投げ、通常の流れが止まり、実行環境は、呼び出しの連鎖をさかのぼって、誰かが受け止めるまで進みます。良い点は、通常の経路がすっきり保たれることです。悪い点は、見えない飛び越しがあることで、関数の宣言を見ても、失敗しうることが分からない場合があります。"},
+     {"sp": 0, "en": "And result values?", "jp": "では、結果の値は？"},
+     {"sp": 1, "en": "A function returns either success or an error as an ordinary value, and the caller has to look at it. Go returns an error next to the value, and Rust uses a result type. It is explicit, but a little more wordy.", "jp": "関数は、成功かエラーかを、普通の値として返し、呼び出した側は、それを確認しなければなりません。Goは、値の隣にエラーを返し、Rustは結果型を使います。明示的ですが、少し書く量が増えます。"},
+     {"sp": 0, "en": "Which one is better?", "jp": "どちらが良いのですか？"},
+     {"sp": 1, "en": "It is a trade-off. Exceptions suit rare surprises, while result values suit expected failures, like invalid user input. Whichever you use, never swallow errors silently, and log them so you can see them; the observability lecture explains how.", "jp": "トレードオフです。例外は、まれな不意の出来事に向き、結果の値は、無効な利用者入力のような、予想できる失敗に向きます。どちらを使うにしても、エラーを黙って飲み込まず、記録して見えるようにしてください。方法はオブザーバビリティの講義で説明しています。"},
+     {"sp": 0, "en": "What is an interface?", "jp": "インターフェースとは何ですか？"},
+     {"sp": 1, "en": "An interface is a promise about what something can do, without saying how. Think of a power socket: any device with the right plug works. Code that depends on an interface can swap the real part for a fake one, which is very handy for testing.", "jp": "インターフェースは、どうやるかは言わずに、何ができるかを約束するものです。電源のコンセントを思い浮かべてください。合うプラグの機器なら、何でも使えます。インターフェースに頼るコードは、本物の部品を偽物に差し替えられるので、テストにとても便利です。"},
+     {"sp": 0, "en": "What about packages and modules, and API design?", "jp": "パッケージやモジュール、そしてAPI設計は、どうでしょうか？"},
+     {"sp": 1, "en": "Packages and modules group code into named units with public and private parts. Others can use what you expose and cannot touch the rest. A good API is small, consistent, and hard to misuse; see the API lecture. Also, every package you import is code you trust, so the security operations lecture talks about checking dependencies.", "jp": "パッケージやモジュールは、コードを、公開部分と非公開部分を持つ、名前付きの単位にまとめます。他の人は、公開したものは使えますが、残りには触れません。良いAPIは、小さく、一貫していて、誤用しにくいものです。APIの講義を見てください。また、取り込むパッケージは、すべて信頼するコードなので、依存関係の確認については、セキュリティ運用の講義で話しています。"},
+     {"sp": 0, "en": "Do languages change over time?", "jp": "言語は、時間とともに変わるのですか？"},
+     {"sp": 1, "en": "Yes, but slowly, because old code can live for decades. Authors usually mark a feature as deprecated first, warn for a long time, and only then remove it. Some languages use editions, so old code keeps working while new code gets new rules.", "jp": "はい、でもゆっくりです。古いコードが何十年も生き続けることがあるからです。作者は通常、まず機能を非推奨と表示し、長い間警告し、その後で初めて取り除きます。エディションを使う言語もあり、古いコードは動き続け、新しいコードには新しい規則が適用されます。"},
+     {"sp": 0, "en": "Can you summarize this lecture?", "jp": "この講義を、まとめてもらえますか？"},
+     {"sp": 1, "en": "Make errors explicit and never ignore them. Use interfaces and modules to keep parts small and replaceable. Change a language, or an API, carefully, because other people depend on it.", "jp": "エラーは明示的に扱い、決して無視しないことです。インターフェースやモジュールで、部品を小さく、取り替え可能に保ちます。言語もAPIも、他の人が頼っているので、慎重に変えてください。"}
+    ]
+   },
+   {
+    "t": "第6講：言語の設計とツール：安全・速度・書きやすさ",
+    "l": [
+     {"sp": 0, "en": "If you designed a language, what would be the hardest part?", "jp": "もし言語を設計するなら、いちばん難しいのは何ですか？"},
+     {"sp": 1, "en": "The trade-offs. Safety, speed, and ease of use pull in different directions, and you cannot maximize all three. Every language picks a balance, and that balance shapes everything about it.", "jp": "トレードオフです。安全性、速度、使いやすさは、それぞれ違う方向に引っ張り合い、三つすべてを最大にはできません。どの言語も、一つのバランスを選び、そのバランスが言語のすべてを形作ります。"},
+     {"sp": 0, "en": "Can you give examples?", "jp": "例を挙げてもらえますか？"},
+     {"sp": 1, "en": "Python favors ease of writing, so see the Python lecture. Rust favors safety and speed, at the cost of a steeper learning curve, which the Rust and Go lecture covers. Older systems languages favor raw speed and control, staying close to the chip, but they give you little protection.", "jp": "Pythonは書きやすさを重んじます。Pythonの講義を見てください。Rustは、学ぶのが難しくなる代わりに、安全性と速度を重んじ、それはRust and Goの講義で扱います。古いシステム言語は、生の速度と制御を重んじ、チップに近い所にいますが、守ってくれるものは、ほとんどありません。"},
+     {"sp": 0, "en": "What is gradual typing?", "jp": "段階的型付けとは何ですか？"},
+     {"sp": 1, "en": "It lets you mix both worlds. You start without types for a quick sketch, then add types as the code grows and more people depend on it. TypeScript does this on top of JavaScript, and Python has optional type hints. The checking happens before the program runs, and the types are usually erased afterward.", "jp": "両方の良さを混ぜられる仕組みです。素早い下書きでは型なしで始め、コードが育って、頼る人が増えるにつれて、型を足していきます。TypeScriptはJavaScriptの上でこれを行い、Pythonには任意の型ヒントがあります。検査は、プログラムが動く前に行われ、型は通常、その後で取り除かれます。"},
+     {"sp": 0, "en": "What do linters and formatters do?", "jp": "リンターとフォーマッターは、何をするのですか？"},
+     {"sp": 1, "en": "A linter reads your code without running it and flags suspicious patterns, like a variable that is never used. A formatter rewrites the layout into one agreed style, which ends arguments about spaces. Both automate boring checks, so humans can focus on real review.", "jp": "リンターは、コードを実行せずに読み、使われていない変数のような、怪しいパターンを指摘します。フォーマッターは、見た目を一つの合意した様式に書き直し、空白をめぐる議論を終わらせます。どちらも、退屈な確認を自動化するので、人間は本当のレビューに集中できます。"},
+     {"sp": 0, "en": "What is a language server?", "jp": "言語サーバーとは何ですか？"},
+     {"sp": 1, "en": "It is a background program that understands your code and answers your editor: where is this defined, what errors are here, what could I type next. There is one shared protocol, so one server can serve many editors. Before that, every editor and language pair needed its own separate work.", "jp": "コードを理解して、エディターの質問に答える、裏方のプログラムです。これはどこで定義されているか、ここにどんなエラーがあるか、次に何を入力できるか、といった質問です。共通のプロトコルが一つあるので、一つのサーバーで、多くのエディターに対応できます。以前は、エディターと言語の組み合わせごとに、別々の作業が必要でした。"},
+     {"sp": 0, "en": "And what are domain-specific languages?", "jp": "では、ドメイン固有言語とは何ですか？"},
+     {"sp": 1, "en": "A domain-specific language is a small language made for one job. SQL is for asking questions of data, and regular expressions describe text patterns. Because they are narrow, they are easier and often safer than a general language, but they add one more thing to learn and to tool.", "jp": "ドメイン固有言語は、一つの仕事のために作られた小さな言語です。SQLはデータに問い合わせるためのもので、正規表現は文字列のパターンを表します。範囲が狭いので、汎用の言語より簡単で、しばしば安全ですが、学ぶものと、道具を整えるものが、一つ増えます。"},
+     {"sp": 0, "en": "How do types help with security?", "jp": "型は、セキュリティにどう役立ちますか？"},
+     {"sp": 1, "en": "Many attacks use simple mistakes, like reading memory outside a list, or treating untrusted input as if it were checked. Memory-safe languages, and types that separate checked data from unchecked data, remove whole families of these bugs. See the safe design lecture, and the crypto lecture for another place where small mistakes are costly.", "jp": "多くの攻撃は、リストの外のメモリを読むことや、信頼できない入力を、検査済みであるかのように扱うことといった、単純な間違いを使います。メモリ安全な言語や、検査済みのデータと未検査のデータを分ける型は、こうしたバグの一族を、まるごと取り除きます。安全な設計の講義と、小さな間違いが高くつく別の場面として、暗号の講義も見てください。"},
+     {"sp": 0, "en": "What about reviewing AI-generated code?", "jp": "AIが生成したコードのレビューは、どうですか？"},
+     {"sp": 1, "en": "An LLM writes code that looks right but can be wrong, as the LLM lecture explains, and an agent can produce a lot of it quickly. A type checker, a linter, and tests give fast, objective review that never gets tired. The takeaway: every language is a set of trade-offs, and types and tools are guardrails for humans and machines alike.", "jp": "LLMは、正しそうに見えて間違っているコードを書くことがあり、これはLLMの講義で説明しています。エージェントは、それを短時間で大量に作れます。型検査、リンター、テストは、疲れることのない、客観的で速いレビューを与えます。要点は、どの言語もトレードオフの集まりであり、型とツールは、人間にも機械にも同じように役立つ、ガードレールだということです。"}
+    ]
+   }
+  ]
+ }
+]

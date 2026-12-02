@@ -1,0 +1,526 @@
+[
+ {
+  "id": "lecture-cnsec",
+  "ic": "🛡️",
+  "n": "クラウドネイティブのセキュリティ講義：コンテナからクラスターまで（やさしい→難しい）",
+  "hint": "Lecture style on cloud-native security: Ken teaches Mia the layers of risk, image and container hardening, Kubernetes access and policy, pipeline and supply chain security, and detection, zero trust and recovery, linking to the cloud, Docker, Kubernetes, Linux, DevOps, authentication, crypto, networking, OS, log, observability, security operations, safe design, law and privacy lectures",
+  "level": 4,
+  "keywords": [
+   "script",
+   "lecture",
+   "coding"
+  ],
+  "d": [
+   {
+    "t": "第1講：クラウドネイティブの脅威と層",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, what does cloud-native security mean?",
+      "jp": "ケン、クラウドネイティブのセキュリティとは、どういう意味ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "It means protecting systems built from containers, orchestrators like Kubernetes, and cloud services. These systems change fast and have many small parts, so security has to be built into every part, not added at the end.",
+      "jp": "コンテナ、Kubernetesのようなオーケストレーター、クラウドサービスで作られたシステムを守ることです。こうしたシステムは変化が速く、小さな部品が多いので、セキュリティは最後に足すのではなく、すべての部分に組み込む必要があります。"
+     },
+     {
+      "sp": 0,
+      "en": "Why is it harder than a single server?",
+      "jp": "なぜ、一台のサーバーより難しいのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "There are many more things to protect: hundreds of containers, many accounts and permissions, and constant automatic deployments. One weak spot, such as an over-powerful credential, can open a path to many other parts.",
+      "jp": "守るものが、ずっと多いからです。数百のコンテナ、多くのアカウントと権限、絶え間ない自動デプロイがあります。強すぎる認証情報のような弱点が一つあるだけで、多くのほかの部分への道が開けてしまいます。"
+     },
+     {
+      "sp": 0,
+      "en": "How do people organize all of this?",
+      "jp": "それら全部を、どう整理するのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Often as four layers, plus the supply chain around them. They are code, container, cluster, and cloud. Each layer protects the one inside it, and a failure in an outer layer can undo the inner ones.",
+      "jp": "多くの場合、四つの層と、その周りのサプライチェーンとして整理します。コード、コンテナ、クラスター、クラウドです。各層は、内側の層を守り、外側の層の失敗は、内側の守りを無にしてしまうことがあります。"
+     },
+     {
+      "sp": 0,
+      "en": "What does each layer cover?",
+      "jp": "各層は、何を対象にしますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Code covers your application and its libraries. Container covers the image and how it runs. Cluster covers Kubernetes settings and access. Cloud covers accounts, networks, and storage. The supply chain covers everything that builds and delivers the other four.",
+      "jp": "コードは、アプリケーションとそのライブラリです。コンテナは、イメージと、その動かし方です。クラスターは、Kubernetesの設定とアクセスです。クラウドは、アカウント、ネットワーク、ストレージです。サプライチェーンは、ほかの四つを作り、届けるすべてです。"
+     },
+     {
+      "sp": 0,
+      "en": "Who is responsible for which part?",
+      "jp": "どの部分は、誰の責任ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "This is the shared responsibility model from the cloud lecture. The provider secures the physical buildings and the base platform. You secure your data, your settings, your identities, and your code. Managed Kubernetes moves some work to the provider, but never your configuration.",
+      "jp": "クラウド講義で出てきた、責任共有モデルです。事業者は、物理的な建物と、基盤のプラットフォームを守ります。あなたは、データ、設定、ID、コードを守ります。マネージドのKubernetesは、一部の作業を事業者に移しますが、あなたの設定の責任は移りません。"
+     },
+     {
+      "sp": 0,
+      "en": "Can you give me an everyday picture?",
+      "jp": "日常のたとえで、教えてもらえますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Think of renting an apartment in a big building. The landlord looks after the walls, the main entrance, and the structure. You decide who gets a key, whether you lock your door, and what you keep inside. Most real incidents come from the tenant side, like a shared key or an open door.",
+      "jp": "大きな建物の部屋を借りることを考えてください。大家さんは、壁、正面玄関、建物の構造を管理します。誰に鍵を渡すか、ドアに鍵をかけるか、中に何を置くかは、あなたが決めます。実際の事故の多くは、鍵の使い回しや、開いたドアのように、借りる側から起きます。"
+     },
+     {
+      "sp": 0,
+      "en": "What are the common threats?",
+      "jp": "よくある脅威は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Leaked credentials, misconfigured storage or clusters, vulnerable libraries and images, stolen build secrets, and attackers who move sideways from one compromised container to others. Notice that most are mistakes in setup, not clever magic. See the safe design lecture, which explains designing so one failure stays small.",
+      "jp": "漏れた認証情報、設定ミスのあるストレージやクラスター、脆弱なライブラリやイメージ、盗まれたビルドの秘密情報、そして、侵害された一つのコンテナから、ほかへ横に移る攻撃者です。ほとんどが、巧妙な魔法ではなく、設定のミスだと気づいてください。失敗が一つで小さく収まるような設計は、安全な設計講義で説明しています。"
+     },
+     {
+      "sp": 0,
+      "en": "Can you sum up the picture?",
+      "jp": "全体像を、まとめてもらえますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Think in layers: code, container, cluster, cloud, and the supply chain around them. Know which part is yours under shared responsibility. Use defense in depth, so that when one layer fails, the next one limits the damage.",
+      "jp": "層で考えましょう。コード、コンテナ、クラスター、クラウド、そして、その周りのサプライチェーンです。責任共有のもとで、どの部分が自分の責任かを知ります。多層防御を使い、一つの層が破られても、次の層が被害を抑えるようにします。"
+     }
+    ]
+   },
+   {
+    "t": "第2講：コンテナイメージのセキュリティ",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, why start security with the image?",
+      "jp": "ケン、なぜセキュリティを、イメージから始めるのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A container image is the package every container starts from. If the image has a weakness, every copy inherits it, so one fix at the source helps everywhere. See the Docker lecture, which explains how images are built from layers.",
+      "jp": "コンテナイメージは、すべてのコンテナが出発点にするパッケージです。イメージに弱点があれば、すべての複製が受け継ぐので、元で一度直せば、あらゆる場所で効果があります。イメージが層から作られる仕組みは、Docker講義で説明しています。"
+     },
+     {
+      "sp": 0,
+      "en": "What is a minimal base image?",
+      "jp": "最小のベースイメージとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "It is a starting image with only what your program needs, without a shell, a package manager, or extra tools. Less software means fewer vulnerabilities to patch and fewer tools for an attacker to use if they get in.",
+      "jp": "プログラムに必要なものだけを持つ、出発点のイメージです。シェル、パッケージマネージャー、余分な道具はありません。ソフトウェアが少ないほど、直すべき脆弱性が減り、侵入された場合に攻撃者が使える道具も減ります。"
+     },
+     {
+      "sp": 0,
+      "en": "How do we find known weaknesses?",
+      "jp": "既知の弱点は、どうやって見つけますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Image scanning. A scanner compares the packages inside the image with a database of known vulnerabilities and reports matches. Scan in the build pipeline and also on a schedule, because new vulnerabilities are published after an image is built.",
+      "jp": "イメージのスキャンです。スキャナーは、イメージの中のパッケージを、既知の脆弱性のデータベースと比べ、一致するものを報告します。ビルドの流れの中でも、定期的にも行います。イメージを作ったあとに、新しい脆弱性が公表されるからです。"
+     },
+     {
+      "sp": 0,
+      "en": "Does scanning find everything?",
+      "jp": "スキャンで、すべて見つかりますか？"
+     },
+     {
+      "sp": 1,
+      "en": "No. It only finds known problems, and it can report items that do not actually affect you. Treat results as a priority list, not a verdict. Fix what is reachable and serious first.",
+      "jp": "いいえ。見つけられるのは既知の問題だけで、実際には影響のない項目も報告します。結果は、判決ではなく、優先順位のリストとして扱います。到達でき、深刻なものから、先に直します。"
+     },
+     {
+      "sp": 0,
+      "en": "What is an SBOM?",
+      "jp": "SBOMとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A software bill of materials. It is a list of every component inside your image, like an ingredient label. When a new vulnerability is announced, you can search your SBOMs and immediately see which images are affected.",
+      "jp": "ソフトウェア部品表です。イメージの中のすべての部品の一覧で、食品の原材料表示のようなものです。新しい脆弱性が発表されたら、SBOMを検索して、どのイメージが影響を受けるかをすぐに把握できます。"
+     },
+     {
+      "sp": 0,
+      "en": "How do we know an image is genuine?",
+      "jp": "イメージが本物だと、どう分かりますか？"
+     },
+     {
+      "sp": 1,
+      "en": "By signing. The build system signs the image digest, which is a fingerprint of its exact contents, and the cluster verifies the signature before running it. Also pull images by digest, not just by a changing tag name, since a tag can point to different content later. See the crypto lecture for the cryptography behind signatures.",
+      "jp": "署名によってです。ビルドシステムが、イメージのダイジェスト、つまり正確な中身の指紋に署名し、クラスターは、動かす前に署名を検証します。また、タグは後から別の中身を指せるので、変わりうるタグ名だけでなく、ダイジェストでイメージを取得します。ダイジェストと署名の暗号の基礎は、暗号講義を見てください。"
+     },
+     {
+      "sp": 0,
+      "en": "What about registries and secrets?",
+      "jp": "レジストリと秘密情報は、どうですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Use a private registry with access control, and only allow approved registries in your cluster. And never put passwords, keys, or tokens inside an image, because anyone who can pull the image can read its layers, even if you delete the file in a later layer. Inject secrets at run time instead.",
+      "jp": "アクセス制御のある、プライベートなレジストリを使い、クラスターでは、承認されたレジストリだけを許可します。そして、パスワード、鍵、トークンは、決してイメージの中に入れてはいけません。イメージを取得できる人は、層を読めるので、あとの層でファイルを消しても、読めてしまいます。秘密情報は、代わりに実行時に渡します。"
+     },
+     {
+      "sp": 0,
+      "en": "Can you sum up image security?",
+      "jp": "イメージのセキュリティを、まとめてもらえますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Start small, scan often, keep an SBOM, sign what you build, and verify before running. Use trusted registries, pull by digest, and keep secrets out of images entirely. A clean image is the foundation for everything else.",
+      "jp": "小さく始め、頻繁にスキャンし、SBOMを持ち、作ったものに署名し、動かす前に検証します。信頼できるレジストリを使い、ダイジェストで取得し、秘密情報は、イメージから完全に外します。きれいなイメージが、ほかのすべての土台です。"
+     }
+    ]
+   },
+   {
+    "t": "第3講：コンテナを安全に動かす",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, once the image is clean, how do we run it safely?",
+      "jp": "ケン、イメージがきれいになったら、どう安全に動かしますか？"
+     },
+     {
+      "sp": 1,
+      "en": "A container is not a virtual machine. It is a normal process on the host, kept apart by features of the Linux kernel. So how you start it decides how much damage a bug could do. See the Linux lecture, which covers the kernel features behind this.",
+      "jp": "コンテナは、仮想マシンではありません。ホスト上の普通のプロセスで、Linuxカーネルの機能によって隔てられています。だから、どう起動するかが、バグが起こしうる被害の大きさを決めます。その裏にあるカーネル機能は、Linux講義で扱っています。"
+     },
+     {
+      "sp": 0,
+      "en": "What is the first rule?",
+      "jp": "最初の決まりは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Do not run as root. Inside a container, the root user is powerful, and if an attacker escapes, that power may carry over to the host. Create a normal user in the image and run the process as that user.",
+      "jp": "ルートで動かさないことです。コンテナの中のルートユーザーは強力で、攻撃者が抜け出せば、その力がホストに及ぶかもしれません。イメージの中に普通のユーザーを作り、そのユーザーでプロセスを動かします。"
+     },
+     {
+      "sp": 0,
+      "en": "What does a read-only filesystem do?",
+      "jp": "読み取り専用のファイルシステムは、何をしますか？"
+     },
+     {
+      "sp": 1,
+      "en": "It stops the process from changing its own files. Malware cannot easily drop a new tool or edit your program. If the app needs to write something, give it one small temporary writable folder and nothing more.",
+      "jp": "プロセスが、自分のファイルを変更するのを止めます。マルウェアは、新しい道具を置いたり、プログラムを書き換えたりしにくくなります。アプリが書き込む必要があるなら、小さな一時的な書き込み可能フォルダーを一つだけ与え、それ以上は与えません。"
+     },
+     {
+      "sp": 0,
+      "en": "What are capabilities?",
+      "jp": "ケーパビリティとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Linux splits root power into many small permissions, called capabilities, such as binding to a low network port or changing the system clock. Drop all of them, then add back only the few your app truly needs. Also forbid gaining new privileges.",
+      "jp": "Linuxは、ルートの力を、多くの小さな権限に分けています。これがケーパビリティで、たとえば、番号の小さいネットワークポートを使うことや、システム時計を変えることです。すべてを捨て、アプリが本当に必要な少数だけを戻します。新しい権限を得ることも禁止します。"
+     },
+     {
+      "sp": 0,
+      "en": "And seccomp?",
+      "jp": "seccompはどうですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Seccomp filters system calls, the requests a program makes to the kernel. A default profile blocks dangerous or rarely needed calls. Even if an attacker runs code in the container, they cannot ask the kernel for things you never allowed. See the OS lecture for what system calls are.",
+      "jp": "seccompは、システムコール、つまりプログラムがカーネルに出す要求を、絞り込みます。標準のプロファイルは、危険な、またはあまり必要のない呼び出しを止めます。攻撃者がコンテナの中でコードを動かせても、許していないことは、カーネルに頼めません。システムコールが何かは、OS講義を見てください。"
+     },
+     {
+      "sp": 0,
+      "en": "Why set resource limits?",
+      "jp": "なぜ、リソースの上限を決めるのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Without limits, one container can eat all the memory or processor time on a host and starve its neighbors, whether by a bug or an attack. Memory and processor limits, plus limits on the number of processes, keep trouble inside a small box. For example, a runaway loop would only slow itself down.",
+      "jp": "上限がないと、一つのコンテナが、ホストのメモリやプロセッサーの時間を食べ尽くし、バグでも攻撃でも、隣のものを飢えさせます。メモリとプロセッサーの上限、そしてプロセス数の上限が、問題を小さな箱の中に収めます。たとえば、暴走したループは、自分自身だけを遅くします。"
+     },
+     {
+      "sp": 0,
+      "en": "Is there something stronger than normal containers?",
+      "jp": "普通のコンテナより、強いものはありますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Yes, sandboxed runtimes. They add a stronger wall between the container and the host kernel, for example by running each container with its own lightweight kernel layer or inside a tiny virtual machine. They cost some speed, so use them for untrusted or high-risk workloads.",
+      "jp": "はい、サンドボックス型のランタイムです。コンテナとホストのカーネルの間に、より強い壁を足します。たとえば、各コンテナを、自分専用の軽いカーネル層や、小さな仮想マシンの中で動かします。多少の速度を失うので、信頼できない、または危険度の高い処理に使います。"
+     },
+     {
+      "sp": 0,
+      "en": "Can you sum up safe running?",
+      "jp": "安全な実行を、まとめてもらえますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Run as a normal user, with a read-only filesystem, no extra capabilities, a seccomp profile, and resource limits. Use sandboxed runtimes for risky code. The goal is simple: if something goes wrong in one container, the damage stays small.",
+      "jp": "普通のユーザーで、読み取り専用のファイルシステム、余分なケーパビリティなし、seccompのプロファイル、リソース上限をつけて動かします。危険なコードには、サンドボックス型のランタイムを使います。目標は単純で、一つのコンテナで何か起きても、被害を小さく保つことです。"
+     }
+    ]
+   },
+   {
+    "t": "第4講：Kubernetesのセキュリティ",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, where does Kubernetes security begin?",
+      "jp": "ケン、Kubernetesのセキュリティは、どこから始まりますか？"
+     },
+     {
+      "sp": 1,
+      "en": "With the API server, the front door of the cluster. Everything, including creating pods and reading secrets, goes through it. So the first question is who may do what, and the Kubernetes lecture explains the basic objects around it.",
+      "jp": "APIサーバーからです。クラスターの正面玄関で、ポッドの作成や秘密情報の読み取りを含め、すべてがここを通ります。だから、最初の問いは、誰が何をしてよいかです。周りの基本的なオブジェクトは、Kubernetes講義で説明しています。"
+     },
+     {
+      "sp": 0,
+      "en": "How is access controlled?",
+      "jp": "アクセスは、どう制御されますか？"
+     },
+     {
+      "sp": 1,
+      "en": "With role-based access control, or RBAC. You define roles, which are lists of allowed actions on certain resources, and bind them to users or service accounts. Follow least privilege: give the smallest role that works, and avoid wide cluster-admin rights.",
+      "jp": "ロールベースのアクセス制御、RBACでです。ロールを定義します。これは、特定のリソースに対して許される操作の一覧で、それをユーザーやサービスアカウントに結び付けます。最小権限に従い、動く範囲で最小のロールを与え、広い管理者権限は避けます。"
+     },
+     {
+      "sp": 0,
+      "en": "What are namespaces for?",
+      "jp": "名前空間は、何のためにありますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Namespaces split a cluster into logical sections, such as one per team or per environment. Roles and quotas can apply per namespace. Be aware that namespaces are an organizing and permission boundary, not a strong security wall by themselves.",
+      "jp": "名前空間は、クラスターを、チームや環境ごとなどの、論理的な区画に分けます。ロールや割り当て量は、名前空間ごとに適用できます。ただし、名前空間は、整理と権限の境界であり、それだけでは強い安全の壁ではないと、知っておいてください。"
+     },
+     {
+      "sp": 0,
+      "en": "What about network traffic between pods?",
+      "jp": "ポッド同士のネットワーク通信は、どうですか？"
+     },
+     {
+      "sp": 1,
+      "en": "By default, pods can usually talk to any other pod. Network policies fix that. Start with a rule that denies all traffic, then allow only the connections each service needs. This blocks sideways movement. See the networking lecture, which explains the underlying ideas.",
+      "jp": "標準では、ポッドは、たいてい、ほかのどのポッドとも話せます。ネットワークポリシーが、それを正します。まず、すべての通信を拒否する規則から始め、各サービスに必要な接続だけを許可します。これで、横方向の移動を止められます。土台の考え方は、ネットワーキング講義で説明しています。"
+     },
+     {
+      "sp": 0,
+      "en": "How do we control what pods can do?",
+      "jp": "ポッドができることは、どう制御しますか？"
+     },
+     {
+      "sp": 1,
+      "en": "With pod security standards. They define levels, from permissive to restricted, that forbid risky settings like privileged containers, host network access, or running as root. Apply the restricted level to most workloads and make exceptions rare and visible.",
+      "jp": "ポッドセキュリティ標準でです。緩いものから制限の厳しいものまで、段階を定め、特権コンテナ、ホストのネットワークへのアクセス、ルートでの実行などの、危険な設定を禁止します。ほとんどの処理には、制限の厳しい段階を適用し、例外は、まれで、見える形にします。"
+     },
+     {
+      "sp": 0,
+      "en": "How should secrets be handled?",
+      "jp": "秘密情報は、どう扱うべきですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A default Kubernetes secret is only encoded, not truly protected. Turn on encryption at rest for the secret store, restrict who can read secrets, and prefer an external secret manager with short-lived access. Avoid putting secrets in environment variables that may show up in logs.",
+      "jp": "標準のKubernetesのシークレットは、符号化されているだけで、本当に守られてはいません。シークレットの保管場所の保存時暗号化を有効にし、読める人を制限し、短期間のアクセスができる、外部のシークレット管理を優先します。ログに出るかもしれない環境変数に、秘密情報を入れるのは避けます。"
+     },
+     {
+      "sp": 0,
+      "en": "What is admission control?",
+      "jp": "アドミッションコントロールとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Admission controllers check every request after it is authenticated and before it is saved. With policy as code, you write rules in files, such as images must be signed or containers must not be privileged, and the cluster rejects anything that breaks them. Rules live in version control and can be tested.",
+      "jp": "アドミッションコントローラーは、認証されたあと、保存される前の、すべての要求を検査します。ポリシーのコード化では、規則をファイルに書きます。たとえば、イメージは署名されていること、コンテナは特権にしないこと、などです。クラスターは、それを破るものを拒否します。規則はバージョン管理に置け、テストもできます。"
+     },
+     {
+      "sp": 0,
+      "en": "Can you sum up Kubernetes security?",
+      "jp": "Kubernetesのセキュリティを、まとめてもらえますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Protect the API with least-privilege RBAC. Use namespaces to organize, network policies to limit traffic, and pod security standards to block risky settings. Protect secrets properly, and enforce all rules automatically with admission control so nobody has to remember them.",
+      "jp": "APIは、最小権限のRBACで守ります。名前空間で整理し、ネットワークポリシーで通信を制限し、ポッドセキュリティ標準で危険な設定を止めます。秘密情報はきちんと守り、すべての規則は、アドミッションコントロールで自動的に強制して、誰も覚えておかなくて済むようにします。"
+     }
+    ]
+   },
+   {
+    "t": "第5講：サプライチェーンとパイプラインのセキュリティ",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, why is the pipeline a security topic?",
+      "jp": "ケン、なぜパイプラインがセキュリティの話題になるのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Because the CI/CD pipeline builds and deploys your software, and it usually holds powerful credentials. If an attacker controls the pipeline, they can ship anything they like, and it will look trusted. See the DevOps lecture, which describes the pipeline itself.",
+      "jp": "CI/CDパイプラインが、ソフトウェアを作って配備し、たいてい、強力な認証情報を持っているからです。攻撃者がパイプラインを握れば、好きなものを出荷でき、それは信頼されたものに見えます。パイプライン自体は、DevOps講義で説明しています。"
+     },
+     {
+      "sp": 0,
+      "en": "How do we limit pipeline permissions?",
+      "jp": "パイプラインの権限は、どう制限しますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Give each job only the access it needs, and separate build from deploy. Do not let untrusted code, such as a change from an outside contributor, run in a job that can reach secrets. Protect the main branch with required reviews.",
+      "jp": "各ジョブには、必要なアクセスだけを与え、ビルドとデプロイを分けます。外部の貢献者からの変更のような、信頼できないコードを、秘密情報に届くジョブで動かさせてはいけません。主要なブランチは、必須のレビューで守ります。"
+     },
+     {
+      "sp": 0,
+      "en": "What about credentials?",
+      "jp": "認証情報は、どうですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Prefer short-lived credentials. Instead of a permanent key stored in the pipeline, the job proves its identity and receives a token that expires in minutes. A stolen token is then nearly useless. See the authentication lecture, which explains identity and tokens.",
+      "jp": "短期間の認証情報を優先します。パイプラインに保存した恒久的な鍵の代わりに、ジョブが自分の身元を証明し、数分で期限が切れるトークンを受け取ります。すると、盗まれたトークンは、ほとんど役に立ちません。身元とトークンは、認証講義で説明しています。"
+     },
+     {
+      "sp": 0,
+      "en": "How do we handle dependencies safely?",
+      "jp": "依存関係は、どう安全に扱いますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Pin exact versions and use lock files with hashes, so you get the same content every time. Update on purpose, with review and tests, not automatically on every build. Use an internal mirror or proxy to control where packages come from.",
+      "jp": "正確なバージョンを固定し、ハッシュ付きのロックファイルを使って、毎回同じ中身を得ます。更新は、ビルドのたびに自動ではなく、確認とテストをしたうえで、意図して行います。内部のミラーやプロキシを使い、パッケージの入手元を管理します。"
+     },
+     {
+      "sp": 0,
+      "en": "What is build provenance?",
+      "jp": "ビルドの来歴とは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "It is a signed record stating what was built, from which source, by which system, with which inputs. The cluster or a policy can verify it before deployment. So an image built on someone's laptop, outside the pipeline, can be refused.",
+      "jp": "何を、どのソースから、どのシステムが、どの入力で作ったかを述べる、署名付きの記録です。クラスターやポリシーが、デプロイ前にそれを検証できます。だから、パイプラインの外の、誰かのノートパソコンで作ったイメージは、拒否できます。"
+     },
+     {
+      "sp": 0,
+      "en": "What is GitOps?",
+      "jp": "GitOpsとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "The desired state of the cluster is stored in a Git repository, and an agent inside the cluster pulls it and makes the cluster match. Every change is a reviewed, recorded commit. For example, rolling back means reverting a commit. The cluster does not need to hand out its credentials to outside systems.",
+      "jp": "クラスターの望ましい状態を、Gitリポジトリに保存し、クラスター内のエージェントが、それを取り込んで、クラスターを合わせます。すべての変更が、確認され、記録されたコミットになります。たとえば、巻き戻しは、コミットを取り消すことです。クラスターは、外部のシステムに自分の認証情報を渡さずに済みます。"
+     },
+     {
+      "sp": 0,
+      "en": "And what is drift?",
+      "jp": "では、ドリフトとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Drift is when the live cluster differs from what Git says, for example because someone changed it by hand. It can hide mistakes or tampering. A GitOps agent detects drift and either alerts or corrects it, so the repository stays the single source of truth.",
+      "jp": "ドリフトは、動いているクラスターが、Gitの内容と違ってしまうことです。たとえば、誰かが手作業で変更した場合です。ミスや改ざんを隠すことがあります。GitOpsのエージェントは、ドリフトを検知し、警告するか、修正して、リポジトリを唯一の正しい情報源に保ちます。"
+     },
+     {
+      "sp": 0,
+      "en": "Can you sum up pipeline security?",
+      "jp": "パイプラインのセキュリティを、まとめてもらえますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Treat the pipeline as a high-value target. Use least privilege and short-lived credentials, pin and review dependencies, produce signed provenance, and deploy through GitOps so every change is recorded and drift is caught.",
+      "jp": "パイプラインは、価値の高い標的として扱います。最小権限と短期間の認証情報を使い、依存を固定して確認し、署名付きの来歴を作り、GitOpsで配備して、すべての変更が記録され、ドリフトが見つかるようにします。"
+     }
+    ]
+   },
+   {
+    "t": "第6講：検知と対応、ゼロトラスト、基準づくり",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, prevention is never perfect. What then?",
+      "jp": "ケン、予防は完璧にはなりません。では、どうしますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Then you need detection and response. Assume that something will get through eventually. The goal is to notice quickly, limit the damage, and recover. See the security operations lecture, which covers the team side of this.",
+      "jp": "では、検知と対応が必要です。いつかは何かがすり抜けると、考えておきます。目標は、素早く気づき、被害を抑え、回復することです。その担当チームの側面は、セキュリティ運用講義で扱っています。"
+     },
+     {
+      "sp": 0,
+      "en": "What data do we need to detect problems?",
+      "jp": "問題の検知には、どんなデータが必要ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Audit logs first. The Kubernetes API server can record who did what and when, and the cloud provider records account actions. Send them to a separate, protected place so an attacker cannot erase them. See the log lecture and the observability lecture for collecting and searching them.",
+      "jp": "まず、監査ログです。KubernetesのAPIサーバーは、誰がいつ何をしたかを記録でき、クラウド事業者は、アカウントの操作を記録します。それらを、別の、守られた場所に送り、攻撃者が消せないようにします。集めて検索する方法は、ログ講義とオブザーバビリティ講義で説明しています。"
+     },
+     {
+      "sp": 0,
+      "en": "What is runtime detection?",
+      "jp": "ランタイム検知とは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Tools watch what containers actually do and alert on odd behavior, such as a web server suddenly starting a shell, reading a secrets file, or connecting to an unknown address. Rules based on normal behavior work well because containers are usually predictable.",
+      "jp": "ツールが、コンテナが実際に何をするかを見て、変な動作を警告します。たとえば、ウェブサーバーが突然シェルを起動する、秘密情報のファイルを読む、知らないアドレスに接続する、などです。コンテナは、たいてい予測しやすいので、通常の動作に基づく規則は、よく効きます。"
+     },
+     {
+      "sp": 0,
+      "en": "How do we respond to an incident in a cluster?",
+      "jp": "クラスターでの事件には、どう対応しますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Follow a prepared plan. First, contain: isolate the affected pod with a network rule and revoke its credentials, rather than deleting it immediately. Then preserve evidence, find the cause, fix the weak point, rebuild from clean images, and rotate any secret that might be exposed. See the law lecture and the privacy lecture for why reporting duties matter.",
+      "jp": "用意した計画に従います。まず封じ込めです。影響を受けたポッドを、すぐに削除せず、ネットワークの規則で隔離し、認証情報を取り消します。次に、証拠を残し、原因を探し、弱点を直し、きれいなイメージから作り直し、漏れたかもしれない秘密情報をすべて交換します。報告の義務がなぜ重要かは、法律講義とプライバシー講義で説明しています。"
+     },
+     {
+      "sp": 0,
+      "en": "What is zero trust?",
+      "jp": "ゼロトラストとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "It means no request is trusted just because it comes from inside the network. Every request must prove who it is and be checked against policy, every time. In a cluster, this limits what an attacker can do after getting a foothold.",
+      "jp": "ネットワークの内側から来たというだけでは、どの要求も信頼しない、という考え方です。すべての要求が、そのたびに、自分が誰かを証明し、ポリシーに照らして検査されなければなりません。クラスターでは、攻撃者が足掛かりを得たあとにできることを、制限します。"
+     },
+     {
+      "sp": 0,
+      "en": "How do services prove who they are?",
+      "jp": "サービスは、どうやって自分が誰かを証明しますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Each service gets its own identity, usually a short-lived certificate. With mutual TLS, both sides present certificates, so the client checks the server and the server checks the client, and the traffic is encrypted. A service mesh can automate this. See the crypto lecture, which explains certificates.",
+      "jp": "各サービスが、自分専用の身元、たいてい短期間の証明書を持ちます。相互TLSでは、双方が証明書を示すので、クライアントがサーバーを、サーバーがクライアントを確かめ、通信は暗号化されます。サービスメッシュで、これを自動化できます。証明書は、暗号講義で説明しています。"
+     },
+     {
+      "sp": 0,
+      "en": "What about backup and recovery?",
+      "jp": "バックアップと復旧は、どうですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Back up the cluster's state, the stored data, and the Git repository, and keep copies somewhere an attacker with cluster access cannot delete. Then practice restoring. A backup you have never restored is only a hope. Also rebuilding from code should be routine.",
+      "jp": "クラスターの状態、保存データ、Gitリポジトリをバックアップし、クラスターにアクセスできる攻撃者でも消せない場所に、複製を置きます。そして、復元の練習をします。一度も復元したことのないバックアップは、ただの希望です。また、コードからの再構築を、日常のことにしておきます。"
+     },
+     {
+      "sp": 0,
+      "en": "Where do we begin, step by step?",
+      "jp": "段階を追って、どこから始めますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Build a baseline in order. First, inventory and turn on audit logs. Second, fix identities and least privilege. Third, scan and sign images. Fourth, enforce pod standards and network policies. Fifth, secure the pipeline. Sixth, add runtime detection, practice recovery, and review often. In short, see everything, limit everything, verify everything, and rehearse the bad day.",
+      "jp": "順番に基準を作ります。第一に、棚卸しをして、監査ログを有効にします。第二に、IDと最小権限を整えます。第三に、イメージをスキャンして署名します。第四に、ポッドの標準とネットワークポリシーを強制します。第五に、パイプラインを守ります。第六に、ランタイム検知を足し、復旧の練習をし、頻繁に見直します。要するに、すべてを見える化し、すべてを制限し、すべてを検証し、悪い日の練習をしておくことです。"
+     }
+    ]
+   }
+  ]
+ }
+]

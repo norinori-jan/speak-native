@@ -1,0 +1,526 @@
+[
+ {
+  "id": "lecture-robot",
+  "ic": "🤖",
+  "n": "ロボティクスと制御講義：感じて、考えて、動く（やさしい→難しい）",
+  "hint": "Lecture style on robotics and control: Ken teaches Mia how robots sense, plan and act, from sensors and feedback control to kinematics, planning and safety, linking to the embedded, chip, machine learning, algorithms, OS, Linux, networking, system design, LLM, agent, safe design and testing lectures",
+  "level": 4,
+  "keywords": [
+   "script",
+   "lecture",
+   "coding"
+  ],
+  "d": [
+   {
+    "t": "第1講：ロボットとは何か",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, what is a robot, really?",
+      "jp": "ケン、ロボットって、そもそも何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A robot is a machine that senses its surroundings, makes decisions, and then acts on the world. It does not have to look like a human. A machine that only repeats one fixed motion is usually called automation.",
+      "jp": "ロボットとは、周囲を感じ取り、判断し、そして世界に働きかける機械です。人間の形である必要はありません。決まった動きを繰り返すだけの機械は、ふつう自動化と呼ばれます。"
+     },
+     {
+      "sp": 0,
+      "en": "So what are the main parts?",
+      "jp": "では、主な部品は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Three groups. Sensors collect information, like eyes and ears. Computation is the brain that decides. Actuators are the parts that make things move. A body and a power source hold everything together.",
+      "jp": "三つのグループです。センサーは、目や耳のように情報を集めます。計算は、判断する頭脳です。アクチュエーターは、ものを動かす部品です。そして、本体と電源が全体を支えます。"
+     },
+     {
+      "sp": 0,
+      "en": "What is an actuator?",
+      "jp": "アクチュエーターとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "An actuator turns energy into motion or force. Most are electric motors, but some use air pressure or oil pressure. When the computer says move, the actuator does the physical work.",
+      "jp": "アクチュエーターは、エネルギーを動きや力に変えるものです。多くは電気モーターですが、空気圧や油圧を使うものもあります。コンピューターが動けと言うと、アクチュエーターが実際の仕事をします。"
+     },
+     {
+      "sp": 0,
+      "en": "How do these parts work together?",
+      "jp": "これらの部品は、どう連携するのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Through a loop called sense, plan, act. The robot senses the world, plans what to do, acts, and then senses again, because the world has changed. It repeats this many times every second.",
+      "jp": "感じる、計画する、動く、という循環によってです。ロボットは世界を感じ取り、何をするか計画し、動き、世界が変わったのでまた感じ取ります。これを毎秒何度も繰り返します。"
+     },
+     {
+      "sp": 0,
+      "en": "Can you give me an everyday example?",
+      "jp": "日常の例を教えてもらえますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Think of a robot vacuum. Its sensors notice walls and the edge of a stair. Its computer chooses a direction. Its wheel motors move it. If it bumps into a chair, the next sensing step shows the change, and it plans a new path.",
+      "jp": "ロボット掃除機を考えてみてください。センサーが壁や階段の端に気づきます。コンピューターが進む向きを選びます。車輪のモーターが動かします。椅子にぶつかれば、次の感じる段階でその変化が分かり、新しい経路を計画します。"
+     },
+     {
+      "sp": 0,
+      "en": "Where does the computer live? Is it a normal PC?",
+      "jp": "コンピューターはどこにあるのですか？ふつうのパソコンですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Often it is a small computer inside the robot. Tiny controllers handle fast, simple jobs near the motors, and a stronger computer handles bigger jobs. See the embedded lecture for how those small controllers work.",
+      "jp": "多くの場合、ロボットの中にある小さなコンピューターです。小さな制御用の部品が、モーターの近くで速くて単純な仕事を担当し、より強力なコンピューターが大きな仕事を担当します。そうした小さな制御装置の仕組みは、組み込みの講義を見てください。"
+     },
+     {
+      "sp": 0,
+      "en": "Why is robotics harder than normal software?",
+      "jp": "ロボット工学は、ふつうのソフトウェアより、なぜ難しいのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Because the real world is messy. Sensors are noisy, wheels slip, and people move around. Software on a screen can trust its input, but a robot has to deal with uncertainty all the time.",
+      "jp": "現実世界は、乱雑だからです。センサーには誤差があり、車輪は滑り、人も動き回ります。画面の中のソフトウェアは入力を信頼できますが、ロボットは常に不確かさに対処しなければなりません。"
+     },
+     {
+      "sp": 0,
+      "en": "So what should I remember from this lecture?",
+      "jp": "では、この講義で何を覚えておけばいいですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A robot senses, thinks, and acts in a loop. Every robot problem is about one of those three, or about connecting them well. Next, we will look closely at sensors and actuators.",
+      "jp": "ロボットは、循環の中で、感じ、考え、動きます。ロボットの問題はどれも、この三つのどれか、またはそれらをうまくつなぐことに関係しています。次は、センサーとアクチュエーターを詳しく見ます。"
+     }
+    ]
+   },
+   {
+    "t": "第2講：センサーとアクチュエーター",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, how does a robot know how far its wheel has turned?",
+      "jp": "ケン、ロボットは車輪がどれだけ回ったか、どうやって知るのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "With an encoder. It is a sensor on a motor shaft that counts tiny marks as the shaft turns. Counting the marks gives the angle, and counting how fast they pass gives the speed.",
+      "jp": "エンコーダーを使います。モーターの軸についたセンサーで、軸が回るときに細かい目盛りを数えます。目盛りの数から角度が、通過する速さから回転の速さが分かります。"
+     },
+     {
+      "sp": 0,
+      "en": "And how does it know which way it is tilting?",
+      "jp": "傾きは、どうやって知るのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "With inertial sensors. An accelerometer measures acceleration, including the pull of gravity. A gyroscope measures how fast something is rotating. Together they describe tilt and turning. They are often built into one small chip, so see the chip lecture for how such parts are made.",
+      "jp": "慣性センサーを使います。加速度センサーは、重力も含めた加速度を測ります。ジャイロスコープは、どのくらい速く回転しているかを測ります。二つで傾きと回転が分かります。多くは一つの小さなチップに入っているので、そうした部品の作られ方は、チップの講義を見てください。"
+     },
+     {
+      "sp": 0,
+      "en": "What about seeing the world?",
+      "jp": "世界を見るには、どうしますか？"
+     },
+     {
+      "sp": 1,
+      "en": "A camera gives a rich picture, but a picture is only numbers until software finds meaning in it. Cameras also depend on good light. Machine learning often helps to interpret images, and the machine learning lecture explains how that works.",
+      "jp": "カメラは豊かな画像をくれますが、画像はソフトウェアが意味を見つけるまで、ただの数字です。カメラは明るさにも左右されます。画像の解釈には機械学習がよく使われ、その仕組みは機械学習の講義で説明しています。"
+     },
+     {
+      "sp": 0,
+      "en": "How does a robot measure distance?",
+      "jp": "ロボットは、距離をどうやって測りますか？"
+     },
+     {
+      "sp": 1,
+      "en": "In several ways. Ultrasonic sensors send out sound and time the echo. Infrared and laser sensors send light and measure what returns. A spinning laser scanner measures many distances to draw an outline of the room. Each type has weak points, such as glass or shiny surfaces.",
+      "jp": "いくつかの方法があります。超音波センサーは、音を出してエコーの時間を測ります。赤外線やレーザーのセンサーは、光を出して戻ってくるものを測ります。回転するレーザースキャナーは、たくさんの距離を測り、部屋の輪郭を描きます。どの種類にも、ガラスやつやのある面など、苦手なものがあります。"
+     },
+     {
+      "sp": 0,
+      "en": "Now actuators. What kinds of motors are common?",
+      "jp": "では、アクチュエーターです。よく使われるモーターには、どんな種類がありますか？"
+     },
+     {
+      "sp": 1,
+      "en": "A DC motor spins freely and is simple. A stepper motor moves in small fixed steps. A servo is a motor with a sensor and a small controller, so you tell it an angle and it goes there. Gearboxes trade speed for strength.",
+      "jp": "直流モーターは、自由に回り、単純です。ステッピングモーターは、小さな決まった歩幅で動きます。サーボは、センサーと小さな制御装置を備えたモーターで、角度を指定するとそこまで動きます。ギアボックスは、速さと引き換えに力を強くします。"
+     },
+     {
+      "sp": 0,
+      "en": "What is noise?",
+      "jp": "ノイズとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Noise is random error in a measurement. Even if a sensor looks at a still object, the number jumps a little. Averaging several readings reduces noise, but it also makes the answer slower to react.",
+      "jp": "ノイズは、測定に混ざるランダムな誤差です。センサーが止まっているものを見ていても、数字は少し跳ねます。複数の読み取りを平均するとノイズは減りますが、答えの反応は遅くなります。"
+     },
+     {
+      "sp": 0,
+      "en": "And what is calibration?",
+      "jp": "では、キャリブレーションとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Calibration means measuring a sensor's steady errors and correcting them. For example, a gyroscope may report a small turn even when it is still. You measure that offset and subtract it. Noise is random, but this kind of error is steady, so it can be fixed.",
+      "jp": "キャリブレーションは、センサーの一定の誤差を測って補正することです。たとえば、ジャイロスコープは、止まっていても小さな回転を報告することがあります。そのずれを測って引きます。ノイズはランダムですが、この種の誤差は一定なので、直せます。"
+     },
+     {
+      "sp": 0,
+      "en": "So what is the summary?",
+      "jp": "では、まとめは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Sensors give imperfect numbers, and actuators give imperfect motion. Choose the right one for the job, filter the noise, calibrate the steady errors, and never trust one single reading too much.",
+      "jp": "センサーは不完全な数字を返し、アクチュエーターは不完全な動きをします。仕事に合ったものを選び、ノイズを取り除き、一定の誤差を補正し、一つの読み取りを信じすぎないことです。"
+     }
+    ]
+   },
+   {
+    "t": "第3講：フィードバック制御",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, what is the difference between open loop and closed loop?",
+      "jp": "ケン、開ループと閉ループの違いは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Open loop means you send a command and hope. For example, you run a motor at half power for two seconds and assume the robot moved one meter. Closed loop measures the result and corrects it. That idea is called feedback.",
+      "jp": "開ループは、命令を出して、あとは祈ることです。たとえば、モーターを半分の力で二秒間回し、ロボットが一メートル進んだと仮定します。閉ループは、結果を測って修正します。この考え方をフィードバックと呼びます。"
+     },
+     {
+      "sp": 0,
+      "en": "Why is open loop not enough?",
+      "jp": "なぜ開ループでは足りないのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Because the world changes. A slope, a heavy load, or a weak battery changes the result. Without measuring, the robot cannot know that it missed its target.",
+      "jp": "世界は変わるからです。坂、重い荷物、弱った電池があると、結果が変わります。測らなければ、ロボットは目標を外したことに気づけません。"
+     },
+     {
+      "sp": 0,
+      "en": "Can you give an everyday example?",
+      "jp": "日常の例はありますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Car cruise control. You set a speed. The car measures its real speed, compares it with the target, and gives more or less power. On a hill the car slows down, the gap grows, and the system adds power.",
+      "jp": "車のクルーズコントロールです。速度を設定します。車は実際の速度を測り、目標と比べ、力を増やしたり減らしたりします。坂では車が遅くなり、差が広がるので、システムが力を足します。"
+     },
+     {
+      "sp": 0,
+      "en": "What is that gap called?",
+      "jp": "その差は、何と呼ばれますか？"
+     },
+     {
+      "sp": 1,
+      "en": "It is called the error. It is the target value minus the measured value. A controller turns the error into a command. The goal is to push the error toward zero.",
+      "jp": "誤差と呼ばれます。目標値から測定値を引いたものです。制御器は、その誤差を命令に変えます。目標は、誤差をゼロに近づけることです。"
+     },
+     {
+      "sp": 0,
+      "en": "What is PID control, in plain words?",
+      "jp": "PID制御を、やさしい言葉で言うと何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "It is three simple ideas added together. P, for proportional, pushes in proportion to the error right now: big error, big push. I, for integral, adds up past error, so a small steady error is eventually fixed. D, for derivative, looks at how fast the error is changing and gently brakes before the robot overshoots.",
+      "jp": "三つの単純な考えを足し合わせたものです。比例のPは、今の誤差に比例して押します。誤差が大きければ、強く押します。積分のIは、過去の誤差を足し合わせるので、小さな一定の誤差も、いずれ直ります。微分のDは、誤差がどれだけ速く変わっているかを見て、行き過ぎる前にそっとブレーキをかけます。"
+     },
+     {
+      "sp": 0,
+      "en": "What can go wrong?",
+      "jp": "何がうまくいかなくなることがありますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Instability. If the push is too strong, the robot overshoots, then overshoots back, and swings more and more. Delay makes it worse, because the controller acts on old information. A slow sensor or a slow computer is like steering a car while only looking in the rear mirror.",
+      "jp": "不安定さです。押す力が強すぎると、ロボットは行き過ぎ、次に逆に行き過ぎ、揺れがどんどん大きくなります。遅れがあると悪化します。制御器が古い情報で動くからです。遅いセンサーや遅いコンピューターは、バックミラーだけを見て運転するようなものです。"
+     },
+     {
+      "sp": 0,
+      "en": "So how do people tune it?",
+      "jp": "では、どうやって調整するのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Start with a small proportional gain and raise it until the response is quick but not wild. Add derivative to calm the swing. Add a little integral to remove the steady error. Test with small steps and record the data. See the observability lecture for the habit of recording and plotting what a system does.",
+      "jp": "小さな比例ゲインから始め、反応が速くて荒くならない程度まで上げます。揺れを抑えるために微分を足します。一定の誤差を消すために、少しだけ積分を足します。小さな変化で試し、データを記録します。システムの動きを記録して図にする習慣は、オブザーバビリティの講義を見てください。"
+     },
+     {
+      "sp": 0,
+      "en": "What is the summary?",
+      "jp": "まとめは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Measure, compare, and correct. Proportional reacts now, integral fixes what is left over, and derivative calms things down. Watch out for delay and too much gain, because they cause oscillation.",
+      "jp": "測り、比べ、直します。比例は今に反応し、積分は残りを直し、微分は落ち着かせます。遅れと大きすぎるゲインには注意してください。振動の原因になります。"
+     }
+    ]
+   },
+   {
+    "t": "第4講：運動学と動き",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, what does kinematics mean?",
+      "jp": "ケン、運動学とは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Kinematics is the geometry of motion, without worrying about forces. It asks where each part is, and how moving the joints changes that.",
+      "jp": "運動学は、力は気にせずに、動きの幾何学を扱うものです。各部分がどこにあり、関節を動かすとそれがどう変わるかを問います。"
+     },
+     {
+      "sp": 0,
+      "en": "What are coordinates and frames?",
+      "jp": "座標と座標系とは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A coordinate frame is a set of axes with an origin, used to describe positions. A robot has many: one for the world, one for its base, one for its hand, and one for each camera. A big part of robotics is converting a point from one frame to another.",
+      "jp": "座標系は、原点と軸の組で、位置を表すために使います。ロボットには、世界用、土台用、手用、カメラごとのものなど、たくさんあります。ロボット工学の大きな部分は、ある点を一つの座標系から別の座標系に変換することです。"
+     },
+     {
+      "sp": 0,
+      "en": "What is a joint?",
+      "jp": "関節とは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A joint connects two links and lets them move. A revolute joint rotates, like an elbow. A prismatic joint slides, like a drawer. The number of independent ways a robot can move is called its degrees of freedom.",
+      "jp": "関節は、二つのリンクをつなぎ、動けるようにします。回転関節は、肘のように回ります。直動関節は、引き出しのように滑ります。ロボットが独立して動ける方向の数を、自由度と呼びます。"
+     },
+     {
+      "sp": 0,
+      "en": "What is forward kinematics?",
+      "jp": "順運動学とは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Given all the joint angles, find where the hand is. It is a direct calculation using the link lengths and the angles. For a factory arm, it answers the question: if the joints are set like this, where is the tool?",
+      "jp": "すべての関節の角度が分かっているとき、手がどこにあるかを求めます。リンクの長さと角度を使う、直接の計算です。工場のアームなら、関節がこう設定されたとき、道具はどこにあるか、に答えます。"
+     },
+     {
+      "sp": 0,
+      "en": "And inverse kinematics?",
+      "jp": "では、逆運動学は？"
+     },
+     {
+      "sp": 1,
+      "en": "It is the reverse. You want the hand at a certain point, so which joint angles do you need? This is harder. There may be several answers, one answer, or none, if the target is out of reach. Near some poses, called singularities, the arm loses the ability to move in some direction.",
+      "jp": "その逆です。手を、ある点に置きたいとき、どの関節角度が必要か、を求めます。これは難しいです。答えが複数あることも、一つのこともあり、目標が届かないなら、ないこともあります。特異点と呼ばれるいくつかの姿勢の近くでは、アームがある方向に動けなくなります。"
+     },
+     {
+      "sp": 0,
+      "en": "What is a trajectory?",
+      "jp": "軌道とは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A trajectory is a path in space plus timing. It is not enough to say go from A to B. You also need to say how fast, and how it speeds up and slows down. Smooth trajectories avoid jerks that shake the robot or wear out the gears.",
+      "jp": "軌道は、空間の中の経路に、時間を足したものです。AからBへ行け、と言うだけでは足りません。どのくらい速く、どう加速し、どう減速するかも必要です。滑らかな軌道は、ロボットを揺らしたり、ギアをすり減らしたりする急な動きを避けます。"
+     },
+     {
+      "sp": 0,
+      "en": "How do mobile robots move?",
+      "jp": "移動ロボットは、どう動きますか？"
+     },
+     {
+      "sp": 1,
+      "en": "A common design is differential drive: two wheels driven separately. The same speed goes straight, and different speeds make it turn. By adding up wheel movements from the encoders, the robot estimates its position. This is called odometry. But wheels slip, so the error grows over time.",
+      "jp": "よくある設計は差動駆動で、二つの車輪を別々に動かします。同じ速さなら直進し、速さが違えば曲がります。エンコーダーによる車輪の動きを足し合わせて、ロボットは自分の位置を推定します。これをオドメトリと呼びます。ただし車輪は滑るので、誤差は時間とともに増えます。"
+     },
+     {
+      "sp": 0,
+      "en": "What is the summary?",
+      "jp": "まとめは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Kinematics links the joint space to the real space. Forward is easy, and inverse is harder. Trajectories add time and smoothness. Mobile robots estimate their position from wheels, but they drift.",
+      "jp": "運動学は、関節の空間と、現実の空間を結びます。順運動学は易しく、逆運動学は難しいです。軌道は、時間と滑らかさを足します。移動ロボットは、車輪から位置を推定しますが、ずれていきます。"
+     }
+    ]
+   },
+   {
+    "t": "第5講：認識と計画",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, what is state estimation?",
+      "jp": "ケン、状態推定とは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A robot never knows its true state, such as position and speed, directly. It only has noisy measurements. State estimation combines a model of how the robot moves with those measurements to make the best possible guess.",
+      "jp": "ロボットは、位置や速度といった本当の状態を、直接は知りません。持っているのは、誤差のある測定だけです。状態推定は、ロボットがどう動くかのモデルと、その測定を組み合わせて、できる限り良い推測をします。"
+     },
+     {
+      "sp": 0,
+      "en": "How does filtering work?",
+      "jp": "フィルタリングは、どう働きますか？"
+     },
+     {
+      "sp": 1,
+      "en": "The idea is predict, then correct. Use the motion model to predict where the robot is now. Then compare with a sensor reading and blend the two, trusting each one in proportion to how reliable it is. A famous example is the Kalman filter, which does this blending with math for well behaved noise. Particle filters use many guesses instead.",
+      "jp": "考え方は、予測してから、修正することです。動きのモデルで、ロボットが今どこにいるかを予測します。次にセンサーの読み取りと比べて、二つを混ぜ、それぞれを信頼できる度合いに応じて信じます。有名な例がカルマンフィルターで、扱いやすい性質のノイズに対して、この混ぜ方を数学で行います。粒子フィルターは、代わりにたくさんの推測を使います。"
+     },
+     {
+      "sp": 0,
+      "en": "How do mapping and localization fit in?",
+      "jp": "地図作成と自己位置推定は、どう関わりますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Localization asks where am I on a known map. Mapping asks what does the world look like. Doing both at once, because you have neither, is called SLAM, short for simultaneous localization and mapping. It is a chicken and egg problem, solved by improving both gradually.",
+      "jp": "自己位置推定は、既知の地図の上で自分はどこか、を問います。地図作成は、世界はどんな形か、を問います。どちらも持っていないので同時に行うことを、SLAMと呼びます。同時の自己位置推定と地図作成の略です。これは、卵と鶏の問題で、両方を少しずつ良くして解きます。"
+     },
+     {
+      "sp": 0,
+      "en": "Can you give an everyday example?",
+      "jp": "日常の例はありますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Take a robot vacuum again. On the first run it builds an outline of the rooms. Later it uses that map to know where it is and which parts it has already cleaned. If you carry it to another room, it has to localize itself again.",
+      "jp": "もう一度、ロボット掃除機を例にします。最初の運転で、部屋の輪郭を作ります。その後は、その地図で、自分の場所と、掃除済みの場所を知ります。別の部屋に持って行くと、自己位置を改めて推定し直す必要があります。"
+     },
+     {
+      "sp": 0,
+      "en": "How does path planning work?",
+      "jp": "経路計画は、どう働きますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Represent space as a map of free and blocked areas, then search for a route. Grid search methods like A star find a short route. See the algorithms lecture for how graph search works. For arms with many joints, random sampling often works better. Then a local planner reacts to sudden obstacles.",
+      "jp": "空間を、通れる場所と通れない場所の地図で表し、経路を探索します。A スターのような格子の探索法は、短い経路を見つけます。グラフ探索の仕組みは、アルゴリズムの講義を見てください。関節の多いアームでは、ランダムな標本抽出のほうがよく働くことが多いです。そして局所的な計画が、急な障害物に反応します。"
+     },
+     {
+      "sp": 0,
+      "en": "What about choosing behavior?",
+      "jp": "行動の選択は、どうしますか？"
+     },
+     {
+      "sp": 1,
+      "en": "A state machine has named states, such as search, approach, and grab, plus rules for moving between them. It is clear, but it can become tangled as it grows. A behavior tree arranges behaviors as a tree of checks and actions, tried in order, which is easier to grow and reuse.",
+      "jp": "状態機械は、探す、近づく、つかむ、といった名前のついた状態と、その間を移る規則を持ちます。分かりやすいですが、大きくなるともつれやすいです。ビヘイビアツリーは、行動を確認と動作の木として並べ、順に試します。広げたり再利用したりしやすいです。"
+     },
+     {
+      "sp": 0,
+      "en": "Why use simulation?",
+      "jp": "なぜシミュレーションを使うのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Real robots are slow to test, costly, and can break things. In simulation you can run thousands of cases, repeat them exactly, and try dangerous situations safely. But a simulator is only a model, so it is never perfectly real.",
+      "jp": "実際のロボットは、試すのが遅く、お金がかかり、ものを壊すこともあります。シミュレーションなら、何千もの場合を実行し、正確に繰り返し、危険な状況も安全に試せます。ただしシミュレーターはモデルにすぎないので、完全に現実と同じにはなりません。"
+     },
+     {
+      "sp": 0,
+      "en": "What is the summary?",
+      "jp": "まとめは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Estimate your state by predicting and correcting. Build maps while localizing. Plan paths by search. Organize behavior with state machines or trees. And test first in simulation.",
+      "jp": "予測と修正で、状態を推定します。自己位置を推定しながら、地図を作ります。探索で経路を計画します。状態機械や木で、行動を整理します。そして、まずシミュレーションで試します。"
+     }
+    ]
+   },
+   {
+    "t": "第6講：ソフトウェアと安全",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, what are real-time constraints?",
+      "jp": "ケン、リアルタイム制約とは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A real-time system must finish a job before a deadline, every single time. A control loop might need to run a thousand times a second. Being late is a bug, even if the answer is correct. What matters is not the average speed but the worst case.",
+      "jp": "リアルタイムのシステムは、毎回必ず、締め切りまでに仕事を終えなければなりません。制御の循環は、一秒に千回動く必要があるかもしれません。答えが正しくても、遅れればバグです。大切なのは、平均の速さではなく、最悪の場合です。"
+     },
+     {
+      "sp": 0,
+      "en": "Can a normal operating system do that?",
+      "jp": "ふつうのオペレーティングシステムでできますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Often not alone. A general system may pause your task to do other work. So the fastest loops run on small controllers or on systems with real-time scheduling. See the OS lecture for how scheduling works, and the Linux lecture for the real-time options.",
+      "jp": "単独では、できないことが多いです。汎用のシステムは、他の仕事をするために、あなたの処理を止めることがあります。そのため、最も速い循環は、小さな制御装置や、リアルタイムのスケジューリングを持つシステムで動かします。スケジューリングの仕組みはOSの講義を、リアルタイムの選択肢はLinuxの講義を見てください。"
+     },
+     {
+      "sp": 0,
+      "en": "How is robot software organized?",
+      "jp": "ロボットのソフトウェアは、どう構成されますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Robot frameworks split the program into many small programs, often called nodes, each doing one job, such as reading a camera or planning a path. They pass messages to each other, often by publishing to named topics. It is like a small distributed system, so the networking lecture and the system design lecture have related ideas. Fast loops often use Rust or C plus plus, and quick tests use Python.",
+      "jp": "ロボットのフレームワークは、プログラムをたくさんの小さなプログラムに分けます。多くはノードと呼ばれ、カメラを読む、経路を計画する、といった一つの仕事をします。互いにメッセージを渡し合い、名前のついたトピックへの発行がよく使われます。小さな分散システムのようなものなので、ネットワークの講義とシステム設計の講義に関連する考え方があります。速い循環にはRustやC++がよく使われ、素早い試験にはPythonが使われます。"
+     },
+     {
+      "sp": 0,
+      "en": "What about classical control versus learning-based control?",
+      "jp": "古典的な制御と、学習による制御は、どう違いますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Classical control uses models and math, with clear guarantees, so you can analyze stability. Learning-based control learns from data and can handle messy things like vision, but its behavior is harder to predict and prove. Many systems mix them: learning for perception, and classical control for the low level loops.",
+      "jp": "古典的な制御は、モデルと数学を使い、保証が明確なので、安定性を分析できます。学習による制御は、データから学び、視覚のような乱雑なものを扱えますが、振る舞いは予測や証明が難しくなります。多くのシステムは両方を混ぜます。認識には学習、低いレベルの循環には古典的な制御です。"
+     },
+     {
+      "sp": 0,
+      "en": "Where do AI models fit?",
+      "jp": "AIモデルは、どこに入りますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Machine learning interprets images and sounds. A large language model can turn a spoken request into a plan, and an agent can choose tools and steps. But they can be wrong, so their output must pass through checks and limits before it reaches the motors. See the LLM lecture and the agent lecture.",
+      "jp": "機械学習は、画像や音を解釈します。大規模言語モデルは、話された依頼を計画に変えられ、エージェントは、道具や手順を選べます。しかし間違うことがあるので、出力はモーターに届く前に、確認と制限を通さなければなりません。LLMの講義とエージェントの講義を見てください。"
+     },
+     {
+      "sp": 0,
+      "en": "How do you design for safety?",
+      "jp": "安全は、どう設計しますか？"
+     },
+     {
+      "sp": 1,
+      "en": "In layers. A hardware emergency stop cuts power no matter what the software does. Limits on speed, force, and workspace restrict what the robot can do at all. Sensors detect people, and the robot slows or stops. Design for failure, so that when something breaks, the safe state is the default. See the safe design lecture.",
+      "jp": "層にします。ハードウェアの非常停止は、ソフトウェアが何をしていても電源を切ります。速度、力、作業範囲の制限は、ロボットにできること自体を狭めます。センサーが人を検知し、ロボットは減速するか止まります。故障を前提に設計し、何かが壊れたとき、安全な状態が初期の状態になるようにします。安全設計の講義を見てください。"
+     },
+     {
+      "sp": 0,
+      "en": "How should we test a robot?",
+      "jp": "ロボットは、どうテストしますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Test in simulation first, then on the real robot step by step. Lift the wheels off the ground, run slowly, keep a hand on the emergency stop, then try a fenced area, and only then the real world. Automated checks matter too, so see the testing lecture. Record logs from every run.",
+      "jp": "まずシミュレーションで試し、次に実機で、段階的に進めます。車輪を地面から浮かせ、ゆっくり動かし、手を非常停止に添え、次に柵で囲った場所で試し、最後に現実の場所です。自動化された確認も大切なので、テストの講義を見てください。どの実行でも、ログを記録します。"
+     },
+     {
+      "sp": 0,
+      "en": "What is the summary of this whole course?",
+      "jp": "この講義全体のまとめは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A robot senses, plans, and acts in a loop. Feedback keeps it accurate, estimation handles uncertainty, and planning chooses what to do. Real-time software keeps the loop on time, AI models help with perception and goals, and layered safety protects people. Test in simulation first, then carefully in the world.",
+      "jp": "ロボットは、循環の中で、感じ、計画し、動きます。フィードバックが正確さを保ち、推定が不確かさを扱い、計画が何をするかを選びます。リアルタイムのソフトウェアが循環を時間どおりに保ち、AIモデルが認識と目標を助け、層になった安全が人を守ります。まずシミュレーションで、次に慎重に現実で試してください。"
+     }
+    ]
+   }
+  ]
+ }
+]

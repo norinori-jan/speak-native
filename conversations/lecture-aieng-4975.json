@@ -1,0 +1,526 @@
+[
+ {
+  "id": "lecture-aieng",
+  "ic": "🧠",
+  "n": "AIエンジニアリング講義：評価・RAG・運用（やさしい→難しい）",
+  "hint": "Lecture style on AI engineering: Ken teaches Mia how to move from a model demo to a product, with prompts, retrieval, evaluation, operations and safety, linking to the LLM, agent, machine learning, data platform, NoSQL, API, testing, observability, DevOps, safe design, privacy, law and security operations lectures",
+  "level": 4,
+  "keywords": [
+   "script",
+   "lecture",
+   "coding"
+  ],
+  "d": [
+   {
+    "t": "第1講：デモからプロダクトへ",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, I built a chatbot demo with a model. Is that already AI engineering?",
+      "jp": "ケン、モデルを使ってチャットボットのデモを作りました。それはもうAIエンジニアリングですか？"
+     },
+     {
+      "sp": 1,
+      "en": "It's a good start, but not quite. AI engineering is the work of turning a model into a reliable product. The model is one part, and the system around it matters just as much.",
+      "jp": "良い出発点ですが、まだ少し違います。AIエンジニアリングは、モデルを信頼できるプロダクトに変える仕事です。モデルは一部で、その周りのシステムも、同じくらい重要です。"
+     },
+     {
+      "sp": 0,
+      "en": "What is in the system around the model?",
+      "jp": "モデルの周りのシステムには、何があるのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Input handling, prompts, data access, checks on the output, logging, and a way to measure quality. Think of the model as an engine. A car also needs brakes, a dashboard, and a seat belt.",
+      "jp": "入力の処理、プロンプト、データへのアクセス、出力のチェック、ログ、そして品質を測る方法です。モデルをエンジンだと考えてください。車には、ブレーキ、計器、シートベルトも必要です。"
+     },
+     {
+      "sp": 0,
+      "en": "Why do demos fail in real life?",
+      "jp": "なぜデモは、現実の場面で失敗するのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A demo shows a few happy examples. Real users type strange things, ask about facts the system doesn't have, and use it every day. Model output varies, so rare failures show up once you have many users.",
+      "jp": "デモは、うまくいく例をいくつか見せるだけです。本物の利用者は、変なことを入力し、システムが持たない事実を尋ね、毎日使います。モデルの出力はばらつくので、利用者が増えると、まれな失敗が表に出ます。"
+     },
+     {
+      "sp": 0,
+      "en": "So what is different from normal software?",
+      "jp": "では、普通のソフトウェアと何が違うのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Normal code gives the same output for the same input. A model gives answers that are likely, not guaranteed. So we design for mistakes, with checks, fallbacks, and tests that accept some uncertainty. See the LLM lecture for how models produce text.",
+      "jp": "普通のコードは、同じ入力に同じ出力を返します。モデルは、確からしい答えを返しますが、保証はありません。そこで、間違いを前提に、チェック、代替手段、ある程度の不確かさを許すテストを設計します。モデルが文章を作る仕組みは、LLM講義を見てください。"
+     },
+     {
+      "sp": 0,
+      "en": "Can you give me an everyday example?",
+      "jp": "日常的な例を、教えてもらえますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Take a support assistant for an online shop. In the demo it answers three questions nicely. In production it must know the real return policy, avoid inventing discounts, pass hard cases to a person, and keep a record of what it said.",
+      "jp": "ネットショップの、サポートアシスタントを考えます。デモでは、三つの質問にうまく答えます。本番では、本当の返品ルールを知り、ありもしない割引を作らず、難しい件を人に引き継ぎ、何と答えたかを記録しなければなりません。"
+     },
+     {
+      "sp": 0,
+      "en": "Who does this work? Only model experts?",
+      "jp": "この仕事は、誰がするのですか？モデルの専門家だけですか？"
+     },
+     {
+      "sp": 1,
+      "en": "No. It mixes software engineering, data work, and product thinking. Training models is the job of machine learning, as in the machine learning lecture, but most teams use an existing model and focus on the system around it.",
+      "jp": "いいえ。ソフトウェア工学、データの仕事、プロダクトの考え方が混ざります。モデルを訓練するのは機械学習の仕事で、機械学習講義にあるとおりですが、多くのチームは、既存のモデルを使い、その周りのシステムに集中します。"
+     },
+     {
+      "sp": 0,
+      "en": "What should I decide first?",
+      "jp": "最初に、何を決めるべきですか？"
+     },
+     {
+      "sp": 1,
+      "en": "The job and what good means. Who is the user, what counts as a correct answer, and what does a wrong answer cost? A bad movie suggestion is cheap. A wrong medical hint is not.",
+      "jp": "仕事の内容と、良いとは何かです。利用者は誰か、何が正解か、間違いのコストはいくらか。映画のおすすめを外しても、安く済みます。医療の助言を間違えると、そうはいきません。"
+     },
+     {
+      "sp": 0,
+      "en": "Can you summarize this lecture?",
+      "jp": "この講義を、まとめてもらえますか？"
+     },
+     {
+      "sp": 1,
+      "en": "A demo proves it can work once. A product proves it works reliably, safely, and at a fair cost. AI engineering is the system, the tests, and the operations that make that true.",
+      "jp": "デモは、一度うまくいくことを示します。プロダクトは、確実に、安全に、適正なコストで動くことを示します。AIエンジニアリングは、それを実現するシステム、テスト、運用のことです。"
+     }
+    ]
+   },
+   {
+    "t": "第2講：インターフェースとしてのプロンプト",
+    "l": [
+     {
+      "sp": 0,
+      "en": "What is a prompt, really?",
+      "jp": "プロンプトとは、本当は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "It's the input you give the model, made of instructions, examples, and data. Treat it as an interface, like the signature of a function. Clear inputs lead to more predictable outputs.",
+      "jp": "モデルに渡す入力で、指示、例、データでできています。関数の仕様のような、インターフェースとして扱ってください。入力が明確なほど、出力は予測しやすくなります。"
+     },
+     {
+      "sp": 0,
+      "en": "What makes a prompt good?",
+      "jp": "良いプロンプトは、何が違うのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "State the role, the task, the format, and the limits. Show one or two examples of what you want. And say what to do when information is missing, for example, say that you don't know.",
+      "jp": "役割、仕事、形式、制限を書きます。望む例を、一つか二つ見せます。そして、情報が足りないときにどうするか、たとえば、分からないと言うことも、書いておきます。"
+     },
+     {
+      "sp": 0,
+      "en": "What is structured output?",
+      "jp": "構造化出力とは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "It means asking the model to answer in a fixed shape, such as named fields in a common data format. Then your program can read the answer reliably instead of guessing from free text.",
+      "jp": "モデルに、決まった形で答えさせることです。たとえば、一般的なデータ形式で、名前付きの項目にします。すると、プログラムは自由な文章から推測せず、確実に答えを読めます。"
+     },
+     {
+      "sp": 0,
+      "en": "Can the model still break the format?",
+      "jp": "それでもモデルは、形式を崩すことがありますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Yes, sometimes. So you check the output against the expected shape, and retry or repair it if it fails. Never pass raw model text straight into another system. See the API lecture for why clear contracts matter.",
+      "jp": "はい、時々あります。ですから、出力を期待する形と照らして確認し、失敗したら、再試行や修復をします。モデルの生の文章を、そのまま別のシステムに渡してはいけません。明確な約束事が大切な理由は、API講義を見てください。"
+     },
+     {
+      "sp": 0,
+      "en": "What is a context window?",
+      "jp": "コンテキストウィンドウとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "It's the amount of text the model can consider at once. It counts your instructions, the data, the conversation, and even its own answer. Text is counted in tokens, which are small pieces of words.",
+      "jp": "モデルが、一度に考慮できる文章の量です。あなたの指示、データ、会話、そしてモデル自身の答えまで数えます。文章は、単語の小さな断片である、トークンで数えます。"
+     },
+     {
+      "sp": 0,
+      "en": "Then why not put everything in?",
+      "jp": "では、全部入れてしまってはどうですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Cost and delay grow with length, and quality can drop when the key detail is buried in a long pile. It's like handing a coworker a thousand pages when two pages would do.",
+      "jp": "長さに応じて、コストと待ち時間が増えますし、大事な点が長い文章に埋もれると、品質も下がりえます。二ページで足りるのに、同僚に千ページ渡すようなものです。"
+     },
+     {
+      "sp": 0,
+      "en": "How do I balance cost, speed, and quality?",
+      "jp": "コスト、速度、品質は、どう釣り合わせますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Keep prompts short, send only relevant data, and limit the answer length. Use a small model for easy tasks and a stronger one for hard tasks. Stream the answer so users see words early. And measure before you tune.",
+      "jp": "プロンプトを短くし、関係あるデータだけを送り、答えの長さを制限します。簡単な仕事には小さなモデル、難しい仕事には強いモデルを使います。答えをストリーム表示し、利用者が早く言葉を見られるようにします。そして、調整の前に測ります。"
+     },
+     {
+      "sp": 0,
+      "en": "Can you summarize this lecture?",
+      "jp": "この講義を、まとめてもらえますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Treat prompts as interfaces: clear, structured, and validated. Spend your context on what matters. Every token costs time and money, so choose the model and the size for each task.",
+      "jp": "プロンプトは、明確で、構造があり、検証されたインターフェースとして扱います。コンテキストは、大事なことに使います。トークンはすべて、時間とお金がかかるので、仕事ごとにモデルと大きさを選びます。"
+     }
+    ]
+   },
+   {
+    "t": "第3講：RAG、検索で答えを支える",
+    "l": [
+     {
+      "sp": 0,
+      "en": "What is RAG?",
+      "jp": "RAGとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "It stands for retrieval augmented generation. Before answering, the system searches your own documents and gives the best passages to the model. So the answer can use fresh or private facts the model never learned.",
+      "jp": "検索拡張生成の略です。答える前に、システムが自分たちの文書を検索し、最も良い部分をモデルに渡します。だから、モデルが学んでいない、新しい事実や社内の事実を、答えに使えます。"
+     },
+     {
+      "sp": 0,
+      "en": "Why not just train the model on my documents?",
+      "jp": "自分の文書でモデルを訓練すれば、いいのではないですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Training is slow and costly, and it's hard to update or delete one fact. With retrieval you can change the documents at any time, and you can show where an answer came from.",
+      "jp": "訓練は、時間もお金もかかり、一つの事実だけを更新したり消したりするのも難しいです。検索なら、文書をいつでも変えられ、答えの出どころも示せます。"
+     },
+     {
+      "sp": 0,
+      "en": "How are documents prepared?",
+      "jp": "文書は、どう準備しますか？"
+     },
+     {
+      "sp": 1,
+      "en": "First you split them into chunks, which are small pieces of a few paragraphs. Chunks that are too big mix topics, and chunks that are too small lose context. Splitting along headings and keeping a little overlap helps.",
+      "jp": "まず、数段落ほどの小さな断片である、チャンクに分けます。大きすぎると話題が混ざり、小さすぎると文脈が失われます。見出しで分け、少し重ねると、うまくいきます。"
+     },
+     {
+      "sp": 0,
+      "en": "What are embeddings?",
+      "jp": "埋め込みとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "An embedding turns text into a list of numbers that captures its meaning. Texts with similar meaning get nearby numbers. Chunks and questions are both converted, and the system finds the nearest chunks. That is vector search.",
+      "jp": "埋め込みは、文章を、意味をとらえた数字の並びに変えます。意味が近い文章は、近い数字になります。チャンクと質問の両方を変換し、最も近いチャンクを探します。これがベクトル検索です。"
+     },
+     {
+      "sp": 0,
+      "en": "Is vector search enough?",
+      "jp": "ベクトル検索だけで、足りますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Not always. It's good at meaning but can miss exact words, like product codes or names. Hybrid search combines it with keyword search. For storage choices, see the data platform lecture and the NoSQL lecture.",
+      "jp": "いつもは足りません。意味には強いですが、製品コードや名前のような、正確な言葉を逃すことがあります。ハイブリッド検索は、キーワード検索と組み合わせます。保存先の選び方は、データ基盤講義とNoSQL講義を見てください。"
+     },
+     {
+      "sp": 0,
+      "en": "What is reranking, and what about citing sources?",
+      "jp": "リランキングとは何ですか？出典の表示は、どうですか？"
+     },
+     {
+      "sp": 1,
+      "en": "First you fetch many candidates quickly, then a slower, smarter model reorders them and keeps the best few. That improves precision. Then you ask the model to point to the chunk behind each claim, so users can check it.",
+      "jp": "まず、多くの候補を素早く取り、次に、遅いが賢いモデルが並べ替え、上位の少数を残します。精度が上がります。そして、各主張の根拠となるチャンクを示させ、利用者が確かめられるようにします。"
+     },
+     {
+      "sp": 0,
+      "en": "Where does RAG go wrong?",
+      "jp": "RAGは、どこで失敗しますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Three common places. Bad retrieval, where the right passage never arrives. Stale data, where old documents were never refreshed. And over-trusting, where the model sounds sure even if the passages don't answer the question. Test retrieval on its own, refresh data on a schedule, and allow the answer not found.",
+      "jp": "よくある所は三つです。悪い検索で、正しい部分が届かない。古いデータで、古い文書が更新されていない。そして、過信で、部分が質問に答えていなくても、モデルが自信ありげに話す。検索を単独でテストし、データを定期的に更新し、見つからないという答えも許します。"
+     },
+     {
+      "sp": 0,
+      "en": "Can you summarize this lecture?",
+      "jp": "この講義を、まとめてもらえますか？"
+     },
+     {
+      "sp": 1,
+      "en": "RAG gives the model the right facts at the right time. Quality depends on chunking, good search, and honest citations. Most failures are retrieval and data problems, not model problems.",
+      "jp": "RAGは、適切な時に、適切な事実をモデルに渡します。品質は、チャンク分け、良い検索、誠実な出典にかかっています。失敗の多くは、モデルの問題ではなく、検索とデータの問題です。"
+     }
+    ]
+   },
+   {
+    "t": "第4講：評価、良さを測る",
+    "l": [
+     {
+      "sp": 0,
+      "en": "How do I know my AI feature is good?",
+      "jp": "AI機能が良いかどうかは、どう分かりますか？"
+     },
+     {
+      "sp": 1,
+      "en": "You measure it. Without evaluation you only have feelings. Start by collecting real example questions and describing what a good answer looks like. That collection is your test set.",
+      "jp": "測ります。評価がなければ、感覚しかありません。まず、本物の質問例を集め、良い答えがどんなものかを書きます。その集まりが、テストセットです。"
+     },
+     {
+      "sp": 0,
+      "en": "What is a golden answer?",
+      "jp": "ゴールデンアンサーとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "It's a trusted reference answer, written or approved by a person. You compare the system's output with it. For open tasks, a golden answer may be a checklist of facts that must appear.",
+      "jp": "人が書いたか承認した、信頼できる基準の答えです。システムの出力を、それと比べます。自由度の高い仕事では、必ず入るべき事実のチェックリストが、ゴールデンアンサーになることもあります。"
+     },
+     {
+      "sp": 0,
+      "en": "Can another model grade the answers?",
+      "jp": "別のモデルが、答えを採点できますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Yes, that's called LLM-as-judge. A strong model scores outputs against a written rubric. It's cheap and fast, so it scales well.",
+      "jp": "はい、LLMを審査員にする方法です。強いモデルが、書かれた採点基準に沿って、出力を採点します。安く速いので、規模を広げやすいです。"
+     },
+     {
+      "sp": 0,
+      "en": "What are its limits?",
+      "jp": "その限界は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Judges can favor longer answers, favor their own style, be inconsistent, and miss subtle errors. So check the judge against human labels first, and keep a sample under human review.",
+      "jp": "審査員は、長い答えを好んだり、自分の文体を好んだり、一貫しなかったり、微妙な間違いを見逃したりします。ですから、まず審査員を人の評価と照らし、一部は人の目で確認し続けます。"
+     },
+     {
+      "sp": 0,
+      "en": "How does this connect to testing?",
+      "jp": "これは、テストとどうつながりますか？"
+     },
+     {
+      "sp": 1,
+      "en": "It works like regression tests. Whenever you change a prompt, a model, or the data, you run the whole test set and compare with before. If a score drops, you catch it before users do. See the testing lecture for the general habit.",
+      "jp": "回帰テストのように働きます。プロンプト、モデル、データを変えるたびに、テストセット全体を走らせ、前と比べます。点数が下がれば、利用者より先に気づけます。一般的な習慣は、テスト講義を見てください。"
+     },
+     {
+      "sp": 0,
+      "en": "What about offline versus online evaluation?",
+      "jp": "オフライン評価とオンライン評価は、どうですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Offline means fixed test sets before release. It's repeatable and safe. Online means real traffic: thumbs up or down, user edits, complaints, task completion, and A and B tests. Offline protects you, and online tells you the truth about users.",
+      "jp": "オフラインは、公開前に固定のテストセットで行い、再現でき、安全です。オンラインは、実際の利用で、評価ボタン、利用者の修正、苦情、作業の完了、ABテストなどを見ます。オフラインは身を守り、オンラインは利用者の真実を教えてくれます。"
+     },
+     {
+      "sp": 0,
+      "en": "Can you give me an everyday example?",
+      "jp": "日常的な例を、教えてもらえますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Say you build a meeting-note summarizer. Collect fifty meetings, write what each summary must contain, score with a rubric, and have a person review ten. Then every prompt change is compared on that same set.",
+      "jp": "会議メモの要約ツールを作るとします。会議を五十件集め、各要約に必要な内容を書き、採点基準で採点し、十件は人が確認します。以後、プロンプトを変えるたびに、同じセットで比べます。"
+     },
+     {
+      "sp": 0,
+      "en": "Can you summarize this lecture?",
+      "jp": "この講義を、まとめてもらえますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Build a test set from real cases, compare against trusted answers, use model judges with care, and keep humans in the loop. Run it on every change, and watch real usage too.",
+      "jp": "本物の事例でテストセットを作り、信頼できる答えと比べ、モデルの審査員は慎重に使い、人も関わらせ続けます。変更のたびに走らせ、実際の利用も見ます。"
+     }
+    ]
+   },
+   {
+    "t": "第5講：運用、品質とコストを保つ",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Once the product is live, what should I watch?",
+      "jp": "公開した後は、何を見ればいいですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Quality, cost, delay, and errors. Quality signals include user feedback, failed output checks, and sampled reviews. For the general approach of logs, metrics, and traces, see the observability lecture.",
+      "jp": "品質、コスト、遅延、エラーです。品質の手がかりは、利用者の反応、出力チェックの失敗、抜き取りレビューなどです。ログ、メトリクス、トレースの一般的な考え方は、オブザーバビリティ講義を見てください。"
+     },
+     {
+      "sp": 0,
+      "en": "What does tracing look like for AI?",
+      "jp": "AIでは、トレースはどんな形ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A trace records each step of one request: the prompt, the retrieved chunks, tool calls, the answer, the time, and the tokens used. When a bad answer appears, you can replay it and see which step failed.",
+      "jp": "一つのリクエストの各段階を記録します。プロンプト、取り出したチャンク、ツールの呼び出し、答え、時間、使ったトークンです。悪い答えが出たとき、再現して、どの段階が失敗したかを見られます。"
+     },
+     {
+      "sp": 0,
+      "en": "How can I cut cost and delay?",
+      "jp": "コストと遅延は、どう減らせますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Use caching, which means reusing answers or partial work for repeated requests. Batch jobs where you can, and limit tokens. But cache carefully, because a cached answer can be stale, or private to one user.",
+      "jp": "キャッシュを使います。繰り返しのリクエストに、答えや途中の結果を再利用することです。可能なら、まとめて処理し、トークンを制限します。ただし、キャッシュは慎重に。古くなったり、特定の利用者だけのものだったりしえます。"
+     },
+     {
+      "sp": 0,
+      "en": "What about rate limits?",
+      "jp": "レート制限は、どうですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Providers cap how many requests you can send per minute. So add queues, retries with waiting time, and per-user limits, so one user can't burn the whole budget.",
+      "jp": "提供元は、一分あたりに送れるリクエスト数に上限を設けます。そこで、待ち行列、待ち時間を置いた再試行、利用者ごとの上限を加え、一人が予算を使い切らないようにします。"
+     },
+     {
+      "sp": 0,
+      "en": "What are fallbacks and model routing?",
+      "jp": "フォールバックとモデルルーティングとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "If the main model fails or is slow, you fall back to another model or a simple safe answer. Model routing sends easy requests to cheap models and hard ones to stronger models. Measure that routing doesn't hurt quality.",
+      "jp": "主なモデルが失敗したり遅かったりしたら、別のモデルや、簡単で安全な答えに切り替えます。モデルルーティングは、簡単な依頼を安いモデルへ、難しい依頼を強いモデルへ送ります。ルーティングが品質を損なわないか、測ってください。"
+     },
+     {
+      "sp": 0,
+      "en": "What should I version?",
+      "jp": "何を、バージョン管理すべきですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Prompts, model choices, settings, and the data index, just like code. Then you can say which version produced an answer, and roll back if needed. The DevOps lecture covers release habits like this.",
+      "jp": "プロンプト、モデルの選択、設定、データの索引を、コードと同じように管理します。すると、どの版が答えを出したか言え、必要なら戻せます。こうしたリリースの習慣は、DevOps講義が扱います。"
+     },
+     {
+      "sp": 0,
+      "en": "How do I keep agents under control?",
+      "jp": "エージェントは、どう制御しますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Agents take many steps and use tools, so small errors add up. Add guardrails: a list of allowed actions, step limits, budget limits, and human approval for risky actions like payments or deletion. See the agent lecture for the basics.",
+      "jp": "エージェントは、多くの段階を踏み、ツールを使うので、小さな誤りが積み重なります。ガードレールを加えます。許可する操作の一覧、段数の上限、予算の上限、支払いや削除のような危険な操作への、人の承認です。基本は、エージェント講義を見てください。"
+     },
+     {
+      "sp": 0,
+      "en": "Can you summarize this lecture?",
+      "jp": "この講義を、まとめてもらえますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Watch quality and cost together, trace every step, cache and route wisely, version everything, and give agents limits and human checks. Operations is how a good launch stays good.",
+      "jp": "品質とコストを一緒に見て、すべての段階を追跡し、賢くキャッシュとルーティングをし、すべてを版管理し、エージェントには制限と人の確認を与えます。運用とは、良い公開を、良いまま保つ方法です。"
+     }
+    ]
+   },
+   {
+    "t": "第6講：安全とガバナンス、小さなチームの道筋",
+    "l": [
+     {
+      "sp": 0,
+      "en": "What is prompt injection?",
+      "jp": "プロンプトインジェクションとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "It's text that tries to give the model new instructions, hidden in a web page, an email, or a document the system reads. The model may follow it, because it can't always tell data from commands. As a defender, assume it will happen.",
+      "jp": "システムが読む、ウェブページ、メール、文書に隠された、モデルに新しい指示を与えようとする文章です。モデルは、データと命令を常に区別できないので、従ってしまうことがあります。守る側は、必ず起きると考えてください。"
+     },
+     {
+      "sp": 0,
+      "en": "How do I defend against it?",
+      "jp": "どう防ぎますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Use layers. Keep untrusted text separated and labeled, limit what the model is able to do, and check the outputs. Never rely only on a prompt that says to ignore bad instructions, because that alone is weak.",
+      "jp": "層で守ります。信頼できない文章を、分けてラベルを付け、モデルにできることを制限し、出力を確認します。悪い指示を無視せよというプロンプトだけに頼ってはいけません。それだけでは弱いのです。"
+     },
+     {
+      "sp": 0,
+      "en": "What about data leakage?",
+      "jp": "データの漏えいは、どうですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A model may reveal secrets placed in its prompt, or show one user's data to another. So keep secrets out of prompts, filter retrieval by each user's permissions, and mask sensitive fields in logs.",
+      "jp": "モデルは、プロンプトに入れた秘密を明かしたり、ある利用者のデータを別の利用者に見せたりすることがあります。ですから、秘密をプロンプトに入れず、検索を利用者ごとの権限で絞り、ログの機微な項目を隠します。"
+     },
+     {
+      "sp": 0,
+      "en": "How should I set permissions for tools?",
+      "jp": "ツールの権限は、どう設定しますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Use least privilege. Give each tool only the access it needs, read-only where possible, and run it with the user's own rights, not a super account. Ask for approval before actions that change things. See the safe design lecture for the principle.",
+      "jp": "最小権限にします。各ツールに、必要なアクセスだけを与え、可能なら読み取り専用にし、強力なアカウントではなく、利用者自身の権限で動かします。変更を伴う操作の前には、承認を求めます。原則は、安全設計講義を見てください。"
+     },
+     {
+      "sp": 0,
+      "en": "What about privacy and retention?",
+      "jp": "プライバシーと保存期間は、どうですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Collect only what you need, tell users clearly, decide how long prompts and logs are kept, and delete them on schedule. Also check how your provider may use the data. See the privacy lecture and the law lecture for the rules.",
+      "jp": "必要なものだけを集め、利用者にはっきり伝え、プロンプトとログを残す期間を決め、予定どおりに消します。提供元がデータをどう使えるかも確認します。ルールは、プライバシー講義と法律講義を見てください。"
+     },
+     {
+      "sp": 0,
+      "en": "How do I handle an incident?",
+      "jp": "事故が起きたら、どう対応しますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Have a plan before it happens. Detect it, switch off the risky feature or tool, contain the damage, investigate with traces, fix it, add a test so it can't return, and tell the affected people. The security operations lecture covers this process in general.",
+      "jp": "起きる前に、計画を持ちます。検知し、危険な機能やツールを止め、被害を抑え、トレースで調べ、直し、再発しないようテストを足し、影響を受けた人に伝えます。この流れの一般論は、セキュリティ運用講義が扱います。"
+     },
+     {
+      "sp": 0,
+      "en": "What is a practical roadmap for a small team?",
+      "jp": "小さなチームの、現実的な道筋は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Start with one narrow use case. Build a small test set, log everything safely, and add retrieval only if you need it. Set cost limits, add human review, and then grow step by step. Keep a short checklist and review it often.",
+      "jp": "狭い一つの用途から始めます。小さなテストセットを作り、すべてを安全に記録し、必要なときだけ検索を足します。コスト上限を決め、人のレビューを加え、段階的に広げます。短いチェックリストを持ち、よく見直します。"
+     },
+     {
+      "sp": 0,
+      "en": "Can you summarize this whole course?",
+      "jp": "この講座全体を、まとめてもらえますか？"
+     },
+     {
+      "sp": 1,
+      "en": "A good AI product is a system: clear prompts, grounded data, honest evaluation, careful operations, and layered safety. Start small, measure everything, and let people stay in charge of risky decisions.",
+      "jp": "良いAIプロダクトは、システムです。明確なプロンプト、根拠あるデータ、誠実な評価、丁寧な運用、層になった安全です。小さく始め、すべてを測り、危険な判断は、人が握り続けます。"
+     }
+    ]
+   }
+  ]
+ }
+]

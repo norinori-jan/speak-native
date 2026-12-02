@@ -1,0 +1,526 @@
+[
+ {
+  "id": "lecture-browser",
+  "ic": "🌐",
+  "n": "ブラウザの仕組み講義：URLから画面まで（やさしい→難しい）",
+  "hint": "Lecture style on how browsers work: Ken teaches Mia what happens from URL to screen, the DOM and rendering, the event loop, caching and service workers, the security model, and performance, linking to the Web, networking, crypto, JavaScript, front-end, security operations and privacy lectures",
+  "level": 4,
+  "keywords": [
+   "script",
+   "lecture",
+   "coding"
+  ],
+  "d": [
+   {
+    "t": "第1講：ページを開くと何が起きるか",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, what happens when I type an address and press enter?",
+      "jp": "ケン、アドレスを入力してエンターを押すと、何が起きますか？"
+     },
+     {
+      "sp": 1,
+      "en": "The browser turns the address into a page in a few steps: find the server, connect to it, ask for the page, receive the answer, and draw it. All of this takes a fraction of a second.",
+      "jp": "ブラウザーは、いくつかの段階を経て、アドレスをページに変えます。サーバーを探し、接続し、ページを要求し、答えを受け取り、描画します。これらすべてに、一秒もかかりません。"
+     },
+     {
+      "sp": 0,
+      "en": "What is a URL?",
+      "jp": "URLとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A URL is the full address of a resource. It has a scheme like https, which says how to talk, a host name, which says which server, and a path, which says which page. It works like a postal address with a country, a street, and a room number.",
+      "jp": "URLは、資源の完全なアドレスです。どう通信するかを示すhttpsのようなスキーム、どのサーバーかを示すホスト名、どのページかを示すパスを持ちます。国、通り、部屋番号を持つ、郵便の住所のようなものです。"
+     },
+     {
+      "sp": 0,
+      "en": "What is DNS?",
+      "jp": "DNSとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "DNS, the Domain Name System, is the phone book of the internet. Computers talk using numeric addresses, so DNS turns the name into a number. The answers are cached to save time, and the networking lecture goes deeper.",
+      "jp": "DNS、つまりドメインネームシステムは、インターネットの電話帳です。コンピューターは数のアドレスで通信するので、DNSが名前を数に変えます。答えは、時間を節約するために保存され、詳しくはネットワークの講義にあります。"
+     },
+     {
+      "sp": 0,
+      "en": "What happens after that?",
+      "jp": "その後は、どうなりますか？"
+     },
+     {
+      "sp": 1,
+      "en": "The browser opens a connection to that address, a reliable channel for sending data. For a secure site, there is also a handshake to agree on encryption; see the crypto lecture. Opening a connection costs round trips, which is why distance to the server matters.",
+      "jp": "ブラウザーは、そのアドレスへの接続、つまりデータを送るための信頼できる通り道を開きます。安全なサイトでは、暗号化について合意するための、ハンドシェイクもあります。暗号の講義を見てください。接続を開くには往復の通信が必要で、だからサーバーまでの距離が重要です。"
+     },
+     {
+      "sp": 0,
+      "en": "What does the request look like?",
+      "jp": "要求は、どんな形をしていますか？"
+     },
+     {
+      "sp": 1,
+      "en": "It is a plain text message in a protocol called HTTP. It has a method such as get, a path, and headers with extra information like your language. The server replies with a status code, headers, and a body.",
+      "jp": "HTTPというプロトコルの、平文のメッセージです。getのような方法、パス、そして言語などの追加情報を持つヘッダーがあります。サーバーは、状態コード、ヘッダー、本文で返答します。"
+     },
+     {
+      "sp": 0,
+      "en": "Can you explain the status codes with an everyday example?",
+      "jp": "状態コードを、身近な例で説明してもらえますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Think of a restaurant. Two hundred means okay, here is your dish. Four hundred and four means we have no such dish. Five hundred means something broke in the kitchen. And a redirect means that dish is now served at another counter.",
+      "jp": "レストランを思い浮かべてください。二百は、はい、料理をどうぞ、という意味です。四百四は、そんな料理はありません、です。五百は、厨房で何かが壊れた、です。そしてリダイレクトは、その料理は、別のカウンターに移りました、という意味です。"
+     },
+     {
+      "sp": 0,
+      "en": "Is the first reply the whole page?",
+      "jp": "最初の返答が、ページ全体なのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Usually it is only the HTML text. That text points to more files: style sheets, scripts, and images, each fetched separately. A typical page needs dozens of requests, and the files may come from servers around the world; see the Web lecture and the cloud lecture.",
+      "jp": "通常は、HTMLの文章だけです。その文章が、スタイルシート、スクリプト、画像といった、さらに多くのファイルを指し、それぞれが別々に取得されます。普通のページは数十の要求を必要とし、ファイルは世界中のサーバーから来ることもあります。Webの講義とクラウドの講義を見てください。"
+     },
+     {
+      "sp": 0,
+      "en": "Can you sum up this lecture?",
+      "jp": "この講義を、まとめてもらえますか？"
+     },
+     {
+      "sp": 1,
+      "en": "A URL names the page. DNS finds the server, a connection is opened, and the browser sends a request and gets a response. That first response then leads to many more requests before the page is complete.",
+      "jp": "URLがページを名指しします。DNSがサーバーを見つけ、接続が開かれ、ブラウザーが要求を送って、応答を受け取ります。その最初の応答が、ページが完成するまでの、さらに多くの要求につながります。"
+     }
+    ]
+   },
+   {
+    "t": "第2講：HTMLとCSSの解析から描画まで",
+    "l": [
+     {
+      "sp": 0,
+      "en": "The browser has the HTML text. What now?",
+      "jp": "ブラウザーはHTMLの文章を手に入れました。次は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "It parses it, which means reading the text and turning it into a structure. Tags are nested like boxes inside boxes, and the result is a tree called the DOM, the Document Object Model.",
+      "jp": "解析します。つまり、文章を読んで、構造に変えます。タグは箱の中の箱のように入れ子になっていて、結果は、DOM、つまりドキュメントオブジェクトモデルと呼ばれる木になります。"
+     },
+     {
+      "sp": 0,
+      "en": "Why a tree?",
+      "jp": "なぜ、木なのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "HTML is nested: a page contains a list, and the list contains items. A tree lets the browser and scripts move around easily: to the parent, the children, or the neighbors. The DOM is also a live object, so scripts can change it after loading.",
+      "jp": "HTMLは入れ子になっています。ページがリストを含み、リストが項目を含みます。木にすると、ブラウザーやスクリプトが、親、子、隣へと、簡単に移れます。DOMは生きた物体でもあるので、読み込み後に、スクリプトが変更できます。"
+     },
+     {
+      "sp": 0,
+      "en": "What about CSS?",
+      "jp": "CSSは、どうですか？"
+     },
+     {
+      "sp": 1,
+      "en": "CSS, Cascading Style Sheets, describes the look. The browser parses it into rules, then does style calculation: for every element, it decides the final color, size, and font by matching rules and resolving conflicts. That conflict handling is the cascade. Also, the front-end lecture goes further.",
+      "jp": "CSS、つまりカスケーディングスタイルシートは、見た目を記述します。ブラウザーはそれを規則に解析し、次にスタイル計算を行います。すべての要素について、規則を照合し、衝突を解決して、最終的な色、大きさ、フォントを決めます。この衝突の扱いが、カスケードです。フロントエンドの講義でさらに詳しく扱います。"
+     },
+     {
+      "sp": 0,
+      "en": "What is layout?",
+      "jp": "レイアウトとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Layout works out the size and position of every box, given the window width. Text wraps and boxes stack. That is why a page rearranges itself when you rotate your phone; see the mobile lecture.",
+      "jp": "レイアウトは、ウィンドウの幅を踏まえて、すべての箱の大きさと位置を割り出します。文字は折り返され、箱は積み重なります。だから、スマホを回すと、ページが配置を組み直します。モバイルの講義を見てください。"
+     },
+     {
+      "sp": 0,
+      "en": "And paint?",
+      "jp": "ペイントは？"
+     },
+     {
+      "sp": 1,
+      "en": "Paint turns the boxes into drawing instructions: fill this rectangle, draw this text, place this image. Think of it as a painter's to-do list, not yet the final pixels on the screen.",
+      "jp": "ペイントは、箱を描画の指示に変えます。この四角を塗る、この文字を描く、この画像を置く、といったものです。画面の最終的な画素ではなく、画家の作業リストだと考えてください。"
+     },
+     {
+      "sp": 0,
+      "en": "Then what is compositing?",
+      "jp": "では、合成とは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "The page is split into layers that are painted separately, and compositing stacks them into the final image, usually on the graphics chip, the GPU. This is handy because moving a layer, like in scrolling or an animation, needs no new layout. See the chip lecture for why graphics chips are good at this.",
+      "jp": "ページは、別々に描かれる層に分けられ、合成がそれらを積み重ねて最終的な画像にします。通常は、グラフィックチップ、つまりGPUで行われます。スクロールやアニメーションのように、層を動かすだけなら、新しいレイアウトが要らないので便利です。グラフィックチップがなぜ得意かは、チップの講義を見てください。"
+     },
+     {
+      "sp": 0,
+      "en": "Does the page load block everything?",
+      "jp": "ページの読み込みは、すべてを止めてしまうのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Parsing can pause at a script, because the script might change the page. Style sheets block drawing so you do not see an unstyled flash. That is why scripts are often marked to load later, so the page appears sooner.",
+      "jp": "スクリプトの所で、解析が一時停止することがあります。スクリプトがページを変えるかもしれないからです。スタイルシートは、スタイルなしの画面が一瞬見えないように、描画を止めます。だから、スクリプトは、後で読み込むよう指定されることが多く、そうするとページが早く現れます。"
+     },
+     {
+      "sp": 0,
+      "en": "What is the main takeaway?",
+      "jp": "主な要点は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "The pipeline is parse, build the DOM, calculate styles, lay out, paint, and composite. Later changes re-run only part of it, and the cheapest changes skip layout entirely. Knowing the order helps you see why some changes are slow.",
+      "jp": "流れは、解析、DOMの構築、スタイル計算、レイアウト、ペイント、合成です。後からの変更は、その一部だけをやり直し、最も安い変更は、レイアウトを完全に飛ばします。順序を知ると、なぜ遅い変更があるのか、分かるようになります。"
+     }
+    ]
+   },
+   {
+    "t": "第3講：JavaScriptとイベントループ",
+    "l": [
+     {
+      "sp": 0,
+      "en": "How does JavaScript run in the browser?",
+      "jp": "JavaScriptは、ブラウザーの中でどう動きますか？"
+     },
+     {
+      "sp": 1,
+      "en": "The browser has an engine that runs the script. The key fact is that the main thread runs only one piece of JavaScript at a time. That same thread also handles layout, painting, and your clicks. Also, the JavaScript lecture covers the language itself.",
+      "jp": "ブラウザーには、スクリプトを実行するエンジンがあります。重要なのは、メインスレッドが、一度に一つのJavaScriptしか動かさないことです。同じスレッドが、レイアウト、描画、クリックの処理も担当します。言語自体は、JavaScriptの講義で扱っています。"
+     },
+     {
+      "sp": 0,
+      "en": "One at a time? Then how do clicks and timers work?",
+      "jp": "一度に一つですか？では、クリックやタイマーは、どう動くのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Through the event loop. Waiting work is put in a queue as tasks: a click, a timer, a network reply. The loop takes one task, runs it to the end, then takes the next. It is like a single cashier serving a line of customers.",
+      "jp": "イベントループを通してです。待っている仕事は、クリック、タイマー、ネットワークの返事といったタスクとして、待ち行列に入ります。ループは、一つのタスクを取り、最後まで実行し、次を取ります。一人のレジ係が、客の列をさばく様子に似ています。"
+     },
+     {
+      "sp": 0,
+      "en": "What are microtasks?",
+      "jp": "マイクロタスクとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Microtasks are small, higher-priority jobs, such as the follow-up steps of a promise. After each task finishes, the browser runs all waiting microtasks before moving on, even before drawing the screen.",
+      "jp": "マイクロタスクは、約束、つまりプロミスの後続の処理のような、小さくて優先度の高い仕事です。各タスクが終わるたびに、ブラウザーは、待っているマイクロタスクをすべて実行してから、次へ進みます。画面の描画よりも先です。"
+     },
+     {
+      "sp": 0,
+      "en": "Why does that matter?",
+      "jp": "それは、なぜ重要なのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "It explains the order of results that can surprise you. A promise callback runs before a timer set to zero delay. Also, microtasks that keep creating new microtasks can starve the page, because drawing never gets its turn.",
+      "jp": "驚くかもしれない結果の順序を、説明してくれるからです。プロミスの後続処理は、待ち時間ゼロに設定したタイマーより先に動きます。また、新しいマイクロタスクを作り続けるマイクロタスクは、描画の順番が回ってこないので、ページを飢えさせることがあります。"
+     },
+     {
+      "sp": 0,
+      "en": "Why do long scripts freeze the page?",
+      "jp": "なぜ、長いスクリプトはページを固めてしまうのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A task runs to the end, and while it runs, nothing else on the main thread can happen, including painting and clicks. Imagine the cashier handling a thirty-minute special order while the whole line waits. To the user, the page looks frozen.",
+      "jp": "タスクは最後まで実行され、実行中は、メインスレッドで他のことが何も起きません。描画やクリックも含みます。レジ係が三十分かかる特別注文を処理している間、列全体が待たされる様子を想像してください。利用者には、ページが固まったように見えます。"
+     },
+     {
+      "sp": 0,
+      "en": "How do we avoid that?",
+      "jp": "どうすれば、避けられますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Break big work into small chunks and give control back to the loop between them. For waiting, such as a network call, use asynchronous operations, which do not block. Waiting is free, but computing is not, and a better method from the algorithms lecture often saves more than any trick.",
+      "jp": "大きな仕事を小さな塊に分け、その合間に、ループへ制御を返します。ネットワーク通信のような待ち時間には、止まらない非同期の操作を使います。待つのは無料ですが、計算は無料ではなく、アルゴリズムの講義にあるような、より良い方法のほうが、どんな小技よりも多くを節約することがよくあります。"
+     },
+     {
+      "sp": 0,
+      "en": "What are web workers?",
+      "jp": "ウェブワーカーとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Workers are extra threads that run scripts in the background, separate from the main thread. They cannot touch the DOM, and they talk to the page only by sending messages. This avoids shared state, which is a safe design idea, and it suits heavy calculation.",
+      "jp": "ワーカーは、メインスレッドとは別に、背景でスクリプトを動かす追加のスレッドです。DOMには触れず、ページとは、メッセージを送ることでのみやり取りします。共有された状態を避けられ、これは安全な設計の考え方で、重い計算に向いています。"
+     },
+     {
+      "sp": 0,
+      "en": "What should I remember?",
+      "jp": "何を覚えておけばいいですか？"
+     },
+     {
+      "sp": 1,
+      "en": "The main thread does one thing at a time, and the event loop schedules tasks and microtasks. Long work blocks everything, so split it up, make it asynchronous, or move it to a worker. A smooth page is a page that returns to the loop often.",
+      "jp": "メインスレッドは一度に一つのことをし、イベントループがタスクとマイクロタスクの順番を決めます。長い作業はすべてを止めるので、分割するか、非同期にするか、ワーカーに移します。滑らかなページとは、ループにこまめに戻るページです。"
+     }
+    ]
+   },
+   {
+    "t": "第4講：キャッシュ、保存領域、サービスワーカー",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Does the browser download everything again every time?",
+      "jp": "ブラウザーは、毎回すべてをダウンロードし直すのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "No, it uses caching. It stores copies of files on your device, so repeat visits are faster. The fastest request is the one that is never sent.",
+      "jp": "いいえ、キャッシュを使います。ファイルの写しを端末に保存するので、再訪問は速くなります。いちばん速い要求は、そもそも送らない要求です。"
+     },
+     {
+      "sp": 0,
+      "en": "How does it know a copy is still good?",
+      "jp": "写しがまだ使えると、どうやって分かるのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "The server tells it with headers. A freshness lifetime says: reuse this copy for this long without asking. After that, the browser revalidates: it asks whether the file changed, sending a tag of the version it has. The server can answer not modified with a tiny reply. Also, the Web lecture has more about this protocol.",
+      "jp": "サーバーがヘッダーで伝えます。鮮度の期間は、この間は、聞かずに、この写しを再利用してよいと告げます。その後、ブラウザーは再検証します。持っている版の目印を送って、ファイルが変わったか尋ねます。サーバーは、変更なしという、とても小さな返事ができます。このプロトコルについては、Webの講義にさらに詳しくあります。"
+     },
+     {
+      "sp": 0,
+      "en": "What about files that change often?",
+      "jp": "頻繁に変わるファイルは、どうなりますか？"
+     },
+     {
+      "sp": 1,
+      "en": "A common trick is to put a fingerprint of the content in the file name. Then the file can be cached for a very long time, and a new version simply gets a new name. The HTML page itself stays short-lived, so it always points to the latest files.",
+      "jp": "よく使われる工夫は、内容の指紋をファイル名に入れることです。そうすれば、ファイルを非常に長く保存でき、新しい版は、単に新しい名前になります。HTMLのページ自体は短い期間にしておき、常に最新のファイルを指すようにします。"
+     },
+     {
+      "sp": 0,
+      "en": "What are cookies?",
+      "jp": "クッキーとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Cookies are small pieces of data that a server asks the browser to store and send back with later requests. HTTP itself has no memory, so cookies give it one, for example to remember that you are logged in. See the authentication lecture.",
+      "jp": "クッキーは、サーバーがブラウザーに保存を頼み、後の要求のたびに送り返してもらう、小さなデータです。HTTP自体には記憶がないので、クッキーがそれを補い、たとえば、ログイン中であることを覚えておきます。認証の講義を見てください。"
+     },
+     {
+      "sp": 0,
+      "en": "What other storage is there?",
+      "jp": "他には、どんな保存領域がありますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Local storage holds small, simple text pairs. IndexedDB is a bigger database for structured data. Cache storage keeps whole responses. All of them are kept per origin, and the user or the browser can clear them, so never treat them as guaranteed.",
+      "jp": "ローカルストレージは、小さく単純な文字列の組を保持します。IndexedDBは、構造のあるデータ用の、より大きなデータベースです。キャッシュストレージは、応答をまるごと保持します。どれもオリジンごとに保管され、利用者やブラウザーが消すことがあるので、保証されたものとは考えないでください。"
+     },
+     {
+      "sp": 0,
+      "en": "What is a service worker?",
+      "jp": "サービスワーカーとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "It is a script that sits between the page and the network, like a helpful doorman. It can intercept requests and answer from the cache, fetch from the network, or do both. It runs separately from the page and wakes up when events happen.",
+      "jp": "ページとネットワークの間に座る、気の利いた門番のようなスクリプトです。要求を横取りして、キャッシュから答えたり、ネットワークから取ったり、両方を行ったりできます。ページとは別に動き、出来事が起きると目を覚まします。"
+     },
+     {
+      "sp": 0,
+      "en": "And how does that make an offline PWA?",
+      "jp": "それで、オフラインのPWAは、どうやって作るのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A progressive web app is a website plus a manifest, which gives a name and icon, plus a service worker. The worker stores the core files at install time and serves them even without a network. It needs a secure connection, and updates need care, because an old version can linger until the next reload. Also, the mobile lecture shows how it feels on a phone.",
+      "jp": "プログレッシブウェブアプリは、ウェブサイトに、名前とアイコンを与えるマニフェストと、サービスワーカーを足したものです。ワーカーは、インストール時に主要なファイルを保存し、ネットワークがなくても提供します。安全な接続が必要で、更新には注意がいります。古い版が、次の再読み込みまで残ることがあるからです。スマホでの使い心地は、モバイルの講義にあります。"
+     },
+     {
+      "sp": 0,
+      "en": "Can you sum this up?",
+      "jp": "これを、まとめてもらえますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Caching avoids repeat downloads, and headers control how long a copy is trusted. Cookies and other storage give the browser memory. A service worker puts your own code in charge of the network, which makes offline apps possible.",
+      "jp": "キャッシュは、再ダウンロードを避け、ヘッダーが、写しをどれだけ信頼するかを制御します。クッキーなどの保存領域が、ブラウザーに記憶を与えます。サービスワーカーは、ネットワークの管理を自分のコードに任せ、それがオフラインアプリを可能にします。"
+     }
+    ]
+   },
+   {
+    "t": "第5講：ブラウザーのセキュリティモデル",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Why is it not dangerous to open any website?",
+      "jp": "なぜ、どんなウェブサイトを開いても、危険ではないのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "The browser treats every page as untrusted code from a stranger. Its security model is built so that one site cannot read or harm another site, or your computer. This is default-deny thinking, a theme of the safe design lecture.",
+      "jp": "ブラウザーは、すべてのページを、見知らぬ人からの信頼できないコードとして扱います。セキュリティモデルは、一つのサイトが、他のサイトやあなたのコンピューターを、読んだり害したりできないように作られています。これは、原則拒否の考え方で、安全な設計の講義の主題です。"
+     },
+     {
+      "sp": 0,
+      "en": "What is the same-origin policy?",
+      "jp": "同一オリジンポリシーとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "An origin is the scheme, host, and port together. The policy says a script from one origin cannot read data from another origin. Without it, any random page could read your email in another tab.",
+      "jp": "オリジンとは、スキーム、ホスト、ポートの組です。このポリシーは、あるオリジンのスクリプトは、別のオリジンのデータを読めない、と定めます。これがなければ、どんなページでも、別のタブにあるあなたのメールを読めてしまいます。"
+     },
+     {
+      "sp": 0,
+      "en": "But sites need to share data. What is CORS?",
+      "jp": "でも、サイトどうしがデータを共有する必要もあります。CORSとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Cross-Origin Resource Sharing is an opt-in by the server. The server says in a header which other origins may read its responses. The browser enforces it, so it is not a firewall for the server: the request may still arrive, and the browser just hides the reply from the script. Also, the API lecture shows why server owners care.",
+      "jp": "クロスオリジンリソース共有は、サーバー側の任意の許可です。サーバーが、ヘッダーで、他のどのオリジンが応答を読んでよいかを示します。強制するのはブラウザーなので、サーバーを守るファイアウォールではありません。要求は届くことがあり、ブラウザーが、返事をスクリプトから隠すだけです。サーバーの持ち主がなぜ気にするかは、APIの講義で分かります。"
+     },
+     {
+      "sp": 0,
+      "en": "What are sandboxing and process isolation?",
+      "jp": "サンドボックスとプロセス分離とは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "The browser runs in several processes, roughly one per site, and the processes that handle web content are locked in a sandbox with very little permission from the operating system. If a malicious page exploits a bug, it is still boxed in. See the OS lecture for how processes are separated.",
+      "jp": "ブラウザーは、おおむねサイトごとに一つずつの、複数のプロセスで動き、ウェブの内容を扱うプロセスは、オペレーティングシステムからの権限をごくわずかしか持たない、サンドボックスの中に閉じ込められます。悪意のあるページがバグを突いても、箱の中に留まります。プロセスの分離については、OSの講義を見てください。"
+     },
+     {
+      "sp": 0,
+      "en": "What is a content security policy?",
+      "jp": "コンテンツセキュリティポリシーとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "It is a header that tells the browser which sources may provide scripts and other content. Even if an attacker injects a script into the page, the browser refuses to run it. It is an extra layer against cross-site scripting, where an attacker's script runs inside your page.",
+      "jp": "どの出所が、スクリプトなどの内容を提供してよいかをブラウザーに伝える、ヘッダーです。攻撃者がページにスクリプトを差し込んでも、ブラウザーは実行を拒否します。攻撃者のスクリプトが、あなたのページの中で動く、クロスサイトスクリプティングに対する、追加の層です。"
+     },
+     {
+      "sp": 0,
+      "en": "How do HTTPS and certificates fit in?",
+      "jp": "HTTPSと証明書は、どう関わりますか？"
+     },
+     {
+      "sp": 1,
+      "en": "HTTPS encrypts the traffic and proves who you are talking to. A certificate is signed proof that a key belongs to a domain, issued by an authority that the browser already trusts. Also, the crypto lecture explains the math behind the signatures.",
+      "jp": "HTTPSは、通信を暗号化し、誰と話しているかを証明します。証明書は、鍵がそのドメインのものであるという、署名付きの証明で、ブラウザーがすでに信頼している機関が発行します。署名の裏にある数学は、暗号の講義で説明しています。"
+     },
+     {
+      "sp": 0,
+      "en": "What does a certificate warning mean?",
+      "jp": "証明書の警告は、何を意味しますか？"
+     },
+     {
+      "sp": 1,
+      "en": "The browser could not verify the site. The certificate may be expired, have the wrong name, or come from an unknown issuer, or someone may be intercepting the connection. Think of a passport check where the name does not match. Do not click through on a site where you type a password.",
+      "jp": "ブラウザーが、サイトを確認できなかったということです。証明書の期限切れ、名前の誤り、未知の発行者かもしれず、あるいは、誰かが通信を傍受しているのかもしれません。名前が一致しない、パスポートの確認のようなものです。パスワードを入力するサイトでは、警告を無視して進まないでください。"
+     },
+     {
+      "sp": 0,
+      "en": "What is the takeaway?",
+      "jp": "要点は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "The browser assumes every page is hostile. Same-origin policy isolates data, CORS opens controlled doors, sandboxes limit damage, a content policy restricts scripts, and HTTPS protects the connection. Layers matter, because any single defense can fail.",
+      "jp": "ブラウザーは、すべてのページが敵対的だと仮定します。同一オリジンポリシーがデータを隔離し、CORSが管理された扉を開け、サンドボックスが被害を限定し、コンテンツポリシーがスクリプトを制限し、HTTPSが通信を守ります。どの防御も一つだけでは破られうるので、層が大切です。"
+     }
+    ]
+   },
+   {
+    "t": "第6講：性能と未来：何がゆっくり、何が速く変わるか",
+    "l": [
+     {
+      "sp": 0,
+      "en": "What makes a page slow?",
+      "jp": "何が、ページを遅くするのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "There are two broad causes. Loading cost is about bytes, requests, and round trips. Runtime cost is about running scripts, layout, and painting. On phones, the main thread is usually the bottleneck.",
+      "jp": "大きく二つの原因があります。読み込みのコストは、バイト数、要求の数、往復の回数に関わります。実行時のコストは、スクリプトの実行、レイアウト、描画に関わります。スマホでは、通常、メインスレッドが詰まりの原因です。"
+     },
+     {
+      "sp": 0,
+      "en": "What is rendering cost?",
+      "jp": "描画のコストとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Changing things forces work. Changing size or position re-runs layout and paint, while changing only a transform or opacity can often be handled by compositing alone. Reading a layout value right after changing something can force an early layout, and doing that in a loop is called layout thrashing.",
+      "jp": "変更は、作業を強います。大きさや位置を変えると、レイアウトと描画がやり直されますが、変形や透明度だけの変更は、合成だけで済むことがよくあります。何かを変えた直後にレイアウトの値を読むと、早めのレイアウトが強制されることがあり、それをループで繰り返すことを、レイアウトスラッシングと呼びます。"
+     },
+     {
+      "sp": 0,
+      "en": "How do we measure loading?",
+      "jp": "読み込みは、どう測りますか？"
+     },
+     {
+      "sp": 1,
+      "en": "With metrics that describe the user experience: how soon the main content appears, how soon the page reacts to input, and how much the layout jumps around. The names and thresholds change over time, so remember the ideas. Measure real users in the field, as the observability lecture suggests, not only your own fast laptop.",
+      "jp": "利用者の体験を表す指標で測ります。主要な内容がどれだけ早く現れるか、入力にどれだけ早く反応するか、レイアウトがどれだけ飛び跳ねるか、です。名前や基準値は時とともに変わるので、考え方を覚えてください。オブザーバビリティの講義が勧めるように、自分の速いノートパソコンだけでなく、実際の利用者を現場で測ります。"
+     },
+     {
+      "sp": 0,
+      "en": "What is WebAssembly?",
+      "jp": "WebAssemblyとは何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "It is a compact binary format that the browser runs at near native speed, compiled from languages like Rust or C. It lives in the same sandbox as JavaScript. It is great for heavy work such as video, games, and codecs, but it reaches the page through JavaScript. Also, the Rust and Go lecture covers one popular source language.",
+      "jp": "ブラウザーが、ほぼ本来の速度で実行する、コンパクトなバイナリ形式で、RustやCのような言語から変換されます。JavaScriptと同じサンドボックスの中にあります。動画、ゲーム、コーデックのような重い仕事に最適ですが、ページへはJavaScriptを通して届きます。人気のあるもとの言語の一つは、Rust and Goの講義で扱っています。"
+     },
+     {
+      "sp": 0,
+      "en": "Are browser extensions a risk?",
+      "jp": "ブラウザーの拡張機能は、危険ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "They can be. Extensions run with powerful permissions and may read or change the pages you visit. If an extension is sold or hijacked, one update can turn it malicious. Install few, check their permissions, and see the security operations lecture for how teams manage this risk.",
+      "jp": "危険になりえます。拡張機能は、強い権限で動き、訪れたページを読んだり変えたりできます。拡張機能が売られたり乗っ取られたりすると、一回の更新で、悪意のあるものに変わりえます。入れるのは少数にし、権限を確認してください。組織がこのリスクをどう管理するかは、セキュリティ運用の講義を見てください。"
+     },
+     {
+      "sp": 0,
+      "en": "What about privacy and tracking?",
+      "jp": "プライバシーと追跡は、どうですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Trackers are embedded in many sites and use third-party cookies to recognize you across them. Browsers now partition or block those cookies, limit fingerprinting, and offer tracking protection. It is an ongoing arms race, and the privacy lecture explains the wider picture.",
+      "jp": "追跡の仕組みは、多くのサイトに埋め込まれ、サードパーティのクッキーで、サイトをまたいであなたを見分けます。現在のブラウザーは、そのクッキーを分離したりブロックしたりし、フィンガープリントを制限し、追跡防止を提供します。終わりのない軍拡競争で、より広い全体像は、プライバシーの講義で説明しています。"
+     },
+     {
+      "sp": 0,
+      "en": "What changes slowly, and what changes quickly?",
+      "jp": "何がゆっくり変わり、何が速く変わりますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Slowly changing are the core ideas: URLs, HTTP, the DOM, the event loop, and the same-origin policy, which have lasted for decades. Quickly changing are frameworks, metric names, new browser features, and tools. Learn the slow layer first, and look up the fast layer when you need it. That is the takeaway for this whole series.",
+      "jp": "ゆっくり変わるのは、核となる考え方で、URL、HTTP、DOM、イベントループ、同一オリジンポリシーは、何十年も続いています。速く変わるのは、フレームワーク、指標の名前、新しいブラウザーの機能、ツールです。まず遅い層を学び、速い層は、必要なときに調べてください。それが、このシリーズ全体の要点です。"
+     },
+     {
+      "sp": 0,
+      "en": "Can you sum up the whole browser lecture?",
+      "jp": "ブラウザの講義全体を、まとめてもらえますか？"
+     },
+     {
+      "sp": 1,
+      "en": "A page is fetched over the network, parsed into the DOM, styled, laid out, and painted. Scripts run on one main thread, caches and service workers make it fast and offline, and the security model keeps sites apart. Learn those layers, and new browser news will make sense.",
+      "jp": "ページはネットワークで取得され、DOMに解析され、スタイルが付き、配置され、描画されます。スクリプトは1つのメインスレッドで動き、キャッシュとサービスワーカーが速さとオフライン対応を支え、セキュリティの仕組みがサイト同士を隔てます。この層を学べば、新しいブラウザの話題も理解できます。"
+     }
+    ]
+   }
+  ]
+ }
+]
