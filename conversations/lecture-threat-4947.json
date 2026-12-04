@@ -1,0 +1,226 @@
+[
+ {
+  "id": "lecture-threat",
+  "ic": "🎯",
+  "n": "攻撃者の目線と防御の優先順位（実務編）",
+  "hint": "Practical lecture: Ken teaches Mia how attackers choose targets and why, which places are weak, and ten defense priorities in order of impact, linking to the attack, VPN, observability, safe design, security operations and IoT lectures",
+  "level": 4,
+  "keywords": [
+   "script",
+   "lecture",
+   "coding"
+  ],
+  "d": [
+   {
+    "t": "第1講：狙われる理由",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Ken, why do attackers choose a company in the first place?",
+      "jp": "ケン、そもそも、攻撃者は、なぜ会社を選ぶのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Mostly for money. They encrypt data and demand a ransom, sell stolen personal information, abuse card details, or trick a company into changing a payment destination.",
+      "jp": "多くは、お金のためです。データを暗号化して身代金を要求し、盗んだ個人情報を売り、カード情報を悪用し、会社をだまして、振込先を変えさせます。"
+     },
+     {
+      "sp": 0,
+      "en": "Do they pick big famous companies?",
+      "jp": "有名な大企業を選ぶのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Not only. Attackers value efficiency. They look for places where success is likely and effort is low. Small companies are targeted because their defenses are thin and attackers can try many of them.",
+      "jp": "それだけではありません。攻撃者は、効率を重視します。成功しやすく、手間が少ない場所を探します。小さな会社は、守りが薄く、数多く試せるので、狙われます。"
+     },
+     {
+      "sp": 0,
+      "en": "What if my company has nothing valuable?",
+      "jp": "自社に価値のあるものが無いときは？"
+     },
+     {
+      "sp": 1,
+      "en": "You can still be a way in. Attackers use a weak company as a stepping stone to its business partners, which is why contractors and the supply chain rank so high in public surveys.",
+      "jp": "それでも、入り口になり得ます。攻撃者は、弱い会社を、取引先への踏み台に使います。だから、委託先やサプライチェーンが、公的な調査で、上位に入っています。"
+     },
+     {
+      "sp": 0,
+      "en": "Are there other motives besides money?",
+      "jp": "お金以外の動機もありますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Yes. Valuable information such as technology and trade data, political or social goals, and insiders with a grievance or a need for money. Even so, money is the main driver.",
+      "jp": "はい。技術や取引の情報のような価値ある情報、政治的、社会的な目的、不満やお金が必要な内部の人。それでも、主な動機は、お金です。"
+     },
+     {
+      "sp": 0,
+      "en": "What do public surveys say about the current top threats?",
+      "jp": "公的な調査は、今の主な脅威を、どう示していますか？"
+     },
+     {
+      "sp": 1,
+      "en": "For organizations, ransomware damage is at the top, followed by attacks on contractors and the supply chain, risks around AI use, attacks exploiting vulnerabilities, and targeted attacks. The order changes by year, but the trend is stable. Check the latest official list.",
+      "jp": "組織向けでは、ランサム攻撃による被害が一位で、続いて、委託先やサプライチェーンを狙った攻撃、AIの利用をめぐるリスク、脆弱性を悪用した攻撃、標的型攻撃です。順位は年で変わりますが、傾向は安定しています。最新の公式の一覧を確認してください。"
+     }
+    ]
+   },
+   {
+    "t": "第2講：狙われやすい場所",
+    "l": [
+     {
+      "sp": 0,
+      "en": "Which places do attackers look at first?",
+      "jp": "攻撃者が、最初に見る場所は、どこですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Devices exposed to the internet, such as VPN and firewall equipment, especially when updates are late. They are easy to find from outside, and public cases keep reporting break-ins through them.",
+      "jp": "VPNやファイアウォールなど、インターネットに公開された機器で、特に、更新が遅れているものです。外から見つけやすく、公表された事例では、そこからの侵入が、繰り返し報告されています。"
+     },
+     {
+      "sp": 0,
+      "en": "What about people?",
+      "jp": "人については、どうですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Accounts are a common starting point. Reused passwords and fake login pages are enough. That is why multi-factor authentication matters so much.",
+      "jp": "アカウントは、よくある起点です。使い回したパスワードと、偽のログイン画面で、足りてしまいます。だから、多要素認証が、とても重要です。"
+     },
+     {
+      "sp": 0,
+      "en": "Why are administrators and backups special?",
+      "jp": "なぜ、管理者とバックアップは、特別なのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Stolen administrator privileges let attackers control everything. Backups are attacked first because removing recovery makes it easier to force a ransom payment.",
+      "jp": "管理者の権限を奪われると、全体を操作されます。バックアップは、復旧の手段を先に潰せば、身代金を払わせやすくなるので、先に狙われます。"
+     },
+     {
+      "sp": 0,
+      "en": "And contractors?",
+      "jp": "委託先は、どうですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Their defenses are often weaker than the main target, so one break-in can affect many companies. Public cases show contractors whose devices were not updated, and clients who did not know about subcontracting. See the contractor part of the practical lectures in ai-hub.",
+      "jp": "守りが、本命より薄いことが多く、一度の侵入で、多くの会社に、被害が及びます。公表された事例には、機器が更新されていない委託先や、再委託を知らなかった委託元があります。ai-hubの、実務編の委託先の回を見てください。"
+     },
+     {
+      "sp": 0,
+      "en": "Is it only outside attackers?",
+      "jp": "外部の攻撃者だけですか？"
+     },
+     {
+      "sp": 1,
+      "en": "No. Former employees whose accounts remain active, permissions that are too broad, and data removal that nobody notices are insider problems. Some public cases went unnoticed for a long time.",
+      "jp": "いいえ。アカウントが残った退職者、広すぎる権限、誰も気づかない持ち出しは、内部の問題です。公表された事例には、長い間、気づかれなかったものもあります。"
+     }
+    ]
+   },
+   {
+    "t": "第3講：防御の優先順位（前半）",
+    "l": [
+     {
+      "sp": 0,
+      "en": "We cannot fix everything. Where should we start?",
+      "jp": "全部は直せません。どこから始めればいいですか？"
+     },
+     {
+      "sp": 1,
+      "en": "With what has the biggest effect and can begin today. First, list and update the internet-facing devices, and stop services you no longer use.",
+      "jp": "効果が最も大きく、今日から着手できるものからです。まず、外部に公開している機器の、一覧を作って更新し、使っていないサービスは止めます。"
+     },
+     {
+      "sp": 0,
+      "en": "What comes next?",
+      "jp": "次は何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Multi-factor authentication, starting with administrators, email, VPN, and the cloud, then everyone. Third, narrow privileges: fewer administrator accounts, ordinary privileges for daily work, and clean account removal when people leave.",
+      "jp": "多要素認証です。管理者、メール、VPN、クラウドから始めて、全員に広げます。三つ目は、権限を絞ること。管理者のアカウントを減らし、普段は一般の権限を使い、退職のときは、アカウントを確実に整理します。"
+     },
+     {
+      "sp": 0,
+      "en": "And backups?",
+      "jp": "バックアップは？"
+     },
+     {
+      "sp": 1,
+      "en": "Keep generations isolated from the production network and test restoring regularly. A backup that cannot be restored is not a backup. This connects to the ransomware lectures.",
+      "jp": "本番のネットワークから隔離した世代を持ち、復元を定期的に試します。戻せないバックアップは、バックアップではありません。ランサムウェアの講義につながります。"
+     },
+     {
+      "sp": 0,
+      "en": "Why are logs on the list?",
+      "jp": "なぜ、ログが入っているのですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Because whether you can investigate a leak depends on records made in normal times. Check retention periods and keep important logs in another place too. See the observability lecture.",
+      "jp": "流出が起きたとき、調べられるかは、平時の記録で決まるからです。保存期間を確認し、重要なログは、別の場所にも保管します。オブザーバビリティの講義を見てください。"
+     }
+    ]
+   },
+   {
+    "t": "第4講：防御の優先順位（後半）と、今日の三つ",
+    "l": [
+     {
+      "sp": 0,
+      "en": "What about contractors and payments?",
+      "jp": "委託先と支払いは？"
+     },
+     {
+      "sp": 1,
+      "en": "Write handling rules, approval of subcontracting, and incident reporting deadlines into contracts, and check they are followed. For payments, never accept a change of destination by email alone. Confirm it by another means.",
+      "jp": "契約に、取り扱いの規則、再委託の承認、事故の連絡期限を書き、守られているかを確認します。支払いでは、振込先の変更を、メールだけで受けません。別の手段で確認します。"
+     },
+     {
+      "sp": 0,
+      "en": "How do people fit in?",
+      "jp": "人は、どう関わりますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Build a culture where someone who opened a suspicious email can say so right away. Late reporting is worse than the mistake itself. Also set rules for AI: no personal or confidential information in outside services.",
+      "jp": "怪しいメールを開いてしまった人が、すぐに言える文化を作ります。報告の遅れは、間違いそのものより悪いです。AIの規則も決めます。個人情報や機密を、外部のサービスに入力しません。"
+     },
+     {
+      "sp": 0,
+      "en": "Why drills?",
+      "jp": "なぜ、訓練ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "A procedure that has never been run usually does not work in reality. Imagine a call at night and walk through the contact chain, judgment, records, and reporting, even once a year.",
+      "jp": "一度も動かしたことのない手順は、現実には、たいてい動きません。夜間に連絡が来た想定で、連絡網、判断、記録、報告を、年に一度でも、実際にたどります。"
+     },
+     {
+      "sp": 0,
+      "en": "Does this apply to small devices too?",
+      "jp": "小さな機器にも、あてはまりますか？"
+     },
+     {
+      "sp": 1,
+      "en": "Yes. IoT devices with default passwords and no updates are easy targets. Put them on a separate network segment and keep firmware updated. See the hardware and IoT lecture.",
+      "jp": "はい。初期パスワードのままで、更新されないIoT機器は、狙われやすいです。別のネットワークの区画に置き、ファームウェアを更新し続けます。ハードウェアとIoTの講義を見てください。"
+     },
+     {
+      "sp": 0,
+      "en": "If I only do three things today, what are they?",
+      "jp": "今日、三つだけやるなら、何ですか？"
+     },
+     {
+      "sp": 1,
+      "en": "Write on paper: the list of internet-facing devices, the accounts without multi-factor authentication, and whether your backups can really be restored. Just that makes the real holes visible.",
+      "jp": "紙に書き出します。外部公開の機器の一覧、多要素認証が未設定のアカウント、そして、バックアップが本当に戻せるか。それだけで、現実の穴が見えてきます。"
+     }
+    ]
+   }
+  ]
+ }
+]
