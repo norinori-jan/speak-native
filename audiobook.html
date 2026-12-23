@@ -27,6 +27,7 @@ summary{cursor:pointer;font-weight:600}
 #bar .row{justify-content:space-between;margin:4px 0;flex-wrap:nowrap}
 #play{background:var(--ac);color:var(--bg);min-width:96px}
 #pos{width:100%;padding:0}
+#bgmBtn.on{background:var(--ac);color:var(--bg)}
 </style>
 </head>
 <body>
@@ -53,6 +54,15 @@ summary{cursor:pointer;font-weight:600}
  <div>読み方の辞書（1行に1つ「表記=よみ」）<br><textarea id="dict" rows="4" style="width:100%" placeholder="朔=さく"></textarea></div>
 </details>
 
+<details><summary>BGM（曲）</summary>
+ <div class="row"><label>曲を追加 <input id="bgmFile" type="file" accept="audio/*,.mp3,.m4a,.wav" multiple></label></div>
+ <div id="bgmList"></div>
+ <div class="row">ふだん流す曲 <select id="bgmDef"></select></div>
+ <div class="row">この話の曲 <select id="bgmCh"></select></div>
+ <div class="row">音量 <input id="bgmVol" type="range" min="0" max="0.8" step="0.05"></div>
+ <div class="sub">曲はこの端末のブラウザ内にだけ保存します。曲が変わるところは2.5秒で入れ替わります。</div>
+</details>
+
 <h2 id="title" style="font-size:18px"></h2>
 <div id="text"></div>
 </main>
@@ -70,6 +80,7 @@ summary{cursor:pointer;font-weight:600}
  <div class="row">
   <select id="sleep" aria-label="おやすみタイマー"><option value="0">😴 タイマー切</option><option value="15">15分で停止</option><option value="30">30分で停止</option><option value="60">60分で停止</option><option value="end">この話で停止</option></select>
   <span class="sub" id="left"></span>
+  <button id="bgmBtn" aria-pressed="false" aria-label="BGMだけをオン／オフ">♪</button>
   <button id="mark">🔖 しおり</button>
  </div>
 </div></div>
@@ -141,7 +152,7 @@ function render(){
   p.onclick=function(){si=i;playing?play():update()};box.appendChild(p)});
  $('pos').max=c.l.length-1;
  Array.prototype.forEach.call($('toc').children,function(b,i){b.classList.toggle('cur',i===ch)});
- update()}
+ bgmUI();update();syncBgm()}
 function update(){
  if(!book)return;var c=book.ch[ch],ps=$('text').children;
  for(var i=0;i<ps.length;i++)ps[i].classList.toggle('on',i===si);
@@ -150,7 +161,7 @@ function update(){
  rest/=Number($('rate').value)||1;
  $('info').textContent=(ch+1)+' / '+book.ch.length+'話　'+(si+1)+' / '+c.l.length+'文　この話はあと約'+Math.max(1,Math.round(rest/60))+'分';
  LS.set('pos_'+bid,{c:ch,s:si})}
-function jump(c,s){var was=playing;stop();ch=c;si=s||0;render();if(was)play();var p=$('text').children[si];if(p&&s)p.scrollIntoView({block:'center'})}
+function jump(c,s){var was=playing;stop(was);ch=c;si=s||0;render();if(was)play();var p=$('text').children[si];if(p&&s)p.scrollIntoView({block:'center'})}
 function toc(){var t=$('toc');t.textContent='';book.ch.forEach(function(c,i){var b=el('button',c.t);b.style.cssText='display:block;width:100%;text-align:left;margin:4px 0';b.onclick=function(){jump(i,0)};t.appendChild(b)})}
 function marks(){var box=$('marks'),a=LS.get('mk_'+bid,[]);box.textContent='';
  if(!a.length){box.appendChild(el('div','下の「しおり」を押すと、ここに残ります。','sub'));return}
@@ -193,11 +204,11 @@ function add(c,i,k,text,my){
  synth.speak(u)}
 function enqueueMore(c,my){enqueue(c,0,my)}
 function play(){
- if(!book)return;if(!synth){status('この端末は読み上げに対応していません。');return}
+ if(!book)return;prime();if(!synth){status('この端末は読み上げに対応していません。');return}
  token++;synth.cancel();queue=[];queue.last=ch;playing=true;
  if(sleepEnd>=0)sleepEnd=ch;
- $('play').textContent='⏸ 停止';status('');keepAlive(true);meta();enqueue(ch,si,token)}
-function stop(){token++;playing=false;if(synth)synth.cancel();queue=[];$('play').textContent='▶ 再生';keepAlive(false);update()}
+ $('play').textContent='⏸ 停止';status('');keepAlive(true);meta();syncBgm();enqueue(ch,si,token)}
+function stop(keep){token++;playing=false;if(synth)synth.cancel();queue=[];$('play').textContent='▶ 再生';keepAlive(false);update();if(keep!==true)syncBgm()}
 function sleepDone(){sleepAt=0;sleepEnd=-1;$('sleep').value='0';$('left').textContent='';stop();status('おやすみタイマーで止めました。')}
 function silentWav(){var n=8000,b=new Uint8Array(44+n),v=new DataView(b.buffer);
  function s(o,t){for(var i=0;i<t.length;i++)b[o+i]=t.charCodeAt(i)}
@@ -214,8 +225,62 @@ function meta(){if(!('mediaSession'in navigator)||!window.MediaMetadata)return;
   var h={play:play,pause:stop,stop:stop,previoustrack:function(){$('prevC').click()},nexttrack:function(){$('nextC').click()}};
   Object.keys(h).forEach(function(k){navigator.mediaSession.setActionHandler(k,h[k])})}catch(e){}}
 
+/* ---- BGM ---- */
+var songs=[],urls={},ac=null,decks=null,deck=null,curUrl=null,manual=false;
+function bgmDb(){return new Promise(function(ok,ng){var r=indexedDB.open('ab_bgm',1);
+ r.onupgradeneeded=function(){r.result.createObjectStore('songs',{keyPath:'id',autoIncrement:true})};
+ r.onsuccess=function(){ok(r.result)};r.onerror=function(){ng(r.error)}})}
+function bgmTx(mode,fn){return bgmDb().then(function(db){return new Promise(function(ok,ng){
+ var t=db.transaction('songs',mode),q=fn(t.objectStore('songs'));
+ t.oncomplete=function(){db.close();ok(q&&q.result)};t.onerror=t.onabort=function(){db.close();ng(t.error)}})})}
+function bgmLoad(){return bgmTx('readonly',function(o){return o.getAll()}).then(function(a){
+ songs=a||[];songs.forEach(function(x){if(!urls[x.id])urls[x.id]=URL.createObjectURL(x.blob)});bgmUI();syncBgm()})
+ .catch(function(){status('曲の保存場所を開けませんでした。')})}
+function chKey(){return 'bgmch_'+bid+'_'+ch}
+function fillSel(s,first,val){s.textContent='';[['',first],['none','曲なし']].concat(songs.map(function(x){return[String(x.id),x.name]})).forEach(function(o){
+ var e=el('option',o[1]);e.value=o[0];s.appendChild(e)});s.value=String(val);if(s.selectedIndex<0)s.value=''}
+function bgmUI(){
+ fillSel($('bgmDef'),'最初の曲',LS.get('bgmdef',''));fillSel($('bgmCh'),'ふだんの曲と同じ',LS.get(chKey(),''));
+ var box=$('bgmList');box.textContent='';
+ songs.forEach(function(x){var r=el('div',null,'item'),n=el('button',x.name),d=el('button','削除');
+  d.onclick=function(){bgmTx('readwrite',function(o){o.delete(x.id)}).then(function(){URL.revokeObjectURL(urls[x.id]);delete urls[x.id];bgmLoad()})};
+  r.appendChild(n);r.appendChild(d);box.appendChild(r)})}
+function bgmTarget(){
+ var v=String(LS.get(chKey(),''))||String(LS.get('bgmdef',''));
+ if(v==='none')return null;
+ return urls[v]||(songs[0]&&urls[songs[0].id])||null}
+function prime(){
+ var C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+ if(!ac){ac=new C();var w=silentWav();
+  decks=[0,1].map(function(){var a=new Audio(w);a.loop=true;a.setAttribute('playsinline','');
+   var g=ac.createGain();g.gain.value=0;ac.createMediaElementSource(a).connect(g);g.connect(ac.destination);
+   var p=a.play();if(p)p.then(function(){if(a.src===w)a.pause()}).catch(function(){});return{a:a,g:g,t:0}})}
+ if(ac.state!=='running')ac.resume().catch(function(){})}
+function ramp(d,v,sec){var n=ac.currentTime;d.g.gain.cancelScheduledValues(n);d.g.gain.setValueAtTime(d.g.gain.value,n);d.g.gain.linearRampToValueAtTime(v,n+sec)}
+function fadeOut(d,sec){ramp(d,0,sec);clearTimeout(d.t);d.t=setTimeout(function(){if(d!==deck)d.a.pause()},sec*1000+50)}
+function syncBgm(){
+ var b=$('bgmBtn');b.classList.toggle('on',manual);b.setAttribute('aria-pressed',String(manual));
+ if(!ac)return;
+ var url=book&&(playing||manual)?bgmTarget():null;
+ if(url===curUrl&&(deck||!url))return;
+ var old=deck;deck=null;curUrl=url;
+ if(old)fadeOut(old,url?2.5:1.2);
+ if(!url)return;
+ var d=decks[old===decks[0]?1:0];clearTimeout(d.t);deck=d;d.a.src=url;d.g.gain.cancelScheduledValues(ac.currentTime);d.g.gain.value=0;
+ var p=d.a.play();if(p&&p.catch)p.catch(function(){status('BGMを始められませんでした。♪ をもう一度押してください。');deck=null;curUrl=null});
+ ramp(d,Number($('bgmVol').value),2.5)}
+$('bgmBtn').onclick=function(){manual=!manual;prime();syncBgm()};
+$('bgmFile').onchange=function(){var f=Array.prototype.slice.call(this.files),inp=this;
+ bgmTx('readwrite',function(o){f.forEach(function(x){o.add({name:x.name,blob:x})})}).then(bgmLoad)
+ .catch(function(){status('曲を保存できませんでした（容量不足の可能性があります）。')});inp.value=''};
+$('bgmDef').onchange=function(){LS.set('bgmdef',this.value);prime();syncBgm()};
+$('bgmCh').onchange=function(){if(!book)return;LS.set(chKey(),this.value);prime();syncBgm()};
+$('bgmVol').value=LS.get('bgmvol',0.3);
+$('bgmVol').oninput=function(){LS.set('bgmvol',Number(this.value));if(deck)ramp(deck,Number(this.value),0.1)};
+bgmLoad();
+
 /* ---- 操作 ---- */
-$('play').onclick=function(){playing?stop():play()};
+$('play').onclick=function(){if(playing){manual=false;stop()}else play()};
 $('prevS').onclick=function(){if(!book)return;if(si>0)si--;playing?play():update()};
 $('nextS').onclick=function(){if(!book)return;if(si<book.ch[ch].l.length-1)si++;playing?play():update()};
 $('prevC').onclick=function(){if(book)jump(si>2?ch:Math.max(0,ch-1),0)};
