@@ -89,8 +89,9 @@ async function callGemini(body, env, cors) {
   const geminiBody = {
     contents,
     generationConfig: {
-      maxOutputTokens: Math.min(Number(gc.maxOutputTokens) || 512, MAX_OUTPUT_TOKENS),
-      temperature: typeof gc.temperature === "number" ? Math.min(Math.max(gc.temperature, 0), 1.5) : 0.7,
+      maxOutputTokens: Math.min(Number(gc.maxOutputTokens) || MAX_OUTPUT_TOKENS, MAX_OUTPUT_TOKENS),
+      temperature: typeof gc.temperature === "number" ? Math.min(Math.max(gc.temperature, 0), 1.5) : 0.2,
+      responseMimeType: "application/json",
       // 2.5-flashのthinkingが出力枠を消費して途中切れ/空返答になるのを防ぎ、応答も速くする
       thinkingConfig: { thinkingBudget: 0 },
     },
