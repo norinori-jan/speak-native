@@ -38,7 +38,8 @@ test("Gemini proxy requests JSON output and a sufficient token budget", async ()
     assert.equal(upstreamRequest.body.generationConfig.temperature, 0.2);
     assert.equal(upstreamRequest.body.systemInstruction.parts[0].text, "Return JSON only.");
     assert.equal(upstreamRequest.body.contents[0].parts[0].text, "quiet folk song");
-    assert.match(await response.text(), /"summary":"ok"/);
+    const forwarded = await response.json();
+    assert.equal(forwarded.candidates[0].content.parts[0].text, '{"summary":"ok","facts":[]}');
   } finally {
     globalThis.fetch = originalFetch;
   }
