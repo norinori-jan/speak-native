@@ -92,6 +92,26 @@ async function callGemini(body, env, cors) {
       maxOutputTokens: Math.min(Number(gc.maxOutputTokens) || MAX_OUTPUT_TOKENS, MAX_OUTPUT_TOKENS),
       temperature: typeof gc.temperature === "number" ? Math.min(Math.max(gc.temperature, 0), 1.5) : 0.2,
       responseMimeType: "application/json",
+      responseSchema: {
+        type: "OBJECT",
+        properties: {
+          summary: { type: "STRING" },
+          facts: {
+            type: "ARRAY",
+            items: {
+              type: "OBJECT",
+              properties: {
+                category: { type: "STRING", enum: ["interpretation", "suggestion", "unresolved"] },
+                field: { type: "STRING" },
+                sourceText: { type: "STRING" },
+                question: { type: "STRING" },
+              },
+              required: ["category", "field"],
+            },
+          },
+        },
+        required: ["summary", "facts"],
+      },
       // 2.5-flashのthinkingが出力枠を消費して途中切れ/空返答になるのを防ぎ、応答も速くする
       thinkingConfig: { thinkingBudget: 0 },
     },
