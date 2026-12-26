@@ -15,7 +15,7 @@ const OPENAI_ENDPOINT = "https://api.openai.com/v1/chat/completions";
 const MAX_BODY_CHARS = 32 * 1024;   // リクエスト本文の上限
 const MAX_MESSAGES = 40;            // 履歴の最大件数
 const MAX_CONTENT_CHARS = 4000;     // 1メッセージの最大文字数
-const MAX_OUTPUT_TOKENS = 1024;     // 出力トークンの上限(クライアント指定でも超えない)
+const MAX_OUTPUT_TOKENS = 4096;     // JSON解析結果が途中で切れないようにする出力上限
 
 export default {
   async fetch(request, env) {
