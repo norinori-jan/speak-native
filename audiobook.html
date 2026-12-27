@@ -63,7 +63,7 @@ summary{cursor:pointer;font-weight:600}
  <div class="row">今の文から曲を変える <select id="bgmCue"></select></div>
  <div id="cueList"></div>
  <div class="row">くり返し <select id="bgmLoop"><option value="1">曲をくり返す</option><option value="0">1回だけ流す</option></select></div>
- <div class="row"><button id="bgmPreset">『名簿の夜』の対応表どおりに割り当てる</button></div>
+ <div class="row"><button id="bgmPreset">&#23550;&#24540;&#34920;&#12393;&#12362;&#12426;&#12395;&#21106;&#12426;&#24403;&#12390;&#12427;</button></div>
  <div class="row">音量 <input id="bgmVol" type="range" min="0" max="0.8" step="0.05"></div>
  <div class="sub">曲はこの端末のブラウザ内にだけ保存します。曲が変わるところは2.5秒で入れ替わります。</div>
 </details>
@@ -93,7 +93,7 @@ summary{cursor:pointer;font-weight:600}
 <script>
 (function(){
 'use strict';
-var BOOKS=[['conversations/novel-akari-kaidan-5001.json','灯りのつく階段']];
+var BOOKS=[];
 var synth=window.speechSynthesis;
 var $=function(id){return document.getElementById(id)};
 var LS={get:function(k,d){try{var v=localStorage.getItem('ab_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
@@ -140,14 +140,14 @@ function open_(b,id){
  status(b.ch.length+'話・約'+n.toLocaleString()+'字'+(ch||si?'　前回の続きから聞けます':''));
  toc();marks();render();$('hits').textContent='';$('q').value='';if(songs.length)autoPreset()}
 function loadBook(v){
- if(v==='local'){var s=LS.get('local',null);if(s)open_(s.book,'local:'+s.book.name);return}
+ if(v.indexOf('local:')===0){var saved=LS.get('local_'+v.slice(6),null);if(saved)open_(saved,v);return}
  status('読み込み中…');
  fetch(v,{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.text()})
  .then(function(t){LS.set('book',v);open_(parse(t,v),v)})
  .catch(function(e){status('読み込めませんでした（'+e.message+'）。「ファイルを開く」から本文を選べます。')})}
-function fillBooks(sel){var s=$('book');s.textContent='';
+function locals(){var o=LS.get('local',null);if(o){try{localStorage.removeItem('ab_local')}catch(e){}var a0=LS.get('locals',[]);if(LS.set('local_'+o.book.name,o.book)&&a0.indexOf(o.book.name)<0){a0.push(o.book.name);LS.set('locals',a0)}}return LS.get('locals',[])}function fillBooks(sel){var s=$('book');s.textContent='';
  BOOKS.forEach(function(b){var o=el('option',b[1]);o.value=b[0];s.appendChild(o)});
- var l=LS.get('local',null);if(l){var o=el('option','開いたファイル：'+l.book.name);o.value='local';s.appendChild(o)}
+ locals().forEach(function(n){var o=el('option','\u958b\u3044\u305f\u30d5\u30a1\u30a4\u30eb\uff1a'+n);o.value='local:'+n;s.appendChild(o)});
  if(sel)s.value=sel}
 
 /* ---- 表示 ---- */
@@ -184,7 +184,7 @@ function voices(){if(!synth)return;[['vja',/^ja/i],['ven',/^en/i]].forEach(funct
  var s=$(x[0]),keep=LS.get(x[0],'');s.textContent='';var a=el('option','おまかせ');a.value='';s.appendChild(a);
  synth.getVoices().filter(function(v){return x[1].test(v.lang)}).forEach(function(v){var o=el('option',v.name+'（'+v.lang+'）');o.value=v.name;s.appendChild(o)});
  s.value=keep})}
-function spoken(t){$('dict').value.split('\n').forEach(function(r){var i=r.indexOf('=');if(i>0)t=t.split(r.slice(0,i).trim()).join(r.slice(i+1).trim())});if(/meibo|\u540d\u7c3f/i.test(bid))[['\u67cf\u6728','\u304b\u3057\u308f\u304e'],['\u6714','\u3055\u304f'],['\u84bc','\u3042\u304a\u3044'],['\u6075\u5b50','\u3051\u3044\u3053'],['\u73b2\u5b50','\u308c\u3044\u3053'],['\u5cf0\u5cb8','\u307f\u306d\u304e\u3057'],['\u4e09\u6d66','\u307f\u3046\u3089'],['\u7530\u6240','\u305f\u3069\u3053\u308d'],['\u8fbb\u6751','\u3064\u3058\u3080\u3089'],['\u56de\u3057\u91d1','\u307e\u308f\u3057\u304c\u306d']].forEach(function(r){t=t.split(r[0]).join(r[1])});var m=LS.get('pause','few'),c='\u3001';if(m==='none')t=t.split(c).join('');else if(m==='few')t=t.replace(/(^|[\u3001\u3002\u300c\u300d])([^\u3001\u3002\u300c\u300d]{1,5})\u3001/g,'$1$2');return t}
+function spoken(t){$('dict').value.split('\n').forEach(function(r){var i=r.indexOf('=');if(i>0)t=t.split(r.slice(0,i).trim()).join(r.slice(i+1).trim())});if(/meibo|\u540d\u7c3f/i.test(bid))[['\u67cf\u6728','\u304b\u3057\u308f\u304e'],['\u6714','\u3055\u304f'],['\u84bc','\u3042\u304a\u3044'],['\u6075\u5b50','\u3051\u3044\u3053'],['\u73b2\u5b50','\u308c\u3044\u3053'],['\u5cf0\u5cb8','\u307f\u306d\u304e\u3057'],['\u4e09\u6d66','\u307f\u3046\u3089'],['\u7530\u6240','\u305f\u3069\u3053\u308d'],['\u8fbb\u6751','\u3064\u3058\u3080\u3089'],['\u56de\u3057\u91d1','\u307e\u308f\u3057\u304c\u306d']].forEach(function(r){t=t.split(r[0]).join(r[1])});if(/akari|\u706f\u308a/i.test(bid))[['\u4e45\u6211','\u304f\u304c'],['\u698a','\u3055\u304b\u304d'],['\u9df9\u91ce','\u305f\u304b\u306e'],['\u8240','\u306f\u3057\u3051']].forEach(function(r){t=t.split(r[0]).join(r[1])});var m=LS.get('pause','few'),c='\u3001';if(m==='none')t=t.split(c).join('');else if(m==='few')t=t.replace(/(^|[\u3001\u3002\u300c\u300d])([^\u3001\u3002\u300c\u300d]{1,5})\u3001/g,'$1$2');return t}
 function enqueue(c,from,my){
  var L=$('lang').value,lines=book.ch[c].l;
  for(var i=from;i<lines.length;i++){
@@ -292,7 +292,7 @@ function syncBgm(){
 $('bgmBtn').onclick=function(){manual=!manual;prime();syncBgm()};
 function unzip(f){return f.arrayBuffer().then(function(buf){var v=new DataView(buf),e=buf.byteLength-22;while(e>=0&&v.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw new Error('zip');var n=v.getUint16(e+10,true),p=v.getUint32(e+16,true),out=[];for(var k=0;k<n;k++){var m=v.getUint16(p+10,true),size=v.getUint32(p+20,true),nl=v.getUint16(p+28,true),xl=v.getUint16(p+30,true),cl=v.getUint16(p+32,true),at=v.getUint32(p+42,true),utf=v.getUint16(p+8,true)&2048,raw=new Uint8Array(buf,p+46,nl),name;try{name=new TextDecoder('utf-8',{fatal:!utf}).decode(raw)}catch(x){name=new TextDecoder('shift_jis').decode(raw)}p+=46+nl+xl+cl;if(!/\.(mp3|m4a|wav)$/i.test(name)||/__MACOSX|(^|\/)\._/.test(name))continue;var start=at+30+v.getUint16(at+26,true)+v.getUint16(at+28,true),data=new Blob([buf.slice(start,start+size)]),base=name.split('/').pop(),type=/wav$/i.test(base)?'audio/wav':/m4a$/i.test(base)?'audio/mp4':'audio/mpeg';out.push((function(data,base,type,m){var st=m===0?Promise.resolve(data):new Response(data.stream().pipeThrough(new DecompressionStream('deflate-raw'))).blob();return st.then(function(b){return{name:base,blob:new Blob([b],{type:type})}})})(data,base,type,m))}return Promise.all(out)})}
 $('bgmFile').onchange=function(){var f=Array.prototype.slice.call(this.files),inp=this;status('\u66f2\u3092\u8aad\u307f\u8fbc\u3093\u3067\u3044\u307e\u3059\u2026');Promise.all(f.map(function(x){return /\.zip$/i.test(x.name)?unzip(x):Promise.resolve([{name:x.name,blob:x}])})).then(function(g){var all=[].concat.apply([],g);return bgmTx('readwrite',function(o){all.forEach(function(x){var had=songs.filter(function(y){return y.name===x.name})[0];if(had){if(urls[had.id]&&urls[had.id]!==curUrl)URL.revokeObjectURL(urls[had.id]);delete urls[had.id];o.put({id:had.id,name:x.name,blob:x.blob})}else o.add({name:x.name,blob:x.blob})})}).then(function(){status(all.length+'\u66f2\u3092\u8aad\u307f\u8fbc\u307f\u307e\u3057\u305f\u3002')}).then(bgmLoad).then(autoPreset)}).catch(function(){status('\u66f2\u3092\u8aad\u307f\u8fbc\u3081\u307e\u305b\u3093\u3067\u3057\u305f\u3002ZIP \u306e\u5834\u5408\u306f\u300c\u30d5\u30a1\u30a4\u30eb\u300d\u3067\u5c55\u958b\u3057\u3066\u304b\u3089\u9078\u3093\u3067\u304f\u3060\u3055\u3044\u3002')});inp.value=''};
-function autoPreset(){if(!book||book.ch.length!==20||!/^local:/.test(bid)||LS.get('preset_'+bid,0))return;for(var c=0;c<20;c++)if(Object.keys(LS.get(cueKey(c),{})).length)return;var have={};songs.forEach(function(x){var m=/\u66f2_(\d\d)/.exec(x.name);if(m)have[Number(m[1])]=1});if([1,2,3,4,5,6,7,8,9,12].every(function(n){return have[n]})){$('bgmPreset').onclick();LS.set('preset_'+bid,1)}}
+function autoPreset(){if(isAkari()&&!LS.get('preset_'+bid,0)){for(var k=0;k<22;k++)if(Object.keys(LS.get(cueKey(k),{})).length)return;if([1,2,3,4,5,6,7,8,9].every(function(n){return songs.some(function(x){return x.name.indexOf('\u706f\u308a_0'+n)>=0})})&&akariPreset())LS.set('preset_'+bid,1);return}if(!book||book.ch.length!==20||!/^local:/.test(bid)||LS.get('preset_'+bid,0))return;for(var c=0;c<20;c++)if(Object.keys(LS.get(cueKey(c),{})).length)return;var have={};songs.forEach(function(x){var m=/\u66f2_(\d\d)/.exec(x.name);if(m)have[Number(m[1])]=1});if([1,2,3,4,5,6,7,8,9,12].every(function(n){return have[n]})){$('bgmPreset').onclick();LS.set('preset_'+bid,1)}}
 $('bgmDef').onchange=function(){LS.set('bgmdef',this.value);prime();syncBgm()};
 $('bgmCh').onchange=function(){if(!book)return;LS.set(chKey(),this.value);prime();syncBgm()};
 $('bgmCue').onchange=function(){if(!book)return;var m=cues();if(this.value==='')delete m[si];else m[si]=this.value;LS.set(cueKey(ch),m);prime();cueUI();syncBgm()};
@@ -302,7 +302,7 @@ $('bgmLoop').onchange=function(){LS.set('bgmloop',this.value);prime();syncBgm()}
 var PRESET=[[1,'',1],[6,'',2],[8,'',3],[15,'誰かが小さく歌い始めた',4,1],[15,'夜更けに玲子が聞いた',0],[16,'',5],[17,'',6],[18,'',6],
  [18,'お兄ちゃんにちゃんと言えたよ',12,1],[18,'通知から13日2時間',6],[19,'',1],[19,'古い局舎は',7],[19,'ムワンギは教室の窓',0],
  [20,'下の中庭では',4,1],[20,'十年目のある朝',8],[20,'記録　地球',9]];
-$('bgmPreset').onclick=function(){
+function isAkari(){return !!book&&book.ch.length===22&&/akari|\u706f\u308a/i.test(bid)}function akariPreset(){var id={};songs.forEach(function(x){var m=/\u706f\u308a_(\d\d)/.exec(x.name);if(m)id[Number(m[1])]=String(x.id)});var miss=[1,2].filter(function(n){return !id[n]});if(miss.length){status('\u66f2\u304c\u8db3\u308a\u307e\u305b\u3093\uff08\u706f\u308a_\u756a\u53f7 '+miss.join(',')+'\uff09\u3002');return false}[1, 1, 2, 1, 2, 1, 2, 3, 3, 3, 5, 4, 4, 2, 5, 2, 6, 8, 7, 8, 9, 9].forEach(function(n,c){var o={};o[0]=id[n]||id[n===8?2:1];LS.set(cueKey(c),o);LS.set('bgmch_'+bid+'_'+c,'')});LS.set('bgmdef','none');prime();bgmUI();syncBgm();status('\u706f\u308a\u306e\u3064\u304f\u968e\u6bb5\u306e\u66f2\u3092\u5272\u308a\u5f53\u3066\u307e\u3057\u305f\u3002');return true}$('bgmPreset').onclick=function(){if(isAkari()){akariPreset();return}
  if(!book||book.ch.length!==20){status('先に『名簿の夜』を開いてください。');return}
  var id={};songs.forEach(function(x){var m=/曲_(\d\d)/.exec(x.name);if(m)id[Number(m[1])]=String(x.id)});
  var miss=[1,2,3,4,5,6,7,8,9,12].filter(function(n){return !id[n]});
@@ -341,7 +341,7 @@ $('q').oninput=search;
 $('book').onchange=function(){loadBook(this.value)};
 $('openBtn').onclick=function(){$('file').click()};
 $('file').onchange=function(){var f=this.files[0];if(!f)return;var inp=this;
- f.text().then(function(t){var b=parse(t,f.name),saved=LS.set('local',{book:b});LS.set('book','local');fillBooks(saved?'local':'');open_(b,'local:'+b.name);
+ f.text().then(function(t){var b=parse(t,f.name),saved=LS.set('local_'+b.name,b),a=locals();if(saved&&a.indexOf(b.name)<0){a.push(b.name);LS.set('locals',a)}LS.set('book','local:'+b.name);fillBooks(saved?'local:'+b.name:'');open_(b,'local:'+b.name);
   if(!saved)status('開きました（大きいため端末には保存できません）')}).catch(function(e){status('開けませんでした：'+e.message)});inp.value=''};
 document.addEventListener('visibilitychange',function(){
  if(!document.hidden&&playing&&synth&&!synth.speaking)play()});
@@ -349,7 +349,7 @@ document.addEventListener('visibilitychange',function(){
 $('lang').value=LS.get('lang','jp');$('rate').value=LS.get('rate','1');$('pitch').value=LS.get('pitch','1');
 $('dict').value=LS.get('dict','');$('awake').checked=LS.get('awake',false);font(0);
 if(synth){voices();synth.onvoiceschanged=voices}
-var first=LS.get('book',BOOKS[0][0]);fillBooks(first);loadBook($('book').value||BOOKS[0][0]);
+var ls=locals(),first=LS.get('book','');fillBooks(first);if($('book').value!==first&&ls.length)$('book').value='local:'+ls[ls.length-1];if($('book').value)loadBook($('book').value);else status('\u300c\u30d5\u30a1\u30a4\u30eb\u3092\u958b\u304f\u300d\u3067\u672c\u6587\u3092\u9078\u3093\u3067\u304f\u3060\u3055\u3044\u3002');
 })();
 </script>
 </body>
