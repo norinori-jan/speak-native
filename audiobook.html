@@ -63,7 +63,7 @@ summary{cursor:pointer;font-weight:600}
  <div class="row">今の文から曲を変える <select id="bgmCue"></select></div>
  <div id="cueList"></div>
  <div class="row">くり返し <select id="bgmLoop"><option value="1">曲をくり返す</option><option value="0">1回だけ流す</option></select></div>
- <div class="row"><button id="bgmPreset">&#23550;&#24540;&#34920;&#12393;&#12362;&#12426;&#12395;&#21106;&#12426;&#24403;&#12390;&#12427;</button></div>
+ <div class="row">&#27468;&#65288;&#27468;&#12364;&#27969;&#12428;&#12427;&#12354;&#12356;&#12384;&#12289;&#26391;&#35501;&#12399;&#27490;&#12414;&#12426;&#12414;&#12377;&#65289;</div><div class="row">&#20027;&#38988;&#27468;&#65288;&#26412;&#12398;&#26368;&#21021;&#65289; <select id="songOp"></select></div><div class="row">&#12371;&#12398;&#35441;&#12398;&#21069;&#12398;&#27468;&#65288;&#38291;&#22863;&#26354;&#12394;&#12393;&#65289; <select id="songPre"></select></div><div class="row">&#12456;&#12531;&#12487;&#12451;&#12531;&#12464;&#65288;&#26412;&#12398;&#26368;&#24460;&#65289; <select id="songEd"></select></div><div class="row"><button id="bgmPreset">&#23550;&#24540;&#34920;&#12393;&#12362;&#12426;&#12395;&#21106;&#12426;&#24403;&#12390;&#12427;</button></div>
  <div class="row">音量 <input id="bgmVol" type="range" min="0" max="0.8" step="0.05"></div>
  <div class="sub">曲はこの端末のブラウザ内にだけ保存します。曲が変わるところは2.5秒で入れ替わります。</div>
 </details>
@@ -86,7 +86,7 @@ summary{cursor:pointer;font-weight:600}
   <select id="sleep" aria-label="おやすみタイマー"><option value="0">😴 タイマー切</option><option value="15">15分で停止</option><option value="30">30分で停止</option><option value="60">60分で停止</option><option value="end">この話で停止</option></select>
   <span class="sub" id="left"></span>
   <button id="bgmBtn" aria-pressed="false" aria-label="BGMだけをオン／オフ">♪</button>
-  <button id="mark">🔖 しおり</button>
+  <button id="skipSong" hidden>&#27468;&#12434;&#39131;&#12400;&#12377;</button><button id="mark">🔖 しおり</button>
  </div>
 </div></div>
 
@@ -167,7 +167,7 @@ function update(){
  $('info').textContent=(ch+1)+' / '+book.ch.length+'話　'+(si+1)+' / '+c.l.length+'文　この話はあと約'+Math.max(1,Math.round(rest/60))+'分';
  LS.set('pos_'+bid,{c:ch,s:si})}
 function peek(){update();cueUI();syncBgm()}
-function jump(c,s){var was=playing;stop(was);ch=c;si=s||0;render();if(was)play();var p=$('text').children[si];if(p&&s)p.scrollIntoView({block:'center'})}
+function jump(c,s){sung='';var was=playing;stop(was);ch=c;si=s||0;render();if(was)play();var p=$('text').children[si];if(p&&s)p.scrollIntoView({block:'center'})}
 function toc(){var t=$('toc');t.textContent='';book.ch.forEach(function(c,i){var b=el('button',c.t);b.style.cssText='display:block;width:100%;text-align:left;margin:4px 0';b.onclick=function(){jump(i,0)};t.appendChild(b)})}
 function marks(){var box=$('marks'),a=LS.get('mk_'+bid,[]);box.textContent='';
  if(!a.length){box.appendChild(el('div','下の「しおり」を押すと、ここに残ります。','sub'));return}
@@ -204,17 +204,17 @@ function add(c,i,k,text,my){
  u.onend=function(){
   if(my!==token)return;
   var n=queue.indexOf(u),left=queue.length-n-1,last=queue.last;
-  if(left<8&&sleepEnd<0&&last+1<book.ch.length){queue.last=last+1;enqueueMore(last+1,my)}
-  else if(!left){var end=sleepEnd>=0;stop();if(end)$('sleep').value='0',sleepEnd=-1;status(end?'この話の終わりで止めました。':'最後まで読み終わりました。')}};
+  if(left<8&&sleepEnd<0&&last+1<book.ch.length&&!introSong(last+1)){queue.last=last+1;enqueueMore(last+1,my)}
+  else if(!left){var nx=queue.last+1;if(sleepEnd<0&&nx<book.ch.length&&introSong(nx)){stop(true);ch=nx;si=0;sung='';render();play();return}var end=sleepEnd>=0,es=LS.get('song_ed_'+bid,'');if(!end&&nx===book.ch.length&&urls[es]){playSong(es,function(){stop();status('\u6700\u5f8c\u307e\u3067\u8aad\u307f\u7d42\u308f\u308a\u307e\u3057\u305f\u3002')});return}stop();if(end)$('sleep').value='0',sleepEnd=-1;status(end?'この話の終わりで止めました。':'最後まで読み終わりました。')}};
  u.onerror=function(e){if(my!==token)return;stop();status('読み上げが止まりました。▶ で同じ文から再開できます（'+(e.error||'不明')+'）')};
  synth.speak(u)}
 function enqueueMore(c,my){enqueue(c,0,my)}
 function play(){
  if(!book)return;prime();if(!synth){status('この端末は読み上げに対応していません。');return}
- token++;synth.cancel();queue=[];queue.last=ch;playing=true;
+ if(singing)endSong();var sg=si===0&&sung!==bid+':'+ch?introSong(ch):null;if(sg){playSong(sg,function(){sung=bid+':'+ch;play()});return}token++;synth.cancel();queue=[];queue.last=ch;playing=true;
  if(sleepEnd>=0)sleepEnd=ch;
  $('play').textContent='⏸ 停止';status('');keepAlive(true);meta();syncBgm();enqueue(ch,si,token)}
-function stop(keep){token++;playing=false;if(synth)synth.cancel();queue=[];$('play').textContent='▶ 再生';keepAlive(false);update();if(keep!==true)syncBgm()}
+function stop(keep){token++;playing=false;if(singing)endSong();if(synth)synth.cancel();queue=[];$('play').textContent='▶ 再生';keepAlive(false);update();if(keep!==true)syncBgm()}
 function sleepDone(){sleepAt=0;sleepEnd=-1;$('sleep').value='0';$('left').textContent='';stop();status('おやすみタイマーで止めました。')}
 function silentWav(){var n=8000,b=new Uint8Array(44+n),v=new DataView(b.buffer);
  function s(o,t){for(var i=0;i<t.length;i++)b[o+i]=t.charCodeAt(i)}
@@ -232,7 +232,7 @@ function meta(){if(!('mediaSession'in navigator)||!window.MediaMetadata)return;
   Object.keys(h).forEach(function(k){navigator.mediaSession.setActionHandler(k,h[k])})}catch(e){}}
 
 /* ---- BGM ---- */
-var songs=[],urls={},ac=null,decks=null,deck=null,curUrl=null,manual=false;
+var voc=null,singing=false,sung='',afterSong=null,songs=[],urls={},ac=null,decks=null,deck=null,curUrl=null,manual=false;
 function bgmDb(){return new Promise(function(ok,ng){var r=indexedDB.open('ab_bgm',1);
  r.onupgradeneeded=function(){r.result.createObjectStore('songs',{keyPath:'id',autoIncrement:true})};
  r.onsuccess=function(){ok(r.result)};r.onerror=function(){ng(r.error)}})}
@@ -256,8 +256,8 @@ function cueUI(){
   r.appendChild(g);r.appendChild(d);box.appendChild(r)})}
 function fillSel(s,first,val){s.textContent='';var v=String(val);if(v.indexOf(':once')>0){var o1=el('option',songName(v));o1.value=v;s.appendChild(o1)}[['',first],['none','曲なし']].concat(songs.map(function(x){return[String(x.id),x.name]})).forEach(function(o){
  var e=el('option',o[1]);e.value=o[0];s.appendChild(e)});s.value=String(val);if(s.selectedIndex<0)s.value=''}
-function bgmUI(){
- fillSel($('bgmDef'),'最初の曲',LS.get('bgmdef',''));fillSel($('bgmCh'),'ふだんの曲と同じ',LS.get(chKey(),''));
+function introSong(c){var v=LS.get(c===0?'song_op_'+bid:'song_pre_'+bid+'_'+c,'');return urls[v]?v:null}function endSong(){singing=false;afterSong=null;$('skipSong').hidden=true;if(voc){voc.onended=null;voc.pause()}}function playSong(id,done){token++;if(synth)synth.cancel();queue=[];queue.last=ch;playing=true;singing=true;afterSong=done;keepAlive(true);$('play').textContent='\u23f8 \u505c\u6b62';$('skipSong').hidden=false;meta();syncBgm();var my=token,n=songs.filter(function(x){return String(x.id)===String(id)})[0];status('\u266a \u6b4c\u3092\u6d41\u3057\u3066\u3044\u307e\u3059\uff1a'+(n?n.name:''));voc.onended=function(){if(my!==token)return;endSong();status('');done()};voc.src=urls[id];var p=voc.play();if(p&&p.catch)p.catch(function(){if(my!==token)return;stop();status('\u6b4c\u3092\u59cb\u3081\u3089\u308c\u307e\u305b\u3093\u3067\u3057\u305f\u3002\u25b6 \u3092\u3082\u3046\u4e00\u5ea6\u62bc\u3057\u3066\u304f\u3060\u3055\u3044\u3002')})}function songUI(){if(!book)return;var ak=/akari|\u706f\u308a/i.test(bid);[['song_op_'+bid,/\u4e3b\u984c\u6b4c/],['song_ed_'+bid,/\u30a8\u30f3\u30c7\u30a3\u30f3\u30b0/]].forEach(function(r){if(LS.get(r[0],null)===null){var m=songs.filter(function(x){return r[1].test(x.name)&&/\u706f\u308a/.test(x.name)===ak})[0];if(m)LS.set(r[0],String(m.id))}});var none='\u306a\u3057';fillSel($('songOp'),none,LS.get('song_op_'+bid,''));fillSel($('songEd'),none,LS.get('song_ed_'+bid,''));fillSel($('songPre'),none,LS.get('song_pre_'+bid+'_'+ch,''));$('songPre').disabled=ch===0}function bgmUI(){
+ fillSel($('bgmDef'),'最初の曲',LS.get('bgmdef',''));songUI();fillSel($('bgmCh'),'ふだんの曲と同じ',LS.get(chKey(),''));
  cueUI();
  var box=$('bgmList');box.textContent='';
  songs.forEach(function(x){var r=el('div',null,'item'),n=el('button',x.name),d=el('button','削除');
@@ -267,9 +267,9 @@ function bgmTarget(){
  var c=cues(),at=Object.keys(c).map(Number).filter(function(i){return i<=si}).sort(function(a,b){return b-a})[0];
  var v=String(at!==undefined?c[at]:(LS.get(chKey(),'')||LS.get('bgmdef','')));
  if(v==='none')return null;
- var p=v.split(':'),url=p[0]?urls[p[0]]:((songs[0]&&urls[songs[0].id])||null);
+ var p=v.split(':'),url=p[0]?urls[p[0]]:((function(a){return a&&urls[a.id]})(songs.filter(function(x){return !/\u4e3b\u984c\u6b4c|\u9593\u594f|\u30a8\u30f3\u30c7\u30a3\u30f3\u30b0|\u633f\u5165\u6b4c/.test(x.name)})[0])||null);
  return url&&{url:url,loop:!p[1]&&LS.get('bgmloop','1')!=='0'}}
-function prime(){
+function prime(){if(!voc){var vw=silentWav();voc=new Audio(vw);voc.setAttribute('playsinline','');var vp=voc.play();if(vp)vp.then(function(){if(voc.src===vw)voc.pause()}).catch(function(){})}
  var C=window.AudioContext||window.webkitAudioContext;if(!C)return;
  if(!ac){ac=new C();var w=silentWav();
   decks=[0,1].map(function(){var a=new Audio(w);a.loop=true;a.setAttribute('playsinline','');
@@ -281,7 +281,7 @@ function fadeOut(d,sec){ramp(d,0,sec);clearTimeout(d.t);d.t=setTimeout(function(
 function syncBgm(){
  var b=$('bgmBtn');b.classList.toggle('on',manual);b.setAttribute('aria-pressed',String(manual));
  if(!ac)return;
- var t=book&&(playing||manual)?bgmTarget():null,url=t?t.url:null;
+ var t=book&&!singing&&(playing||manual)?bgmTarget():null,url=t?t.url:null;
  if(url===curUrl&&(deck||!url)){if(deck)deck.a.loop=t.loop;return}
  var old=deck;deck=null;curUrl=url;
  if(old)fadeOut(old,url?2.5:1.2);
@@ -315,7 +315,7 @@ function isAkari(){return !!book&&book.ch.length===22&&/akari|\u706f\u308a/i.tes
  for(var c=0;c<20;c++){LS.set(cueKey(c),all[c]||{});LS.set('bgmch_'+bid+'_'+c,'')}
  LS.set('bgmdef','none');prime();bgmUI();syncBgm();
  status(lost.length?'割り当てましたが、目印が見つからない所があります：'+lost.join('、')+'。古い稿を開いているかもしれません。「ファイルを開く」で最新の本文（quick-ref__meibo-no-yoru の json）を選んでから、もう一度押してください。':'対応表どおりに割り当てました。指定のない話は曲なしです。')};
-$('bgmVol').value=LS.get('bgmvol',0.3);
+$('songOp').onchange=function(){if(book)LS.set('song_op_'+bid,this.value)};$('songEd').onchange=function(){if(book)LS.set('song_ed_'+bid,this.value)};$('songPre').onchange=function(){if(book)LS.set('song_pre_'+bid+'_'+ch,this.value)};$('skipSong').onclick=function(){var d=afterSong;if(d){endSong();status('');d()}};$('bgmVol').value=LS.get('bgmvol',0.3);
 $('bgmVol').oninput=function(){LS.set('bgmvol',Number(this.value));if(deck)ramp(deck,Number(this.value),0.1)};
 bgmLoad().then(autoPreset);
 
@@ -344,7 +344,7 @@ $('file').onchange=function(){var f=this.files[0];if(!f)return;var inp=this;
  f.text().then(function(t){var b=parse(t,f.name),saved=LS.set('local_'+b.name,b),a=locals();if(saved&&a.indexOf(b.name)<0){a.push(b.name);LS.set('locals',a)}LS.set('book','local:'+b.name);fillBooks(saved?'local:'+b.name:'');open_(b,'local:'+b.name);
   if(!saved)status('開きました（大きいため端末には保存できません）')}).catch(function(e){status('開けませんでした：'+e.message)});inp.value=''};
 document.addEventListener('visibilitychange',function(){
- if(!document.hidden&&playing&&synth&&!synth.speaking)play()});
+ if(!document.hidden&&playing&&!singing&&synth&&!synth.speaking)play()});
 
 $('lang').value=LS.get('lang','jp');$('rate').value=LS.get('rate','1');$('pitch').value=LS.get('pitch','1');
 $('dict').value=LS.get('dict','');$('awake').checked=LS.get('awake',false);font(0);
