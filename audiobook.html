@@ -138,7 +138,7 @@ function open_(b,id){
  var p=LS.get('pos_'+id,{c:0,s:0});ch=Math.min(p.c||0,b.ch.length-1);si=Math.min(p.s||0,b.ch[ch].l.length-1);
  var n=0;b.ch.forEach(function(c){c.l.forEach(function(l){n+=l.jp.length})});
  status(b.ch.length+'話・約'+n.toLocaleString()+'字'+(ch||si?'　前回の続きから聞けます':''));
- toc();marks();render();$('hits').textContent='';$('q').value='';if(songs.length)autoPreset()}
+ toc();marks();render();$('hits').textContent='';$('q').value='';if(songs.length)autoPreset();bgmUI();syncBgm()}
 function loadBook(v){
  if(v.indexOf('local:')===0){var saved=LS.get('local_'+v.slice(6),null);if(saved)open_(saved,v);return}
  status('読み込み中…');
@@ -205,7 +205,7 @@ function add(c,i,k,text,my){
   if(my!==token)return;
   var n=queue.indexOf(u),left=queue.length-n-1,last=queue.last;
   if(left<8&&sleepEnd<0&&last+1<book.ch.length&&!introSong(last+1)){queue.last=last+1;enqueueMore(last+1,my)}
-  else if(!left){var nx=queue.last+1;if(sleepEnd<0&&nx<book.ch.length&&introSong(nx)){stop(true);ch=nx;si=0;sung='';render();play();return}var end=sleepEnd>=0,es=LS.get('song_ed_'+bid,'');if(!end&&nx===book.ch.length&&urls[es]){playSong(es,function(){stop();status('\u6700\u5f8c\u307e\u3067\u8aad\u307f\u7d42\u308f\u308a\u307e\u3057\u305f\u3002')});return}stop();if(end)$('sleep').value='0',sleepEnd=-1;status(end?'この話の終わりで止めました。':'最後まで読み終わりました。')}};
+  else if(!left){var nx=queue.last+1;if(sleepEnd<0&&nx<book.ch.length&&introSong(nx)){stop(true);ch=nx;si=0;sung='';render();play();return}var end=sleepEnd>=0,es=LS.get('song_ed_'+bid,'');if(!end&&nx===book.ch.length&&ok(es)){playSong(es,function(){stop();status('\u6700\u5f8c\u307e\u3067\u8aad\u307f\u7d42\u308f\u308a\u307e\u3057\u305f\u3002')});return}stop();if(end)$('sleep').value='0',sleepEnd=-1;status(end?'この話の終わりで止めました。':'最後まで読み終わりました。')}};
  u.onerror=function(e){if(my!==token)return;stop();status('読み上げが止まりました。▶ で同じ文から再開できます（'+(e.error||'不明')+'）')};
  synth.speak(u)}
 function enqueueMore(c,my){enqueue(c,0,my)}
@@ -246,7 +246,7 @@ function chKey(){return 'bgmch_'+bid+'_'+ch}
 function cueKey(c){return 'cue_'+bid+'_'+c}
 function cues(){return book?LS.get(cueKey(ch),{}):{}}
 function songName(v){if(v==='none')return '曲なし';var p=String(v).split(':'),x=songs.filter(function(x){return String(x.id)===p[0]})[0];return (x?x.name:'（削除した曲）')+(p[1]?'（1回）':'')}
-function cueUI(){
+function kindOf(t){return /akari|\u706f\u308a/i.test(t)?'a':/meibo|\u540d\u7c3f|\u66f2_[0-9][0-9]/i.test(t)?'m':''}function mine(x){if(!book)return true;var k=kindOf(x.name);return !k||k===kindOf(bid)}function list(){return songs.filter(mine)}function ok(id){return !!urls[id]&&list().some(function(x){return String(x.id)===String(id)})}function getDef(){return LS.get('bgmdef_'+bid,LS.get('bgmdef',''))}function setDef(v){LS.set('bgmdef_'+bid,v)}function cueUI(){
  fillSel($('bgmCue'),'変えない',cues()[si]||'');
  var box=$('cueList');box.textContent='';var c=cues();
  Object.keys(c).map(Number).sort(function(a,b){return a-b}).forEach(function(i){
@@ -254,20 +254,20 @@ function cueUI(){
   g.onclick=function(){jump(at,i)};
   d.onclick=function(){var m=cues();delete m[i];LS.set(cueKey(at),m);cueUI();syncBgm()};
   r.appendChild(g);r.appendChild(d);box.appendChild(r)})}
-function fillSel(s,first,val){s.textContent='';var v=String(val);if(v.indexOf(':once')>0){var o1=el('option',songName(v));o1.value=v;s.appendChild(o1)}[['',first],['none','曲なし']].concat(songs.map(function(x){return[String(x.id),x.name]})).forEach(function(o){
+function fillSel(s,first,val){s.textContent='';var v=String(val);if(v.indexOf(':once')>0){var o1=el('option',songName(v));o1.value=v;s.appendChild(o1)}[['',first],['none','曲なし']].concat(list().map(function(x){return[String(x.id),x.name]})).forEach(function(o){
  var e=el('option',o[1]);e.value=o[0];s.appendChild(e)});s.value=String(val);if(s.selectedIndex<0)s.value=''}
-function introSong(c){var v=LS.get(c===0?'song_op_'+bid:'song_pre_'+bid+'_'+c,'');return urls[v]?v:null}function endSong(){singing=false;afterSong=null;$('skipSong').hidden=true;if(voc){voc.onended=null;voc.pause()}}function playSong(id,done){token++;if(synth)synth.cancel();queue=[];queue.last=ch;playing=true;singing=true;afterSong=done;keepAlive(true);$('play').textContent='\u23f8 \u505c\u6b62';$('skipSong').hidden=false;meta();syncBgm();var my=token,n=songs.filter(function(x){return String(x.id)===String(id)})[0];status('\u266a \u6b4c\u3092\u6d41\u3057\u3066\u3044\u307e\u3059\uff1a'+(n?n.name:''));voc.onended=function(){if(my!==token)return;endSong();status('');done()};voc.src=urls[id];var p=voc.play();if(p&&p.catch)p.catch(function(){if(my!==token)return;stop();status('\u6b4c\u3092\u59cb\u3081\u3089\u308c\u307e\u305b\u3093\u3067\u3057\u305f\u3002\u25b6 \u3092\u3082\u3046\u4e00\u5ea6\u62bc\u3057\u3066\u304f\u3060\u3055\u3044\u3002')})}function songUI(){if(!book)return;var ak=/akari|\u706f\u308a/i.test(bid);[['song_op_'+bid,/\u4e3b\u984c\u6b4c/],['song_ed_'+bid,/\u30a8\u30f3\u30c7\u30a3\u30f3\u30b0/]].forEach(function(r){if(LS.get(r[0],null)===null){var m=songs.filter(function(x){return r[1].test(x.name)&&/\u706f\u308a/.test(x.name)===ak})[0];if(m)LS.set(r[0],String(m.id))}});var none='\u306a\u3057';fillSel($('songOp'),none,LS.get('song_op_'+bid,''));fillSel($('songEd'),none,LS.get('song_ed_'+bid,''));fillSel($('songPre'),none,LS.get('song_pre_'+bid+'_'+ch,''));$('songPre').disabled=ch===0}function bgmUI(){
- fillSel($('bgmDef'),'最初の曲',LS.get('bgmdef',''));songUI();fillSel($('bgmCh'),'ふだんの曲と同じ',LS.get(chKey(),''));
+function introSong(c){var v=LS.get(c===0?'song_op_'+bid:'song_pre_'+bid+'_'+c,'');return ok(v)?v:null}function endSong(){singing=false;afterSong=null;$('skipSong').hidden=true;if(voc){voc.onended=null;voc.pause()}}function playSong(id,done){token++;if(synth)synth.cancel();queue=[];queue.last=ch;playing=true;singing=true;afterSong=done;keepAlive(true);$('play').textContent='\u23f8 \u505c\u6b62';$('skipSong').hidden=false;meta();syncBgm();var my=token,n=songs.filter(function(x){return String(x.id)===String(id)})[0];status('\u266a \u6b4c\u3092\u6d41\u3057\u3066\u3044\u307e\u3059\uff1a'+(n?n.name:''));voc.onended=function(){if(my!==token)return;endSong();status('');done()};voc.src=urls[id];var p=voc.play();if(p&&p.catch)p.catch(function(){if(my!==token)return;stop();status('\u6b4c\u3092\u59cb\u3081\u3089\u308c\u307e\u305b\u3093\u3067\u3057\u305f\u3002\u25b6 \u3092\u3082\u3046\u4e00\u5ea6\u62bc\u3057\u3066\u304f\u3060\u3055\u3044\u3002')})}function songUI(){if(!book)return;[['song_op_'+bid,/\u4e3b\u984c\u6b4c/],['song_ed_'+bid,/\u30a8\u30f3\u30c7\u30a3\u30f3\u30b0/]].forEach(function(r){if(LS.get(r[0],null)===null){var m=list().filter(function(x){return r[1].test(x.name)})[0];if(m)LS.set(r[0],String(m.id))}});var none='\u306a\u3057';fillSel($('songOp'),none,LS.get('song_op_'+bid,''));fillSel($('songEd'),none,LS.get('song_ed_'+bid,''));fillSel($('songPre'),none,LS.get('song_pre_'+bid+'_'+ch,''));$('songPre').disabled=ch===0}function bgmUI(){
+ fillSel($('bgmDef'),'最初の曲',getDef());songUI();fillSel($('bgmCh'),'ふだんの曲と同じ',LS.get(chKey(),''));
  cueUI();
  var box=$('bgmList');box.textContent='';
- songs.forEach(function(x){var r=el('div',null,'item'),n=el('button',x.name),d=el('button','削除');
+ list().forEach(function(x){var r=el('div',null,'item'),n=el('button',x.name),d=el('button','削除');
   d.onclick=function(){bgmTx('readwrite',function(o){o.delete(x.id)}).then(function(){URL.revokeObjectURL(urls[x.id]);delete urls[x.id];bgmLoad()})};
   r.appendChild(n);r.appendChild(d);box.appendChild(r)})}
 function bgmTarget(){
  var c=cues(),at=Object.keys(c).map(Number).filter(function(i){return i<=si}).sort(function(a,b){return b-a})[0];
- var v=String(at!==undefined?c[at]:(LS.get(chKey(),'')||LS.get('bgmdef','')));
+ var v=String(at!==undefined?c[at]:(LS.get(chKey(),'')||getDef()));
  if(v==='none')return null;
- var p=v.split(':'),url=p[0]?urls[p[0]]:((function(a){return a&&urls[a.id]})(songs.filter(function(x){return !/\u4e3b\u984c\u6b4c|\u9593\u594f|\u30a8\u30f3\u30c7\u30a3\u30f3\u30b0|\u633f\u5165\u6b4c/.test(x.name)})[0])||null);
+ var p=v.split(':'),url=p[0]?(ok(p[0])?urls[p[0]]:null):((function(a){return a&&urls[a.id]})(list().filter(function(x){return !/\u4e3b\u984c\u6b4c|\u9593\u594f|\u30a8\u30f3\u30c7\u30a3\u30f3\u30b0|\u633f\u5165\u6b4c/.test(x.name)})[0])||null);
  return url&&{url:url,loop:!p[1]&&LS.get('bgmloop','1')!=='0'}}
 function prime(){if(!voc){var vw=silentWav();voc=new Audio(vw);voc.setAttribute('playsinline','');var vp=voc.play();if(vp)vp.then(function(){if(voc.src===vw)voc.pause()}).catch(function(){})}
  var C=window.AudioContext||window.webkitAudioContext;if(!C)return;
@@ -293,7 +293,7 @@ $('bgmBtn').onclick=function(){manual=!manual;prime();syncBgm()};
 function unzip(f){return f.arrayBuffer().then(function(buf){var v=new DataView(buf),e=buf.byteLength-22;while(e>=0&&v.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw new Error('zip');var n=v.getUint16(e+10,true),p=v.getUint32(e+16,true),out=[];for(var k=0;k<n;k++){var m=v.getUint16(p+10,true),size=v.getUint32(p+20,true),nl=v.getUint16(p+28,true),xl=v.getUint16(p+30,true),cl=v.getUint16(p+32,true),at=v.getUint32(p+42,true),utf=v.getUint16(p+8,true)&2048,raw=new Uint8Array(buf,p+46,nl),name;try{name=new TextDecoder('utf-8',{fatal:!utf}).decode(raw)}catch(x){name=new TextDecoder('shift_jis').decode(raw)}p+=46+nl+xl+cl;if(!/\.(mp3|m4a|wav)$/i.test(name)||/__MACOSX|(^|\/)\._/.test(name))continue;var start=at+30+v.getUint16(at+26,true)+v.getUint16(at+28,true),data=new Blob([buf.slice(start,start+size)]),base=name.split('/').pop(),type=/wav$/i.test(base)?'audio/wav':/m4a$/i.test(base)?'audio/mp4':'audio/mpeg';out.push((function(data,base,type,m){var st=m===0?Promise.resolve(data):new Response(data.stream().pipeThrough(new DecompressionStream('deflate-raw'))).blob();return st.then(function(b){return{name:base,blob:new Blob([b],{type:type})}})})(data,base,type,m))}return Promise.all(out)})}
 $('bgmFile').onchange=function(){var f=Array.prototype.slice.call(this.files),inp=this;status('\u66f2\u3092\u8aad\u307f\u8fbc\u3093\u3067\u3044\u307e\u3059\u2026');Promise.all(f.map(function(x){return /\.zip$/i.test(x.name)?unzip(x):Promise.resolve([{name:x.name,blob:x}])})).then(function(g){var all=[].concat.apply([],g);return bgmTx('readwrite',function(o){all.forEach(function(x){var had=songs.filter(function(y){return y.name===x.name})[0];if(had){if(urls[had.id]&&urls[had.id]!==curUrl)URL.revokeObjectURL(urls[had.id]);delete urls[had.id];o.put({id:had.id,name:x.name,blob:x.blob})}else o.add({name:x.name,blob:x.blob})})}).then(function(){status(all.length+'\u66f2\u3092\u8aad\u307f\u8fbc\u307f\u307e\u3057\u305f\u3002')}).then(bgmLoad).then(autoPreset)}).catch(function(){status('\u66f2\u3092\u8aad\u307f\u8fbc\u3081\u307e\u305b\u3093\u3067\u3057\u305f\u3002ZIP \u306e\u5834\u5408\u306f\u300c\u30d5\u30a1\u30a4\u30eb\u300d\u3067\u5c55\u958b\u3057\u3066\u304b\u3089\u9078\u3093\u3067\u304f\u3060\u3055\u3044\u3002')});inp.value=''};
 function autoPreset(){if(isAkari()&&!LS.get('preset_'+bid,0)){for(var k=0;k<22;k++)if(Object.keys(LS.get(cueKey(k),{})).length)return;if([1,2,3,4,5,6,7,8,9].every(function(n){return songs.some(function(x){return x.name.indexOf('\u706f\u308a_0'+n)>=0})})&&akariPreset())LS.set('preset_'+bid,1);return}if(!book||book.ch.length!==20||!/^local:/.test(bid)||LS.get('preset_'+bid,0))return;for(var c=0;c<20;c++)if(Object.keys(LS.get(cueKey(c),{})).length)return;var have={};songs.forEach(function(x){var m=/\u66f2_(\d\d)/.exec(x.name);if(m)have[Number(m[1])]=1});if([1,2,3,4,5,6,7,8,9,12].every(function(n){return have[n]})){$('bgmPreset').onclick();LS.set('preset_'+bid,1)}}
-$('bgmDef').onchange=function(){LS.set('bgmdef',this.value);prime();syncBgm()};
+$('bgmDef').onchange=function(){setDef(this.value);prime();syncBgm()};
 $('bgmCh').onchange=function(){if(!book)return;LS.set(chKey(),this.value);prime();syncBgm()};
 $('bgmCue').onchange=function(){if(!book)return;var m=cues();if(this.value==='')delete m[si];else m[si]=this.value;LS.set(cueKey(ch),m);prime();cueUI();syncBgm()};
 $('bgmLoop').value=LS.get('bgmloop','1');
@@ -302,7 +302,7 @@ $('bgmLoop').onchange=function(){LS.set('bgmloop',this.value);prime();syncBgm()}
 var PRESET=[[1,'',1],[6,'',2],[8,'',3],[15,'誰かが小さく歌い始めた',4,1],[15,'夜更けに玲子が聞いた',0],[16,'',5],[17,'',6],[18,'',6],
  [18,'お兄ちゃんにちゃんと言えたよ',12,1],[18,'通知から13日2時間',6],[19,'',1],[19,'古い局舎は',7],[19,'ムワンギは教室の窓',0],
  [20,'下の中庭では',4,1],[20,'十年目のある朝',8],[20,'記録　地球',9]];
-function isAkari(){return !!book&&book.ch.length===22&&/akari|\u706f\u308a/i.test(bid)}function akariPreset(){var id={};songs.forEach(function(x){var m=/\u706f\u308a_(\d\d)/.exec(x.name);if(m)id[Number(m[1])]=String(x.id)});var miss=[1,2].filter(function(n){return !id[n]});if(miss.length){status('\u66f2\u304c\u8db3\u308a\u307e\u305b\u3093\uff08\u706f\u308a_\u756a\u53f7 '+miss.join(',')+'\uff09\u3002');return false}[1, 1, 2, 1, 2, 1, 2, 3, 3, 3, 5, 4, 4, 2, 5, 2, 6, 8, 7, 8, 9, 9].forEach(function(n,c){var o={};o[0]=id[n]||id[n===8?2:1];LS.set(cueKey(c),o);LS.set('bgmch_'+bid+'_'+c,'')});LS.set('bgmdef','none');prime();bgmUI();syncBgm();status('\u706f\u308a\u306e\u3064\u304f\u968e\u6bb5\u306e\u66f2\u3092\u5272\u308a\u5f53\u3066\u307e\u3057\u305f\u3002');return true}$('bgmPreset').onclick=function(){if(isAkari()){akariPreset();return}
+function isAkari(){return !!book&&book.ch.length===22&&/akari|\u706f\u308a/i.test(bid)}function akariPreset(){var id={};songs.forEach(function(x){var m=/\u706f\u308a_(\d\d)/.exec(x.name);if(m)id[Number(m[1])]=String(x.id)});var miss=[1,2].filter(function(n){return !id[n]});if(miss.length){status('\u66f2\u304c\u8db3\u308a\u307e\u305b\u3093\uff08\u706f\u308a_\u756a\u53f7 '+miss.join(',')+'\uff09\u3002');return false}[1, 1, 2, 1, 2, 1, 2, 3, 3, 3, 5, 4, 4, 2, 5, 2, 6, 8, 7, 8, 9, 9].forEach(function(n,c){var o={};o[0]=id[n]||id[n===8?2:1];LS.set(cueKey(c),o);LS.set('bgmch_'+bid+'_'+c,'')});setDef('none');prime();bgmUI();syncBgm();status('\u706f\u308a\u306e\u3064\u304f\u968e\u6bb5\u306e\u66f2\u3092\u5272\u308a\u5f53\u3066\u307e\u3057\u305f\u3002');return true}$('bgmPreset').onclick=function(){if(isAkari()){akariPreset();return}
  if(!book||book.ch.length!==20){status('先に『名簿の夜』を開いてください。');return}
  var id={};songs.forEach(function(x){var m=/曲_(\d\d)/.exec(x.name);if(m)id[Number(m[1])]=String(x.id)});
  var miss=[1,2,3,4,5,6,7,8,9,12].filter(function(n){return !id[n]});
@@ -313,7 +313,7 @@ function isAkari(){return !!book&&book.ch.length===22&&/akari|\u706f\u308a/i.tes
   if(i<0){lost.push(r[0]+'話「'+r[1]+'」');return}
   (all[r[0]-1]=all[r[0]-1]||{})[i]=r[2]?id[r[2]]+(r[3]?':once':''):'none'});
  for(var c=0;c<20;c++){LS.set(cueKey(c),all[c]||{});LS.set('bgmch_'+bid+'_'+c,'')}
- LS.set('bgmdef','none');prime();bgmUI();syncBgm();
+ setDef('none');prime();bgmUI();syncBgm();
  status(lost.length?'割り当てましたが、目印が見つからない所があります：'+lost.join('、')+'。古い稿を開いているかもしれません。「ファイルを開く」で最新の本文（quick-ref__meibo-no-yoru の json）を選んでから、もう一度押してください。':'対応表どおりに割り当てました。指定のない話は曲なしです。')};
 $('songOp').onchange=function(){if(book)LS.set('song_op_'+bid,this.value)};$('songEd').onchange=function(){if(book)LS.set('song_ed_'+bid,this.value)};$('songPre').onchange=function(){if(book)LS.set('song_pre_'+bid+'_'+ch,this.value)};$('skipSong').onclick=function(){var d=afterSong;if(d){endSong();status('');d()}};$('bgmVol').value=LS.get('bgmvol',0.3);
 $('bgmVol').oninput=function(){LS.set('bgmvol',Number(this.value));if(deck)ramp(deck,Number(this.value),0.1)};
